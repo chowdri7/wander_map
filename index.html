@@ -2275,7 +2275,10 @@ body.showing{overflow:hidden}
 }
 .still .show,.still .sh-slide,.still .sh-media .fr,.still .sh-mover{animation:none !important}
 @media (prefers-reduced-motion:reduce){.show,.sh-slide,.sh-media .fr,.sh-mover{animation:none !important}}
-.mshow{display:flex;justify-content:flex-end;margin:12px 2px 0}
+.pp-play{width:100%;height:auto;min-height:40px;margin:0 0 14px;padding:8px 14px;justify-content:center;gap:8px;font-size:14px;border-radius:10px}
+.pp-play::before{width:18px;height:18px}
+.pp-play small{font-weight:500;opacity:.8;font-size:12px}
+.mshow{margin:12px 0 0}
 /* saved places to tick: for a new trip, or to add to this one */
 .pick{display:flex;flex-direction:column;gap:8px}
 .pick-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -2364,7 +2367,7 @@ html.glass .trip-btn{background:var(--g-inner);border-color:var(--g-edge);box-sh
           <span class="zoomgrp"><span class="tb-label">Zoom</span><input id="zoom" type="range" min="3" max="60" step="1" aria-label="Zoom timeline"></span>
           <button id="fit" class="btn small icon" type="button" data-ico="fit" title="Fit the whole timeline on screen">Fit</button>
           <div class="menu" id="dayMenu"><button class="btn small" id="dayBtn" type="button" data-menu-btn aria-haspopup="dialog" aria-expanded="false" data-ico="cal" title="Choose the day the timeline shows">Day</button><div class="menu-pop right daypop" role="dialog" aria-label="The day the timeline shows" hidden><div class="dp-head">Day on the timeline</div><span id="dayBox"></span><div class="dp-btns"><button type="button" class="btn small" id="dayToday">Today</button><button type="button" class="btn small" id="dayAuto" title="Start at the first leg">From the first leg</button></div><p class="dp-note">With no legs yet the timeline shows today. A day you choose is added to the timeline and kept with this trip, so you can start planning right there.</p></div></div>
-          <button id="showBtn" class="btn small" type="button" data-ico="play" aria-label="Slide show" title="Slide show of this plan" hidden>Slide show</button>
+          <button id="showBtn" class="btn small primary" type="button" data-ico="play" aria-label="Slide show" title="Slide show of this plan" hidden>Slide show</button>
           <button id="arrangeBtn" class="btn small" type="button" data-ico="move" aria-pressed="false" aria-label="Arrange" title="Arrange: drag places and legs">Arrange</button>
           <div class="menu" id="keyMenu"><button class="btn small" id="keyBtn" type="button" data-menu-btn aria-haspopup="dialog" aria-expanded="false" data-ico="key" aria-label="Key: what the colours mean" title="Key: what the colours mean">Key</button><div class="menu-pop right keypop" role="dialog" aria-label="Colour key" hidden><div class="legend" id="legend"></div></div></div>
         </div>
@@ -2702,6 +2705,8 @@ function h(tag, props, ...kids) {
   }
   return e;
 }
+// append that skips what is not there, as h() does: plain append would print null as the word "null"
+function putIn(el, ...kids) { el.append(...kids.filter(x => x != null && x !== false)); }
 function num(v) { if (v === '' || v == null) return null; const x = Number(v); return isFinite(x) ? x : null; }
 function ts(v) { if (!v) return null; const t = new Date(v).getTime(); return isNaN(t) ? null : t; }
 function pad(n) { return String(n).padStart(2, '0'); }
@@ -3667,7 +3672,8 @@ function renderMobileList() {
   if (!vp) { box.append(h('p', { class: 'hint', style: 'padding:16px', text: 'No plans yet. Make your plans on a computer, export them from Settings there, then import the file here.' })); return; }
   const ids = vp.legs.slice();
   if (!ids.length) { box.append(h('p', { class: 'hint', style: 'padding:16px', text: 'This plan has no legs yet.' })); return; }
-  box.append(h('div', { class: 'mshow' }, icoBtn('Slide show', () => startShow(vp.id), 'small', 'play', 'Every stop and leg, full screen')));
+  box.append(h('button', { type: 'button', class: 'btn primary pp-play mshow', 'data-ico': 'play', title: 'Every stop and leg, full screen',
+    onclick: () => startShow(vp.id) }, h('span', { text: 'Play slide show' }), h('small', { text: `${showSlides(vp).length} slides` })));
   let day = null;
   ids.forEach((id, i) => {
     const l = S.legs[id], t = T[id], m = MODE[l.mode] || MODE.other;
@@ -5504,7 +5510,7 @@ function helpPanel() {
       h('li', null, h('b', { text: 'Make a plan' }), ': choose New, then Plan. Click the leg you leave on in the timeline, then take the way on at each place (when there is more than one, they are numbered) until you get there, and choose Finish.'),
       h('li', null, 'Name the plan and add its own other costs (stay, food), then save. Travel fares belong to the legs, so a fare is the same in every plan. Compare saved plans below and star the one you pick.'),
       h('li', null, h('b', { text: 'Trips' }), ': each trip has its own legs, plans, budget and currency. Open another or add one from the trip name at the top.'),
-      h('li', null, h('b', { text: 'Slide show' }), ': a plan’s ⋯ menu › Slide show plays it full screen, place by place and leg by leg, with Play to move on by itself.'),
+      h('li', null, h('b', { text: 'Slide show' }), ': pick a plan, then Play slide show under its name. It plays the plan full screen, place by place and leg by leg, with Play to move on by itself.'),
       h('li', null, h('b', { text: 'Saved places' }), ': every place you make is saved once, for all your trips. Add one to a trip from New › Saved places, or pick it in a leg’s From or To. Remove from this trip keeps it saved; Delete place takes it out of every trip.'),
       h('li', null, h('b', { text: 'Arrange' }), ': turn it on above the timeline, then drag a place name up or down, a leg sideways to move its times, or a leg’s end dot to another time or place. Drag from a place’s line to another place to draw a new leg. Shift-click, or drag a box over empty space or the place names, to select several, then drag any of them (or inside their dashed frame) to move them together; the arrow keys nudge them. Undo puts it back.'),
       h('li', null, h('b', { text: 'Right-click' }), ' a leg, a place, a plan or the timeline for what you can do with it. Esc cancels a new place, leg or plan, or unsaved changes (Undo brings them back), and Enter saves. Drag an empty part of the timeline to scroll it; double-click a place’s row for a new leg there.'),
@@ -5879,7 +5885,8 @@ function builderCosts() {
 function updateBuilderTotal() {
   const e = $('#bTotal'); if (!e || !B) return;
   const c = builderCosts(), budget = +S.budget || 0;
-  e.replaceChildren(`Legs ${money(c.legs)} + other costs ${money(c.extra)} = `, h('b', { text: `${money(c.total)} per head` }),
+  e.replaceChildren(); // with no budget there is no meter, and no space before it
+  putIn(e, `Legs ${money(c.legs)} + other costs ${money(c.extra)} = `, h('b', { text: `${money(c.total)} per head` }),
     budget > 0 ? ' ' : null, budgetMeter(c.total, budget));
 }
 // A plan saves only when it is whole: a name no other plan has, a finished route of complete legs,
@@ -6411,7 +6418,10 @@ function planPanel(p) {
     h('div', { class: 'pp-titles' }, h('h2', null, renaming && renaming.id === p.id && renaming.where === 'side' ? nameEditor(p.id) : nameTitle(p, 'side'))),
     planActs(p), close));
   if (p.issues.length) box.append(h('div', { class: 'warnbox' }, ...p.issues.map(x => h('p', { text: '⚠ ' + x }))));
-  const stat = (label, value, sub) => h('div', { class: 'it-stat' }, h('span', { class: 'it-lab', text: label }), h('b', { class: 'it-val', text: value }),
+  // the slide show, in plain sight under the name
+  if (p.legs.length) box.append(h('button', { type: 'button', class: 'btn primary pp-play', 'data-ico': 'play', title: 'Every stop and leg, full screen',
+    onclick: () => startShow(p.id) }, h('span', { text: 'Play slide show' }), h('small', { text: `${showSlides(p).length} slides` })));
+  const stat =(label, value, sub) => h('div', { class: 'it-stat' }, h('span', { class: 'it-lab', text: label }), h('b', { class: 'it-val', text: value }),
     sub == null ? null : typeof sub === 'string' ? h('small', { text: sub }) : sub);
   const span = (a, b) => a == null || b == null ? '' : new Date(a).toDateString() === new Date(b).toDateString() ? `${hm(a)} – ${hm(b)}` : `${shortDT(a)} – ${shortDT(b)}`;
   box.append(h('div', { class: 'it-stats pp-stats' },
@@ -6454,7 +6464,7 @@ function planPanel(p) {
   list.append(h('div', { class: 'pp-total', role: 'listitem' }, h('span', { text: 'Total per head' }), h('span', { text: money(p.cost) })));
   if (budget > 0) list.append(h('div', { class: 'pp-budget' + (p.cost > budget ? ' over' : ''), role: 'listitem' }, h('span', { text: `Budget ${money(budget)} per head` }),
     h('span', { text: p.cost > budget ? `${money(p.cost - budget)} over` : `${money(budget - p.cost)} left` })));
-  box.append(list, planRemarks(p));
+  putIn(box, list, planRemarks(p)); // in View, a plan with no remarks has none to show
   return box;
 }
 // Remarks: whatever you want to remember about a plan. They are kept when you leave the box, and Undo takes them back.
@@ -8390,7 +8400,7 @@ function shortcutGroups() {
       [['Wheel over the tabs'], 'Scroll the tabs', 'When there are more than fit.'],
     ]],
     ['Slide show', [
-      [['A plan’s ⋯ menu'], 'Start it', 'Slide show, there or in the plan’s right-click menu. The play icon above the timeline starts the plan in view.'],
+      [['Play slide show'], 'Start it', 'Under the plan’s name when you pick it. Also in its ⋯ and right-click menus, and the play button above the timeline starts the plan in view.'],
       [[['←'], ['→']], 'Previous or next slide', 'Or swipe, or use the arrows at the sides.'],
       [[['Space']], 'Play or pause', `A new slide every ${SHOW_MS / 1000} seconds. It stops at the last one.`],
       [[['Home'], ['End']], 'First or last slide', ''],
@@ -8628,8 +8638,6 @@ function showMedia(src, alt) {
   fr.src = bk.src = src;
   return box;
 }
-// append what is there (a slide leaves out what a plan, place or leg does not have)
-function putIn(el, ...kids) { el.append(...kids.filter(x => x != null && x !== false)); }
 function showSlide(s, pi) {
   const sl = h('div', { class: 'sh-slide sh-' + s.k }), body = h('div', { class: 'sh-body' });
   let img = null, alt = '';
@@ -8688,7 +8696,7 @@ function showSlide(s, pi) {
   sl.append(h('div', { class: 'sh-shade' }), body);
   return sl;
 }
-// Open the slide show of a plan (from its ⋯ menu, a right-click, the play icon above the timeline, or on phones)
+// Open the slide show of a plan (Play slide show under its name, its ⋯ menu, a right-click, the play button above the timeline, or on phones)
 function startShow(id) {
   closeMenus();
   if (B) { toast('Finish or cancel the plan first'); return; }
