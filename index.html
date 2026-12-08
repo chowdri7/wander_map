@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="glass">
+<html lang="en" data-look="soft">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1658,176 +1658,12 @@ body.dock-dragging,body.dock-dragging *{cursor:ns-resize !important}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 
-/* ================= Liquid glass: the look of the whole app =================
-   Only surfaces, colours and spacing change: frosted, see-through panels over a soft colour
-   backdrop, with a bright edge. Panels that sit straight on the backdrop are see-through without
-   blur (the backdrop is soft already, so it costs nothing to draw); things that float over moving
-   content (menus, dialogs, messages, the hover card, pinned names, New) are blurred. */
-html.glass{
-  --g-base:#e8eef6;
-  --g-mesh:radial-gradient(900px 620px at 8% 0%,rgba(110,205,220,.55),transparent 62%),radial-gradient(820px 600px at 96% 6%,rgba(176,158,255,.45),transparent 60%),radial-gradient(900px 700px at 88% 100%,rgba(255,190,160,.45),transparent 60%),radial-gradient(760px 620px at 0% 96%,rgba(140,220,186,.42),transparent 62%);
-  --g-panel:rgba(255,255,255,.52); --g-strong:rgba(255,255,255,.74); --g-inner:rgba(255,255,255,.56); --g-inner2:rgba(255,255,255,.34);
-  --g-edge:rgba(255,255,255,.72); --g-line:rgba(28,40,80,.10); --g-field:rgba(28,40,80,.16);
-  --g-hi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.28);
-  --g-shadow:0 12px 34px rgba(30,44,96,.10),0 2px 6px rgba(30,44,96,.06);
-  --g-blur:blur(26px) saturate(180%); --g-chart:rgba(255,255,255,.62); --g-pin:rgba(250,252,255,.66);
-  --g-toast:rgba(24,30,44,.80); --g-toast-ink:#f4f6fb;
-}
-@media (prefers-color-scheme: dark){html.glass:not([data-theme="light"]){
-  --g-base:#0a0d16;
-  --g-mesh:radial-gradient(900px 620px at 8% 0%,rgba(40,130,150,.40),transparent 62%),radial-gradient(820px 600px at 96% 6%,rgba(100,72,210,.36),transparent 60%),radial-gradient(900px 700px at 88% 100%,rgba(190,80,120,.24),transparent 60%),radial-gradient(760px 620px at 0% 96%,rgba(36,140,104,.24),transparent 62%);
-  --g-panel:rgba(24,28,40,.56); --g-strong:rgba(28,32,46,.80); --g-inner:rgba(255,255,255,.07); --g-inner2:rgba(255,255,255,.04);
-  --g-edge:rgba(255,255,255,.13); --g-line:rgba(255,255,255,.08); --g-field:rgba(255,255,255,.16);
-  --g-hi:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.03);
-  --g-shadow:0 14px 38px rgba(0,0,0,.40),0 2px 6px rgba(0,0,0,.25);
-  --g-chart:rgba(14,17,26,.52); --g-pin:rgba(20,24,34,.72); --g-toast:rgba(240,243,250,.86); --g-toast-ink:#151925;
-}}
-html.glass[data-theme="dark"]{
-  --g-base:#0a0d16;
-  --g-mesh:radial-gradient(900px 620px at 8% 0%,rgba(40,130,150,.40),transparent 62%),radial-gradient(820px 600px at 96% 6%,rgba(100,72,210,.36),transparent 60%),radial-gradient(900px 700px at 88% 100%,rgba(190,80,120,.24),transparent 60%),radial-gradient(760px 620px at 0% 96%,rgba(36,140,104,.24),transparent 62%);
-  --g-panel:rgba(24,28,40,.56); --g-strong:rgba(28,32,46,.80); --g-inner:rgba(255,255,255,.07); --g-inner2:rgba(255,255,255,.04);
-  --g-edge:rgba(255,255,255,.13); --g-line:rgba(255,255,255,.08); --g-field:rgba(255,255,255,.16);
-  --g-hi:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.03);
-  --g-shadow:0 14px 38px rgba(0,0,0,.40),0 2px 6px rgba(0,0,0,.25);
-  --g-chart:rgba(14,17,26,.52); --g-pin:rgba(20,24,34,.72); --g-toast:rgba(240,243,250,.86); --g-toast-ink:#151925;
-}
 /* the backdrop */
-html.glass body{background:var(--g-mesh),var(--g-base) !important;background-attachment:fixed !important}
-@media (max-width:700px){html.glass body{background-attachment:scroll !important}}
 /* floating panels, with a little room between them */
-@media (min-width:701px){
-  html.glass body{padding:8px}
-  html.glass .app{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;gap:8px}
-  html.glass .main{gap:8px}
-  html.glass .maincol{background:transparent;gap:8px}
-  html.glass .topbar,html.glass .graph-card,html.glass .dock,html.glass .side{border:1px solid var(--g-edge) !important;border-radius:18px !important;box-shadow:var(--g-hi),var(--g-shadow) !important}
-  html.glass .graph-card,html.glass .dock,html.glass .side{overflow:hidden}
-  html.glass .side{border-left:1px solid var(--g-edge) !important}
-}
-html.glass .topbar,html.glass .graph-card,html.glass .dock,html.glass .side,html.glass .maincol .card{background:var(--g-panel) !important}
-html.glass .topbar{margin:0}
-html.glass .graph-scroll{background:var(--g-chart);border-top-color:var(--g-line)}
-html.glass .now,html.glass .dock-body{border-color:var(--g-line)}
-html.glass .dock-body{background:transparent}
-/* inner surfaces: lighter glass */
-html.glass .btn:not(.primary):not(.on),html.glass .icon-btn{background:var(--g-inner);border-color:var(--g-ctl,var(--g-edge));box-shadow:var(--g-hi)}
-html.glass .topbar .btn:not(.primary){background:transparent;border-color:transparent;box-shadow:none}
-html.glass .topbar .btn:not(.primary):hover:not(:disabled),html.glass .btn:not(.primary):not(.on):hover:not(:disabled){background:var(--g-strong)}
-html.glass input,html.glass select,html.glass textarea{background:var(--g-inner);border-color:var(--g-field)}
-html.glass .inpre{background:var(--g-inner);border-color:var(--g-field)}
-html.glass .inpre input{background:transparent}
-html.glass .modeseg,html.glass .seg{background:var(--g-inner2);border-color:var(--g-edge)}
-html.glass .set-card,html.glass .it-stats,html.glass .pp-list{background:var(--g-inner) !important;border-color:var(--g-edge) !important}
-html.glass .legbtn,html.glass .opt,html.glass .jn-go{background:var(--g-inner);border-color:var(--g-edge)}
-html.glass .opt,html.glass .jn-go{border-left-color:var(--c)}
-html.glass .legbtn:hover,html.glass .opt:hover,html.glass .opt:focus-visible{background:var(--g-strong);border-color:var(--axis)}
-html.glass .opt.hl{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 10%,var(--g-strong))}
-html.glass .jn-go:hover,html.glass .jn-go:focus-visible{background:var(--g-strong);border-color:var(--g-edge);border-left-color:var(--c)}
-html.glass .jn-go.hl{background:var(--g-strong);border-color:color-mix(in srgb,var(--accent) 45%,var(--g-edge));border-left-color:var(--c)}
-html.glass .it-stat{background:var(--g-inner2)}
-html.glass .it-stats{background:transparent !important}
-html.glass .it-stat{box-shadow:0 0 0 1px var(--g-line)}
-html.glass .modal-body{background:transparent}
-html.glass table.plans thead th,html.glass table.itin th{background:var(--g-inner2)}
-html.glass .notice{background:var(--g-inner);border-color:var(--g-edge)}
 /* floating over moving content: blurred */
-html.glass .menu-pop,html.glass .modal-card,html.glass .tour-card,html.glass .scrubtip{background:var(--g-strong) !important;border-color:var(--g-edge) !important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi),var(--g-shadow) !important}
-html.glass .modal-card,html.glass .tour-card{border-radius:20px}
-html.glass .menu-pop{border-radius:14px}
-html.glass .modal{background:rgba(14,18,30,.26)}
-html.glass .toast{background:var(--g-toast) !important;color:var(--g-toast-ink) !important;border:1px solid var(--g-edge);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-radius:14px}
-html.glass .toast .btn{color:var(--g-toast-ink) !important;background:transparent !important;border-color:color-mix(in srgb,var(--g-toast-ink) 35%,transparent) !important;box-shadow:none !important}
 /* the pinned place names frost the chart that scrolls under them */
-html.glass #pinSvg{-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
-html.glass #pinSvg .pinbg{fill:var(--g-pin)}
-/* New: tinted glass with a bright edge, still with no hover effect */
-html.glass .btn.primary.fabbtn,html.glass .btn.primary.fabbtn:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 84%,transparent) !important;border-color:color-mix(in srgb,#fff 38%,transparent) !important;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.08) !important;border-radius:18px}
-html.glass .btn.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-/* the Details panel's own header and footer sit on the same glass */
-html.glass .side-head,html.glass .side-foot{background:transparent;border-color:var(--g-line)}
-html.glass .held-bar{background:color-mix(in srgb,var(--warn-bg) 78%,transparent);border-color:var(--g-line)}
-/* ---------- motion and Liquid glass: review fixes ---------- */
-/* motion: Liquid glass hides the keyboard focus ring on every button, New included */
-html.glass .btn:not(.primary):not(.on):focus-visible,html.glass .btn.primary:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent)}
-html.glass .toast .btn:focus-visible,html.glass .btn.primary.fabbtn:focus-visible,html.glass .btn.primary.fabbtn:focus-visible:hover:not(:disabled){box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent) !important}
-/* glass-light: Liquid glass hides the keyboard focus ring on every .btn and clears the open-menu look on  */
-/* glass: keep the keyboard focus ring and the open-menu look on buttons */
-html.glass .btn:focus-visible,html.glass .btn:not(.primary):not(.on):focus-visible{box-shadow:0 0 0 2px var(--g-base),0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent)}
-html.glass .btn.primary.fabbtn:focus-visible,html.glass .btn.primary.fabbtn:focus-visible:hover:not(:disabled){box-shadow:0 0 0 2px var(--g-base),0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent) !important}
-html.glass .toast .btn:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--g-toast-ink) 60%,transparent) !important}
-html.glass .menu.open > [data-menu-btn]:not(.primary){background:var(--g-strong);border-color:var(--g-ctl,var(--g-field))}
-html.glass .menu.open > .btn.primary.fabbtn{background:color-mix(in srgb,var(--accent) 86%,var(--ink)) !important}
-/* glass-light: At 900px and below the Details panel lies over the timeline as an unblurred 52% panel, so  */
-/* glass: where the Details panel lies over the timeline (900px and below) it is frosted, like the other floating panels.
-   The blur is on a layer behind its content, not on the panel itself, so the panel's More actions menu
-   (position:fixed, placed against the window) is not moved or clipped by the panel */
-@media (max-width:900px){
-  html.glass .side{background:var(--g-strong) !important}
-  html.glass .side::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
-}
-/* glass-light: Glass !important on .jn-go removes the plan-colour bar, the hover and the timeline-linked  */
-/* glass: journey rows keep their colour bar, their hover and the highlight that follows the timeline */
-html.glass .jn-go{border-left-color:var(--c) !important}
-html.glass .legbtn:hover,html.glass .jn-go:hover,html.glass .jn-go:focus-visible{background:var(--g-strong) !important}
-html.glass .jn-go.hl{background:color-mix(in srgb,var(--accent) 10%,var(--g-strong)) !important;border-color:color-mix(in srgb,var(--accent) 45%,transparent) !important;border-left-color:var(--c) !important}
-/* glass-dark: Liquid glass hides the keyboard focus ring on every button */
-/* glass: keep the keyboard focus ring on buttons (including New) */
-html.glass .btn:focus-visible,html.glass .btn.primary.fabbtn:focus-visible,html.glass .btn.primary.fabbtn:focus-visible:hover:not(:disabled){box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent) !important}
 /* logic: The page cross-fade swallows clicks for about 0.34s after a theme or look change */
 ::view-transition{pointer-events:none}
-/* logic: Liquid glass hides the keyboard focus ring on every button, New included */
-html.glass .btn:focus-visible,html.glass .btn:not(.primary):not(.on):focus-visible,html.glass .topbar .btn:not(.primary):focus-visible,html.glass .btn.primary.fabbtn:focus-visible,html.glass .btn.primary.fabbtn:focus-visible:hover:not(:disabled){box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent) !important}
-/* motion: Liquid glass removes New's pressed look while its menu is open */
-html.glass .menu.open > .btn.primary.fabbtn{background:color-mix(in srgb,color-mix(in srgb,var(--accent) 86%,var(--ink)) 84%,transparent) !important}
-/* glass-light: Light glass: buttons get a white edge on a white panel, so their outline disappears */
-/* glass: controls get a hairline that shows on light glass; dark keeps its bright edge */
-html.glass{--g-ctl:rgba(28,40,80,.16)}
-@media (prefers-color-scheme: dark){html.glass:not([data-theme="light"]){--g-ctl:rgba(255,255,255,.13)}}
-html.glass[data-theme="dark"]{--g-ctl:rgba(255,255,255,.13)}
-/* glass-light: Light glass: Details panel and plan-maker pieces still draw as opaque paper boxes */
-/* glass: the Details panel's chips, journey card and notes are glass too */
-html.glass .chip:not([aria-pressed="true"]){background:var(--g-inner);border-color:var(--g-ctl,var(--g-field))}
-html.glass .chip:not([aria-pressed="true"]):hover{background:var(--g-strong)}
-html.glass .journey{background:var(--g-inner2);border-color:var(--g-edge)}
-html.glass .jn-cur,html.glass .jn-unfold{background:var(--g-strong)}
-html.glass .need{background:var(--g-inner2)}
-/* glass-light: Light glass: Details rail, guide steps, budget chip, plan count and plans-table hover stay */
-/* glass: the rail, guide steps, budget chip, plan count and plan rows are glass too */
-@media (min-width:701px){
-  html.glass .rail{background:var(--g-panel);border:1px solid var(--g-edge);border-radius:18px;box-shadow:var(--g-hi),var(--g-shadow)}
-  html.glass .rail:hover{background:var(--g-strong)}
-  html.glass .rail:focus-visible{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent),var(--g-shadow)}
-}
-html.glass .gsteps li{background:var(--g-inner);border-color:var(--g-edge)}
-html.glass .dock-budget,html.glass .dock-toggle .cnt{background:var(--g-inner);border-color:var(--g-field)}
-html.glass .dock-budget:hover,html.glass .dock-toggle:hover{background:var(--g-strong)}
-html.glass table.plans tbody tr:hover,html.glass table.plans tbody tr.focus{background:color-mix(in srgb,var(--ink) 5%,transparent)}
-/* glass-dark: New button loses its open-menu state and its focus ring in glass */
-/* glass: New keeps its open state and its keyboard ring (still no hover effect, no drop shadow) */
-html.glass .menu.open > .btn.primary.fabbtn{background:color-mix(in srgb,var(--accent) 86%,var(--ink)) !important;border-color:transparent !important}
-html.glass .btn.primary.fabbtn:focus-visible,html.glass .btn.primary.fabbtn:focus-visible:hover:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.08),0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent) !important}
-/* glass-dark: Menu triggers lose their 'open' look, and the toast Undo button loses its hover, in glass */
-html.glass .menu.open > .btn[data-menu-btn]:not(.primary){background:var(--g-strong);border-color:var(--axis);color:var(--ink)}
-html.glass .toast .btn:hover:not(:disabled){background:color-mix(in srgb,var(--g-toast-ink) 14%,transparent) !important;border-color:color-mix(in srgb,var(--g-toast-ink) 60%,transparent) !important}
-/* glass-dark: At 900px and below the Details panel floats over the timeline as unblurred 56% glass, so t */
-/* glass: where Details floats over the timeline, keep it readable (no backdrop-filter: it would re-anchor the fixed menus inside it) */
-@media (max-width:900px){html.glass .side{background:color-mix(in srgb,var(--surface) 94%,transparent) !important}}
-/* logic: Liquid glass drops the New button's 'menu open' state */
-html.glass .menu.open > .btn.primary.fabbtn,html.glass .menu.open > .btn.primary.fabbtn:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 86%,var(--ink)) !important;border-color:transparent !important}
-/* logic: In glass, the Details panel floats over the timeline at 900px and below without blur */
-@media (max-width:900px){html.glass .side{background:var(--g-strong) !important}} /* frosted by the layer behind its content (above), so its menus open in place */
-/* motion: The glass Settings card cannot frost the page: .modal's own backdrop-filter and its opacit */
-html.glass .modal{-webkit-backdrop-filter:none;backdrop-filter:none}
-html.glass .modal:not([hidden]){animation-name:wmTint}
-@keyframes wmTint{from{background-color:transparent}}
-/* glass-light: Glass removes the sample bar's amber tint and the held-changes warning fill; the guide not */
-/* glass: the sample bar, the held-changes bar and the tinted notices keep their tints, as see-through glass */
-html.glass .samplebar{background:color-mix(in srgb,var(--s4) 16%,var(--g-inner));border-color:color-mix(in srgb,var(--s4) 40%,transparent)}
-html.glass .held-bar{background:color-mix(in srgb,var(--warn-bg) 78%,transparent)}
-html.glass #guideNote{background:color-mix(in srgb,var(--accent) 10%,var(--g-inner))}
-html.glass #noTimeHint,html.glass #saveNote{background:color-mix(in srgb,var(--warn-bg) 78%,transparent)}
-/* glass-dark: Settings card frost does nothing because the overlay behind it has its own backdrop-filter */
-html.glass .modal{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* ================= tabs, panels, auto-fit, more motion ================= */
 /* plan tabs, shaped like a browser's: the chosen tab joins the timeline below it, and its shape glides */
 .viewtabs{position:relative;display:flex;align-items:flex-end;gap:2px;margin:0 !important;padding:6px 14px 0 !important;background:var(--surface2);border-bottom:1px solid var(--border);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex:none}
@@ -1862,18 +1698,9 @@ html.glass .modal{-webkit-backdrop-filter:none;backdrop-filter:none}
   .main:not(.side-hidden) .graph-card .vtabs-wrap,.main:not(.side-hidden) .graph-card > .notice{margin-right:calc(var(--side-wd) + 8px)}
   .side-dragging .graph-card .card-head,.side-dragging .graph-card .vtabs-wrap,.side-dragging .graph-card > .notice{transition:none}
   /* the plans panel ends where the details panel begins, so its sort and its list stay in view */
-  html.glass .dock-sheet{transition:right .32s var(--ease-out),box-shadow .28s var(--ease-out),background-color .28s}
   .main:not(.side-hidden) .dock-sheet{right:calc(var(--side-wd) + 8px) !important}
   .side-dragging .dock-sheet{transition:none !important}
-  /* over the timeline it is liquid glass, frosted deep enough that the legs and the sky behind it are only soft colour.
-     The frost is on a layer behind the panel's content, never on the panel itself: a frosted panel becomes the frame
-     that its menus (position:fixed, placed against the window) are placed in, and they would open off the screen */
-  html.glass .side{background-color:var(--g-strong) !important;background-image:linear-gradient(180deg,var(--g-sheen),transparent 46%) !important;
-    -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--g-hi),-16px 0 40px rgba(10,16,36,.26) !important}
-  html.glass .side::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
-    -webkit-backdrop-filter:blur(34px) saturate(180%);backdrop-filter:blur(34px) saturate(180%)}
   /* and it slides in and out without fading: while the panel fades, the layer behind its content has nothing to frost */
-  html.glass .side,html.glass .main.side-hidden .side{opacity:1}
 }
 /* the drag edge on the details panel's left side */
 .side-split{position:absolute;left:0;top:0;bottom:0;width:8px;z-index:7;cursor:ew-resize;touch-action:none;outline:none}
@@ -1898,71 +1725,11 @@ body.side-dragging,body.side-dragging *{cursor:ew-resize !important}
 #fit[aria-pressed="true"],#arrangeBtn[aria-pressed="true"]{background:var(--accent-soft) !important;border-color:color-mix(in srgb,var(--accent) 45%,transparent) !important;color:var(--accent) !important}
 /* the colour line across the top follows the header's own corners */
 .topbar::before{inset:0 !important;height:auto !important;border-radius:inherit;background:linear-gradient(90deg,var(--strip-n) 0%,var(--strip-d) 22%,var(--strip-y) 45%,var(--strip-y) 58%,var(--strip-k) 78%,var(--strip-n) 100%) top/100% 3px no-repeat !important;pointer-events:none}
-/* glass: the tab strip and the chosen tab */
-html.glass .viewtabs{background:var(--g-inner2);border-bottom-color:var(--g-line)}
-html.glass .vt-ind{background:var(--g-chart);border-color:var(--g-edge);box-shadow:var(--g-hi)}
-html.glass .vt-ind::before{background:radial-gradient(circle at 0 0,transparent 9.5px,var(--g-chart) 10px)}
-html.glass .vt-ind::after{background:radial-gradient(circle at 100% 0,transparent 9.5px,var(--g-chart) 10px)}
-html.glass .vtab + .vtab::after{background:var(--g-field)}
-html.glass #fit[aria-pressed="true"],html.glass #arrangeBtn[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,var(--g-inner)) !important}
-/* ================= Liquid glass, all the way through: controls, not only panels ================= */
-/* a soft sheen across the top of every glass panel, as light falls on curved glass */
-html.glass .topbar,html.glass .graph-card,html.glass .dock,html.glass .side,html.glass .rail,html.glass .modal-card,html.glass .tour-card,html.glass .menu-pop{background-image:linear-gradient(180deg,var(--g-sheen),transparent 46%) !important}
-html.glass{--g-sheen:rgba(255,255,255,.42)}
-@media (prefers-color-scheme: dark){html.glass:not([data-theme="light"]){--g-sheen:rgba(255,255,255,.05)}}
-html.glass[data-theme="dark"]{--g-sheen:rgba(255,255,255,.05)}
-/* buttons become glass capsules; icon buttons become glass circles */
-html.glass .btn{border-radius:999px}
-html.glass .btn.icon,html.glass .icon-btn{border-radius:50%}
-html.glass .btn:not(.primary):not(.on):not(.fabbtn){-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)}
-html.glass .btn.primary:not(.fabbtn){background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%);border-color:color-mix(in srgb,#fff 30%,var(--accent))}
-html.glass .btn.small.primary.icon{border-radius:50%}
-/* the header's tools sit together in one glass capsule */
-html.glass .topbar .tgroup{padding:2px;border-radius:999px;background:var(--g-inner2);border:1px solid var(--g-edge);box-shadow:var(--g-hi)}
-html.glass .topbar .tgroup .btn.icon{width:30px;height:30px} /* 36px in all, the same as the Edit and View switch */
 #toolbar{min-height:36px} /* the top bar keeps its height whichever buttons a mode shows */
-html.glass .topbar .btn.icon:not(.primary){border-radius:50%}
-html.glass .topbar #themeBtn,html.glass .topbar #settingsBtn,html.glass .topbar #keysBtn,html.glass .topbar #helpBtn{background:var(--g-inner2) !important;border:1px solid var(--g-edge) !important;box-shadow:var(--g-hi) !important;border-radius:50%}
-html.glass .topbar #themeBtn:hover,html.glass .topbar #settingsBtn:hover,html.glass .topbar #keysBtn:hover,html.glass .topbar #helpBtn:hover{background:var(--g-strong) !important}
-html.glass .tb-sep{background:var(--g-line)}
-/* switches and segmented controls: a glass track with a bright, raised thumb */
-html.glass .modeseg{background:var(--g-inner2) !important;border:1px solid var(--g-edge) !important;box-shadow:var(--g-hi)}
-html.glass .modeseg::before{background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 8px color-mix(in srgb,var(--accent) 30%,transparent)}
-html.glass .seg{background:var(--g-inner2) !important;border-color:var(--g-edge) !important;box-shadow:var(--g-hi)}
-html.glass .seg button[aria-checked="true"]{background:var(--g-strong) !important;box-shadow:var(--g-hi),0 1px 4px rgba(20,30,60,.12) !important}
-html.glass .switch span{background:var(--g-field);box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
-html.glass .switch input:checked + span{background:var(--accent);background-image:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 60%)}
-html.glass .switch span::after{box-shadow:0 1px 3px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.9)}
-/* fields: rounder, glassy */
-html.glass input:not([type=checkbox]):not([type=radio]):not([type=range]),html.glass select,html.glass textarea,html.glass .inpre{border-radius:12px}
-html.glass .inpre input{border-radius:0}
-html.glass input:focus,html.glass select:focus,html.glass textarea:focus,html.glass .inpre:focus-within{background:var(--g-strong)}
-html.glass input[type=range]{accent-color:var(--accent)}
 /* chips, tags, the budget chip, the plan count, bars */
-html.glass .chip,html.glass .tag,html.glass .dock-budget,html.glass .dock-toggle .cnt{background:var(--g-inner) !important;border-color:var(--g-edge) !important;box-shadow:var(--g-hi)}
-html.glass .chip[aria-pressed="true"],html.glass .tag.in{background:var(--ink) !important;color:var(--surface) !important;border-color:transparent !important}
-html.glass .bar,html.glass .bm-bar{background:var(--g-field) !important}
-/* the plan bar, notices and the status line read as glass strips */
-html.glass .planbar{background:var(--g-inner2);border-radius:0 12px 12px 0;padding-top:6px;padding-bottom:6px}
-html.glass .notice{border-radius:14px}
-html.glass .now{background:var(--g-inner2)}
 /* tables and lists */
-html.glass table.plans tbody tr:hover td,html.glass table.plans tbody tr.focus td{background:var(--g-inner2)}
-html.glass .pp-list,html.glass .it-stats,html.glass .set-card{border-radius:16px !important}
-html.glass .pp-wait{background:var(--g-inner2)}
 /* the place picture tile */
-html.glass .nimg-add{background:var(--g-inner2) !important;border-color:var(--g-field) !important;border-radius:16px}
-html.glass .nimg img{border-radius:16px}
 /* rounder floating things */
-html.glass .modal-card,html.glass .tour-card{border-radius:24px}
-html.glass .menu-pop{border-radius:16px;padding:6px}
-html.glass .menu-pop [role=menuitem]{border-radius:10px}
-html.glass .toast{border-radius:999px;padding-left:18px}
-html.glass .btn.primary.fabbtn,html.glass .btn.primary.fabbtn:hover:not(:disabled){border-radius:999px !important}
-html.glass .scrubtip{border-radius:16px}
-/* the dock grip and the panel edge in glass */
-html.glass .dock-split::after{background:var(--g-field)}
-html.glass .side-split::after{background:var(--g-field)}
 /* the closed details panel leaves no line behind */
 @media (min-width:901px){.main.side-hidden .side{border-width:0 !important}}
 /* the sky drawn below the chart shows in space that opens up while a panel moves (it adds no scrolling) */
@@ -1971,20 +1738,6 @@ html.glass .side-split::after{background:var(--g-field)}
    One panel anchored to the bottom: closed, it is just its bar; open, it grows upwards over the timeline with the
    bar on top and the plans below it. Its place in the page stays the bar's height, so the timeline keeps its full
    size and is never squeezed or redrawn while you open, close or pull the panel. */
-@media (min-width:701px){
-  html.glass section.dock{height:46px;flex:none;overflow:visible !important;z-index:9;border:0 !important;border-radius:0 !important;background:none !important;background-image:none !important;box-shadow:none !important}
-  html.glass .dock-sheet{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;
-    border:1px solid var(--g-edge);border-radius:18px;background:var(--g-panel);background-image:linear-gradient(180deg,var(--g-sheen),transparent 46%);
-    box-shadow:var(--g-hi),var(--g-shadow);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);transition:box-shadow .28s var(--ease-out),background-color .28s}
-  html.glass .dock.open .dock-sheet{background-color:var(--g-strong);box-shadow:var(--g-hi),0 -14px 34px rgba(18,28,60,.16)}
-  html.glass .dock .dock-body{position:static;flex:none;height:0;overflow:hidden;border:0;border-top:1px solid transparent;border-radius:0 0 17px 17px;background:transparent;
-    opacity:0;visibility:hidden;transition:height .28s var(--ease-out),opacity .2s ease,border-color .28s,visibility 0s linear .28s}
-  html.glass .dock.open .dock-body{height:var(--dock-h,30vh);overflow:auto;opacity:1;visibility:visible;border-top-color:var(--g-line);transition:height .28s var(--ease-out),opacity .2s ease,border-color .28s,visibility 0s}
-  html.glass .dock.resizing .dock-body{transition:none}
-  /* the grip rides on the panel's top edge, open or closed */
-  html.glass .dock .dock-split{top:-5px}
-}
-@media (prefers-reduced-motion:reduce){html.glass .dock .dock-body,html.glass .dock .dock-split{transition:none !important}}
 /* the timeline's hint, and the moment under the pointer, sit beside its title: the plans sheet never covers them */
 .card-head .now{flex:1 1 0;min-width:0;height:auto !important;min-height:0;margin:0 14px 0 16px;padding:0 !important;border:0 !important;background:none !important;overflow:hidden;font-size:12px;line-height:1.35;color:var(--muted)}
 .card-head .now .hint{margin:0;font-size:12px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -2012,7 +1765,6 @@ html.glass .side-split::after{background:var(--g-field)}
 /* the controls, in their own place at the end, on the strip's own background */
 /* the row has one background and one line under it, so the faded tabs and the list read as one strip */
 .vtabs-wrap{background:var(--surface2);border-bottom:1px solid var(--border)}
-html.glass .vtabs-wrap{background:var(--g-inner2);border-bottom-color:var(--g-line)}
 .vtabs-wrap > .viewtabs{background:transparent !important;border-bottom:0 !important}
 .vt-ctrls{flex:none;display:flex;align-items:center;padding:6px 10px 0 4px}
 .vt-ctrls[hidden]{display:none}
@@ -2023,9 +1775,7 @@ html.glass .vtabs-wrap{background:var(--g-inner2);border-bottom-color:var(--g-li
 .vt-list .vt-chev{display:inline-flex;transition:transform .22s var(--ease-out)}
 .vt-list .vt-chev::before{width:12px;height:12px}
 .vt-all.open .vt-list .vt-chev{transform:rotate(180deg)}
-html.glass .vt-list{background:var(--g-inner);border-color:var(--g-edge);box-shadow:var(--g-hi)}
 .vt-list:hover,.vt-all.open .vt-list{color:var(--ink);background:var(--surface2)}
-html.glass .vt-list:hover,html.glass .vt-all.open .vt-list{background:var(--g-strong)}
 .vt-list:focus-visible{outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent)}
 .vt-all .menu-pop{max-width:320px}
 /* the hover card: several plans on one line */
@@ -2045,14 +1795,12 @@ html.glass .vt-list:hover,html.glass .vt-all.open .vt-list{background:var(--g-st
 #axisSvg{display:block;position:sticky;top:0;z-index:4;overflow:hidden;user-select:none;-webkit-user-select:none}
 #axisSvg .headbg{fill:transparent}
 #axisSvg.lifted .headbg{fill:var(--g-pin,var(--surface))}
-html.glass #axisSvg.lifted{-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
 .axiscorner{display:block;position:sticky;top:0;z-index:6;pointer-events:none;box-sizing:border-box;border-right:1px solid var(--border);background:var(--g-pin,var(--surface))}
 .axiscorner.pinleft{left:0}
 .axiscorner{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 12px 0 16px;overflow:hidden}
 .axiscorner .ac-month{margin-bottom:2px;font:600 15px/1.2 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .axiscorner .ac-span{font-size:11.5px;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .axiscorner.lifted{border-right-color:var(--axis);box-shadow:5px 0 8px rgba(0,0,0,.07)}
-html.glass .axiscorner{-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
 .viewonly #axisSvg,.viewonly .axiscorner{display:none !important}
 /* the time under the pointer while arranging */
 #graph .hoverline{stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3;opacity:.65;pointer-events:none}
@@ -2069,7 +1817,6 @@ html.glass .axiscorner{-webkit-backdrop-filter:blur(16px) saturate(170%);backdro
 .timebox .dtclock:hover,.datebox .dtcal[aria-expanded="true"],.timebox .dtclock[aria-expanded="true"]{background:var(--surface2);color:var(--ink)}
 /* the app's calendar and clock */
 .pickpop{position:fixed;z-index:90;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);color:var(--ink);font:13px var(--font);animation:wmFade .14s ease}
-html.glass .pickpop{background-color:var(--g-strong);background-image:linear-gradient(180deg,var(--g-sheen),transparent 46%);border-color:var(--g-edge);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi),var(--g-shadow)}
 .calpop{width:268px}
 .cal-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .cal-title{flex:1;text-align:center;font:600 14px var(--serif);letter-spacing:-.005em}
@@ -2082,7 +1829,6 @@ html.glass .pickpop{background-color:var(--g-strong);background-image:linear-gra
 .cal-day.today{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 70%,transparent);font-weight:700}
 .cal-day.on{background:var(--accent);color:var(--accent-ink,#fff);font-weight:700;opacity:1}
 .pick-foot{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border)}
-html.glass .pick-foot{border-top-color:var(--g-line,var(--border))}
 .timepop{width:220px}
 .tp-head{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:4px;text-align:center;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .tp-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
@@ -2107,9 +1853,6 @@ html.glass .pick-foot{border-top-color:var(--g-line,var(--border))}
 .imp-opt.primary{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 .imp-opt.danger b{color:var(--bad)}
 .imp-opt:focus-visible{outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent)}
-html.glass .imp-opt{background:var(--g-inner);border-color:var(--g-edge)}
-html.glass .imp-opt:hover{background:var(--g-strong)}
-html.glass .imp-opt.primary{background:color-mix(in srgb,var(--accent) 12%,var(--g-inner));border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
 /* right-click menus: the same look as every other menu, at the pointer, with the keys for each action */
 .ctx-menu{position:fixed;left:0;top:0;width:0;height:0;z-index:95}
 .ctx-pop{position:fixed;min-width:236px;max-width:360px;z-index:95}
@@ -2141,8 +1884,7 @@ body.panning,body.panning *{cursor:grabbing !important;-webkit-user-select:none 
 .pickbar[hidden]{display:none}
 .pickbar .pb-count{font-weight:650;color:var(--ink)}
 .pickbar .pb-hint{color:var(--muted);overflow:hidden;text-overflow:ellipsis;min-width:0}
-html.glass .pickbar{background:var(--g-strong);border-color:var(--g-edge);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
-.daypop{min-width:250px;padding:12px !important;display:flex;flex-direction:column;gap:9px}
+.daypop{min-width:250px;width:min(300px,calc(100vw - 16px));padding:12px !important;display:flex;flex-direction:column;gap:9px}
 .daypop .dp-head{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .daypop input[type=date]{height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit}
 .daypop .dp-btns{display:flex;gap:6px}
@@ -2172,7 +1914,6 @@ body.dragging,body.dragging *{cursor:grabbing !important;-webkit-user-select:non
 .dragtip small{font-size:11px;color:var(--muted)}
 .dragtip.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent)}
 .dragtip.bad small{color:var(--bad)}
-html.glass .dragtip{background:var(--g-strong);border-color:var(--g-edge);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
 .graph-ghost{position:absolute;z-index:2;overflow:visible;pointer-events:none;animation:wmGhost .26s ease forwards}
 @keyframes wmGhost{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.graph-ghost{display:none}}
@@ -2294,16 +2035,14 @@ body.showing{overflow:hidden}
 .fld .pick-name small,.pick-name small{display:block;margin:1px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pick-fld{margin-top:4px}
 .trips-note{font-size:12.5px;line-height:1.45}
-html.glass .trip-btn{background:var(--g-inner);border-color:var(--g-edge);box-shadow:var(--g-hi)}
 /* New: a rounded-rectangle button with a dropdown arrow, right after Undo and Redo (no hover effect) */
 #createGroup{margin-left:6px}
-.btn.primary.newbtn,html.glass .btn.primary.newbtn{height:32px;padding:0 10px 0 9px;gap:6px;border-radius:9px !important;font-weight:600;letter-spacing:.01em}
+.btn.primary.newbtn{height:32px;padding:0 10px 0 9px;gap:6px;border-radius:9px !important;font-weight:600;letter-spacing:.01em}
 .btn.primary.newbtn::before{width:16px;height:16px}
 .btn.primary.newbtn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);filter:none}
 .menu.open > .btn.primary.newbtn{background:color-mix(in srgb,var(--accent) 86%,var(--ink)) !important;border-color:transparent !important}
 #createGroup .menu-pop{min-width:270px}
-/* New, finished: "+ New" and a chevron set apart by a fine divider, with a soft glass highlight (no hover effect) */
-.btn.primary.newbtn,html.glass .btn.primary.newbtn{padding:0 0 0 11px !important;gap:7px;font:600 13px var(--font);letter-spacing:.01em;overflow:hidden;
+.btn.primary.newbtn{padding:0 0 0 11px !important;gap:7px;font:600 13px var(--font);letter-spacing:.01em;overflow:hidden;
   background-image:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 62%) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent) !important}
 .newbtn .nb-lab{line-height:1}
@@ -2322,6 +2061,436 @@ html.glass .trip-btn{background:var(--g-inner);border-color:var(--g-edge);box-sh
 #createGroup .menu-pop [role=menuitem]::before{position:relative;z-index:1;justify-self:center;width:17px;height:17px;color:var(--accent)}
 #createGroup .menu-pop [role=menuitem]:hover:not(:disabled)::after,#createGroup .menu-pop [role=menuitem]:focus-visible::after{background:color-mix(in srgb,var(--accent) 22%,transparent)}
 #createGroup .menu-pop [role=menuitem] small{font-weight:400;font-size:12px}
+/* ================= Looks: Soft (the default) and Instrument =================
+   Settings > Appearance > Look switches them (data-look on <html>, kept with the other settings).
+   Each look sets the app's own colour names, its type and its corners, in light and in dark;
+   the parts below follow those names. Soft: big rounded shapes, a round geometric typeface,
+   tonal colour. Instrument: a flight tracker's panel, fixed-width figures, amber on near-black. */
+html[data-look="soft"]{
+  --font:"Ubuntu Sans","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"URW Gothic","Century Gothic","Avenir Next",Futura,"Ubuntu Sans",sans-serif;
+  --num:var(--font); --head-w:600;
+  --gap:12px; --r-panel:24px; --r-ctl:14px; --r-sm:11px; --r:14px; --r-lg:20px;
+}
+html[data-look="ins"]{
+  --font:"Nimbus Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:var(--font);
+  --num:"Ubuntu Sans Mono","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --head-w:700;
+  --gap:8px; --r-panel:16px; --r-ctl:11px; --r-sm:9px; --r:11px; --r-lg:14px;
+}
+/* Soft, light */
+html[data-look="soft"]{
+  color-scheme:light;
+  --page:#e8ecf6; --frame:#e8ecf6; --surface:#ffffff; --surface2:#f0f3fa; --surface3:#e3e8f4; --well:#eef1f8;
+  --cont:#dfe5ff; --cont-ink:#172577; --lane:#eef1f8;
+  --ink:#171a24; --ink2:#4a4f63; --muted:#6c7186;
+  --grid:rgba(25,35,90,.06); --axis:rgba(25,35,90,.17); --border:rgba(25,35,90,.09);
+  --accent:#2a4de0; --accent-ink:#ffffff; --accent-soft:rgba(42,77,224,.10); --accent-text:#2a4de0;
+  --good:#0f845a; --bad:#c93a2b; --warn-bg:#fff3d9; --warn-ink:#73500f; --note-bg:#eef1ff; --note-ink:#26338a;
+  --s1:#3d6ff2; --s2:#f2703f; --s3:#17a673; --s4:#e2ad00; --s5:#d6559c; --s6:#5b9a2c; --s7:#7b5ce6; --s8:#df4a4a; --s9:#8d92a6;
+  --daybar:#ffe08f; --nightbar:#cdd4f2; --night:#f4f6fd; --twilight:transparent;
+  --shadow:none; --shadow-lg:0 18px 48px rgba(25,35,90,.16); --lift:0 -10px 30px rgba(25,35,90,.10);
+}
+/* Soft, dark */
+@media (prefers-color-scheme: dark){html[data-look="soft"]:not([data-theme="light"]){
+  color-scheme:dark;
+  --page:#0d0f15; --frame:#0d0f15; --surface:#171a22; --surface2:#20242e; --surface3:#2a2f3b; --well:#12141b;
+  --cont:#262f5c; --cont-ink:#dde3ff; --lane:#1e222c;
+  --ink:#eceef6; --ink2:#b2b7cb; --muted:#8a90a5;
+  --grid:rgba(220,226,255,.045); --axis:rgba(220,226,255,.16); --border:rgba(220,226,255,.08);
+  --accent:#a9b8ff; --accent-ink:#101a55; --accent-soft:rgba(169,184,255,.14); --accent-text:#a9b8ff;
+  --good:#55d6a3; --bad:#ff8a7a; --warn-bg:#33291a; --warn-ink:#f0c879; --note-bg:#1d2340; --note-ink:#c3ccff;
+  --s1:#86a9ff; --s2:#ff9c6e; --s3:#55d6a3; --s4:#ffd65a; --s5:#ff8cc6; --s6:#a6d672; --s7:#b49cff; --s8:#ff8080; --s9:#8d93a8;
+  --daybar:#4b5583; --nightbar:#262c47; --night:rgba(0,0,0,.22); --twilight:transparent;
+  --shadow:none; --shadow-lg:0 18px 50px rgba(0,0,0,.5); --lift:0 -10px 30px rgba(0,0,0,.35);
+}}
+html[data-look="soft"][data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0d0f15; --frame:#0d0f15; --surface:#171a22; --surface2:#20242e; --surface3:#2a2f3b; --well:#12141b;
+  --cont:#262f5c; --cont-ink:#dde3ff; --lane:#1e222c;
+  --ink:#eceef6; --ink2:#b2b7cb; --muted:#8a90a5;
+  --grid:rgba(220,226,255,.045); --axis:rgba(220,226,255,.16); --border:rgba(220,226,255,.08);
+  --accent:#a9b8ff; --accent-ink:#101a55; --accent-soft:rgba(169,184,255,.14); --accent-text:#a9b8ff;
+  --good:#55d6a3; --bad:#ff8a7a; --warn-bg:#33291a; --warn-ink:#f0c879; --note-bg:#1d2340; --note-ink:#c3ccff;
+  --s1:#86a9ff; --s2:#ff9c6e; --s3:#55d6a3; --s4:#ffd65a; --s5:#ff8cc6; --s6:#a6d672; --s7:#b49cff; --s8:#ff8080; --s9:#8d93a8;
+  --daybar:#4b5583; --nightbar:#262c47; --night:rgba(0,0,0,.22); --twilight:transparent;
+  --shadow:none; --shadow-lg:0 18px 50px rgba(0,0,0,.5); --lift:0 -10px 30px rgba(0,0,0,.35);
+}
+/* Instrument, light */
+html[data-look="ins"]{
+  color-scheme:light;
+  --page:#d9d9d6; --frame:#d9d9d6; --surface:#f6f6f4; --surface2:#e9e9e6; --surface3:#dcdcd8; --well:#e4e4e1;
+  --cont:#dcdcd8; --cont-ink:#0d0d0e; --lane:transparent;
+  --ink:#0d0d0e; --ink2:#4a4a4f; --muted:#6a6a70;
+  --grid:rgba(0,0,0,.05); --axis:rgba(0,0,0,.17); --border:rgba(0,0,0,.09);
+  --accent:#f2a100; --accent-ink:#1d1300; --accent-soft:rgba(242,161,0,.16); --accent-text:#8f5b00;
+  --good:#0c8a55; --bad:#c4321f; --warn-bg:#fbefd2; --warn-ink:#6b4a00; --note-bg:#e6ebf2; --note-ink:#24476f;
+  --s1:#1f6fe0; --s2:#e2621b; --s3:#0f9d63; --s4:#c99a00; --s5:#d0428a; --s6:#4f8f1f; --s7:#6a4fd6; --s8:#d43c3c; --s9:#85858b;
+  --daybar:transparent; --nightbar:transparent; --night:rgba(0,0,0,.045); --twilight:transparent;
+  --shadow:none; --shadow-lg:0 16px 40px rgba(0,0,0,.18); --lift:0 -10px 28px rgba(0,0,0,.10);
+}
+/* Instrument, dark */
+@media (prefers-color-scheme: dark){html[data-look="ins"]:not([data-theme="light"]){
+  color-scheme:dark;
+  --page:#060607; --frame:#060607; --surface:#111214; --surface2:#1b1c1f; --surface3:#26272b; --well:#08080a;
+  --cont:#26272b; --cont-ink:#f4f4f1; --lane:transparent;
+  --ink:#f4f4f1; --ink2:#a6a6ab; --muted:#808187;
+  --grid:rgba(255,255,255,.045); --axis:rgba(255,255,255,.14); --border:rgba(255,255,255,.08);
+  --accent:#ffb224; --accent-ink:#1d1300; --accent-soft:rgba(255,178,36,.14); --accent-text:#ffb224;
+  --good:#46d49b; --bad:#ff6b5e; --warn-bg:#2b2210; --warn-ink:#ffcf70; --note-bg:#17202c; --note-ink:#a9c9f2;
+  --s1:#64a9ff; --s2:#ff8d45; --s3:#46d49b; --s4:#ffd43f; --s5:#ff7ab8; --s6:#9ad15a; --s7:#b08cff; --s8:#ff6b6b; --s9:#8a8b90;
+  --daybar:transparent; --nightbar:transparent; --night:rgba(0,0,0,.42); --twilight:transparent;
+  --shadow:none; --shadow-lg:0 16px 44px rgba(0,0,0,.6); --lift:0 -10px 30px rgba(0,0,0,.5);
+}}
+html[data-look="ins"][data-theme="dark"]{
+  color-scheme:dark;
+  --page:#060607; --frame:#060607; --surface:#111214; --surface2:#1b1c1f; --surface3:#26272b; --well:#08080a;
+  --cont:#26272b; --cont-ink:#f4f4f1; --lane:transparent;
+  --ink:#f4f4f1; --ink2:#a6a6ab; --muted:#808187;
+  --grid:rgba(255,255,255,.045); --axis:rgba(255,255,255,.14); --border:rgba(255,255,255,.08);
+  --accent:#ffb224; --accent-ink:#1d1300; --accent-soft:rgba(255,178,36,.14); --accent-text:#ffb224;
+  --good:#46d49b; --bad:#ff6b5e; --warn-bg:#2b2210; --warn-ink:#ffcf70; --note-bg:#17202c; --note-ink:#a9c9f2;
+  --s1:#64a9ff; --s2:#ff8d45; --s3:#46d49b; --s4:#ffd43f; --s5:#ff7ab8; --s6:#9ad15a; --s7:#b08cff; --s8:#ff6b6b; --s9:#8a8b90;
+  --daybar:transparent; --nightbar:transparent; --night:rgba(0,0,0,.42); --twilight:transparent;
+  --shadow:none; --shadow-lg:0 16px 44px rgba(0,0,0,.6); --lift:0 -10px 30px rgba(0,0,0,.5);
+}
+
+/* ---------- the page: panels on a plain backdrop, with room between them ---------- */
+html[data-look] body{background:var(--page);font-family:var(--font);letter-spacing:0}
+html[data-look] .topbar::before{display:none}
+html[data-look] :is(.topbar h1,.card-head h2,.insp-head h2,.modal-head h2,.dock-title,.trip-btn b,.ac-month,.cal-title,.pp-day){font-family:var(--serif);font-weight:var(--head-w)}
+html[data-look] .brand-mark{border-radius:calc(var(--r-ctl) - 4px)}
+@media (min-width:701px){
+  html[data-look] body{padding:var(--gap)}
+  html[data-look] .app{height:calc(100dvh - 2 * var(--gap));background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;gap:var(--gap)}
+  html[data-look] .main{gap:var(--gap)}
+  html[data-look] .maincol{background:transparent;gap:var(--gap)}
+  html[data-look] :is(.topbar,.graph-card,.side){border:0 !important;border-radius:var(--r-panel) !important;box-shadow:none !important}
+  html[data-look] :is(.graph-card,.side){overflow:hidden}
+  html[data-look] .topbar{padding:9px 12px 9px 14px}
+}
+html[data-look] :is(.topbar,.graph-card,.side,.maincol .card){background:var(--surface) !important}
+html[data-look] .topbar{margin:0;border-bottom:0}
+html[data-look] .graph-scroll{background:var(--surface);border-top:0}
+html[data-look] .tb-sep{background:var(--axis)}
+/* the plans panel: one sheet anchored to the bottom that grows up over the timeline */
+@media (min-width:701px){
+  html[data-look] section.dock{height:46px;flex:none;overflow:visible !important;z-index:9;border:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important}
+  html[data-look] .dock-sheet{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;border-radius:var(--r-panel);background:var(--surface);
+    transition:right .32s var(--ease-out),box-shadow .28s var(--ease-out)}
+  html[data-look] .dock.open .dock-sheet{box-shadow:var(--lift)}
+  html[data-look] .dock .dock-body{position:static;flex:none;height:0;overflow:hidden;border:0;border-top:1px solid transparent;border-radius:0 0 var(--r-panel) var(--r-panel);background:transparent;
+    opacity:0;visibility:hidden;transition:height .28s var(--ease-out),opacity .2s ease,border-color .28s,visibility 0s linear .28s}
+  html[data-look] .dock.open .dock-body{height:var(--dock-h,30vh);overflow:auto;opacity:1;visibility:visible;border-top-color:var(--border);transition:height .28s var(--ease-out),opacity .2s ease,border-color .28s,visibility 0s}
+  html[data-look] .dock.resizing .dock-body{transition:none}
+  html[data-look] .dock .dock-split{top:-5px}
+}
+@media (min-width:901px){
+  html[data-look] .main:not(.side-hidden) .dock-sheet{right:calc(var(--side-wd) + var(--gap)) !important}
+  html[data-look] .main:not(.side-hidden) .graph-card :is(.vtabs-wrap,> .notice){margin-right:calc(var(--side-wd) + var(--gap))}
+  html[data-look] .side-dragging .dock-sheet{transition:none !important}
+}
+@media (prefers-reduced-motion:reduce){html[data-look] .dock .dock-body,html[data-look] .dock .dock-split,html[data-look] .dock-sheet{transition:none !important}}
+html[data-look] :is(.dock-budget,.dock-toggle .cnt){border:0;background:var(--surface2)}
+html[data-look] .dock-toggle:hover,html[data-look] .dock-budget:hover{background:var(--surface2)}
+html[data-look] :is(.dock-split,.side-split)::after{background:var(--axis)}
+@media (max-width:900px){html[data-look] .side{background:var(--surface) !important;box-shadow:var(--shadow-lg) !important}}
+
+/* ---------- controls ---------- */
+html[data-look] .btn{border:0;background:var(--surface2);color:var(--ink);font-weight:600;border-radius:var(--r-ctl)}
+html[data-look] .btn:hover:not(:disabled){background:var(--surface3)}
+html[data-look] .btn.primary,html[data-look] .btn.primary:hover:not(:disabled){background:var(--accent);color:var(--accent-ink)}
+html[data-look] .btn.primary:hover:not(:disabled){filter:brightness(1.05)}
+html[data-look] .btn.danger{color:var(--bad)}
+html[data-look] .topbar .btn:not(.primary){background:transparent;border-color:transparent;color:var(--ink2)}
+html[data-look] .topbar .btn:not(.primary):hover:not(:disabled){background:var(--surface2);color:var(--ink)}
+html[data-look] .menu.open > .btn[data-menu-btn]:not(.primary){background:var(--surface3);color:var(--ink)}
+html[data-look] .menu.open > .btn.primary{filter:brightness(.94)}
+html[data-look] .btn:focus-visible,html[data-look] .topbar .btn:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 60%,transparent)}
+html[data-look] .icon-btn{border-radius:var(--r-sm)}
+html[data-look] .icon-btn:hover{background:var(--surface2);color:var(--ink)}
+/* names on buttons: the same corners as every other button, not pills */
+html[data-look].labels .btn.icon:not(.lkrow .btn):not(.pickpop .btn):not(.topbar .btn):not(#fit):not([data-ico="dots"]),html[data-look].labels #arrangeBtn,html[data-look].labels #dayBtn,html[data-look].labels #costBtn,html[data-look].labels #keyBtn,html[data-look].labels #showBtn{border-radius:var(--r-ctl) !important}
+html[data-look] .btn.primary.newbtn,html[data-look] .btn.primary.newbtn:hover:not(:disabled){border-radius:var(--r-ctl) !important}
+html[data-look] .trip-btn{border-radius:var(--r-ctl);background:transparent}
+html[data-look] .trip-btn:hover:not(:disabled){background:var(--surface2)}
+html[data-look] :is(.seg,.modeseg){border:0 !important;background:var(--well) !important;border-radius:calc(var(--r-ctl) + 3px) !important;box-shadow:none !important}
+html[data-look] .seg button,html[data-look] .modeseg button{border-radius:var(--r-ctl) !important}
+html[data-look] .seg button[aria-checked="true"]{background:var(--surface3) !important;color:var(--ink);box-shadow:none !important}
+html[data-look] .modeseg::before{border-radius:var(--r-ctl);background:var(--surface3);box-shadow:none}
+html[data-look] .modeseg button[aria-pressed="true"]{color:var(--ink)}
+html[data-look="soft"] .seg{background:var(--surface2) !important}
+html[data-look="soft"] .seg button[aria-checked="true"]{background:var(--cont) !important;color:var(--cont-ink)}
+html[data-look="soft"] .modeseg{background:var(--surface2) !important}
+html[data-look="soft"] .modeseg::before{background:var(--cont)}
+html[data-look="soft"] .modeseg button[aria-pressed="true"]{color:var(--cont-ink)}
+html[data-look="soft"] .set-card .seg{background:var(--surface) !important}
+/* buttons on a tinted card stand out from it */
+html[data-look] :is(.set-card,.journey,.notice) .btn:not(.primary){background:var(--surface)}
+html[data-look] :is(.set-card,.journey,.notice) .btn:not(.primary):hover:not(:disabled){background:var(--surface3)}
+html[data-look] .switch span{background:var(--surface3)}
+html[data-look] .switch input:checked + span{background:var(--accent)}
+html[data-look] .switch span::after{box-shadow:0 1px 2px rgba(0,0,0,.22)}
+html[data-look] :is(.chip,.tag){border:0 !important;background:var(--surface2) !important;border-radius:var(--r-ctl) !important}
+html[data-look] .chip:hover{background:var(--surface3) !important}
+html[data-look] :is(.chip[aria-pressed="true"],.tag.in){background:var(--ink) !important;color:var(--surface) !important}
+html[data-look] input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-look] select,html[data-look] textarea,html[data-look] .inpre{border:1px solid var(--border);background:var(--well);border-radius:var(--r-sm)}
+html[data-look] .inpre input{background:transparent;border:0;border-radius:0}
+html[data-look] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):focus,html[data-look] .inpre:focus-within{background:var(--surface);border-color:color-mix(in srgb,var(--accent) 65%,transparent)}
+html[data-look] input[type=range]{accent-color:var(--accent)}
+html[data-look] :is(.linkbtn,.ro-link,.scrubtip .st-pin,.star.ro,.bend.cur .bend-lab,.tour-step,.jn-follow){color:var(--accent-text)}
+html[data-look] #fit[aria-pressed="true"],html[data-look] #arrangeBtn[aria-pressed="true"]{background:var(--accent-soft) !important;color:var(--accent-text) !important}
+
+/* ---------- floating things: menus, dialogs, pickers, messages ---------- */
+html[data-look] :is(.menu-pop,.pickpop,.scrubtip,.tour-card,.pickbar,.dragtip){background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+html[data-look] .menu-pop{padding:6px}
+/* in dark, a menu sits on the same colour as the panel under it: a firmer edge keeps it apart */
+@media (prefers-color-scheme:dark){html[data-look]:not([data-theme="light"]) :is(.menu-pop,.pickpop,.scrubtip,.tour-card,.pickbar,.dragtip){border-color:var(--axis)}}
+html[data-look][data-theme="dark"] :is(.menu-pop,.pickpop,.scrubtip,.tour-card,.pickbar,.dragtip){border-color:var(--axis)}
+html[data-look] .menu-pop [role=menuitem]{border-radius:var(--r-sm)}
+html[data-look] .modal-card{border:0;border-radius:var(--r-panel);background:var(--surface)}
+html[data-look] .modal{background:rgba(8,10,18,.32);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-look] .set-card{border:0;background:var(--surface2);border-radius:var(--r-lg)}
+html[data-look] .toast{border-radius:var(--r-ctl)}
+html[data-look] .notice{border-radius:var(--r-lg)}
+html[data-look] :is(.imp-opt,.legbtn,.opt,.jn-go,.gsteps li){border-color:var(--border);background:var(--surface2)}
+html[data-look] .opt,html[data-look] .jn-go{border-left-color:var(--c)}
+html[data-look] :is(.legbtn,.opt,.jn-go):hover{background:var(--surface3)}
+html[data-look] .journey{background:var(--surface2);border:0;border-radius:var(--r-lg)}
+html[data-look] .nimg img,html[data-look] .nimg-add{border-radius:var(--r-lg)}
+
+/* ---------- the timeline's tabs ---------- */
+html[data-look] .vtabs-wrap{background:transparent;border-bottom:0}
+html[data-look] .viewtabs{align-items:center;gap:6px;padding:0 18px 10px !important}
+html[data-look] .vtab{height:32px;padding:0 12px !important;border-radius:var(--r-ctl) !important;color:var(--ink2);font-weight:600}
+html[data-look] .vtab + .vtab::after{display:none}
+html[data-look] .vtab:hover{background:var(--surface2) !important;color:var(--ink)}
+html[data-look] .vtab[aria-selected="true"],html[data-look] .vtab[aria-selected="true"]:hover{background:transparent !important;color:var(--ink)}
+html[data-look] .vt-ind{top:0;bottom:auto;height:32px;border:0;border-radius:var(--r-ctl);background:var(--surface3)}
+html[data-look] .vt-ind::before,html[data-look] .vt-ind::after{display:none}
+html[data-look] .vt-list{border:0;background:var(--surface2);border-radius:var(--r-ctl)}
+html[data-look] .vt-ctrls{padding:0 10px 10px 4px}
+html[data-look] .card-head{padding:14px 14px 10px 18px}
+
+/* ---------- the plans list ---------- */
+html[data-look] table.plans th{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);border-bottom:1px solid var(--border)}
+html[data-look] table.plans td{border-bottom:1px solid var(--border)}
+html[data-look] table.plans tbody tr:last-child td{border-bottom:0}
+html[data-look] table.plans tbody tr:hover,html[data-look] table.plans tbody tr.focus{background:var(--surface2);box-shadow:none}
+
+/* ---------- the details panel ---------- */
+html[data-look] .side-head,html[data-look] .side-foot{background:var(--surface);border-color:var(--border)}
+html[data-look] .pp-play{border-radius:var(--r-ctl)}
+html[data-look] .held-bar{border-color:var(--border)}
+
+/* ---------- the timeline: shared ---------- */
+html[data-look] :is(#graph,#axisSvg,#pinSvg) text{font-family:var(--font)}
+html[data-look] #pinSvg .pinbg,html[data-look] #axisSvg.lifted .headbg{fill:var(--surface)}
+html[data-look] .axiscorner{background:var(--surface);border-right:0}
+html[data-look] :is(#graph,#axisSvg,#pinSvg) .halo{stroke:var(--surface)}
+html[data-look] :is(#graph,#pinSvg) .rowband{fill:transparent}
+html[data-look] #pinSvg .pinedge{stroke:var(--border)}
+html[data-look] :is(#graph,#axisSvg) .hd-bg{fill:var(--surface)}
+html[data-look] :is(#graph,#axisSvg) .nightband{fill:var(--night)}
+html[data-look] :is(#graph,#axisSvg) .hrlbl{fill:var(--muted);font-size:10.5px;font-weight:600;text-anchor:middle}
+html[data-look] :is(#graph,#axisSvg) .axisline{stroke:var(--axis)}
+html[data-look] :is(#graph,#axisSvg) .tl{fill:var(--ink2)}
+html[data-look] :is(#graph,#axisSvg) .dl{fill:var(--ink2)}
+html[data-look] :is(#graph,#axisSvg) .nowline{stroke:var(--accent);stroke-width:1.5}
+html[data-look] :is(#graph,#axisSvg) .nowlbl{fill:var(--accent-text);font-weight:700}
+html[data-look] :is(#graph,#axisSvg) .scrubline{stroke:var(--accent);opacity:.9;stroke-dasharray:none}
+html[data-look] :is(#graph,#axisSvg) .scrubpill{fill:var(--accent)}
+html[data-look] :is(#graph,#axisSvg) .scrubtxt{fill:var(--accent-ink);dominant-baseline:central}
+html[data-look] :is(#graph,#axisSvg) .durtxt,html[data-look] :is(#graph,#axisSvg) .costtxt{stroke:none;dominant-baseline:central}
+html[data-look] :is(#graph,#axisSvg) .badge .bt{dominant-baseline:central}
+html[data-look] :is(#graph,#axisSvg) .station{fill:var(--surface);stroke:var(--axis);stroke-width:1.5}
+html[data-look] :is(#graph,#axisSvg) .leader{stroke:var(--c);opacity:.6}
+html[data-look] :is(#graph,#axisSvg) .costtag rect{fill:var(--surface);stroke:var(--c);stroke-width:1.25}
+html[data-look] #pinSvg .rowlbl{font-family:var(--serif);font-weight:var(--head-w);fill:var(--ink)}
+html[data-look] #pinSvg .rowsub{fill:var(--muted)}
+html[data-look] #pinSvg .ava{fill:var(--surface3)}
+html[data-look] #pinSvg .avatxt{fill:var(--ink2);font-weight:700;font-size:12px;text-anchor:middle;dominant-baseline:central}
+html[data-look] #pinSvg .pinlbl{fill:var(--muted);letter-spacing:.06em}
+
+/* ---------- the timeline: Soft ---------- */
+html[data-look="soft"] :is(#graph,#axisSvg) .nightband{rx:16px}
+html[data-look="soft"] :is(#graph,#axisSvg) .rowline{stroke:var(--lane);stroke-width:14;stroke-linecap:round;stroke-dasharray:none}
+html[data-look="soft"] :is(#graph,#axisSvg) .midnight{stroke:var(--axis);stroke-width:2;stroke-dasharray:1 5;stroke-linecap:round}
+html[data-look="soft"] :is(#graph,#axisSvg) .tick{display:none}
+html[data-look="soft"] :is(#graph,#axisSvg) .daypill{fill:var(--surface2);stroke:none}
+html[data-look="soft"] :is(#graph,#axisSvg) .daylbl{font-family:var(--serif);font-size:13px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+html[data-look="soft"] :is(#graph,#axisSvg) .dayseg{fill:var(--daybar)}
+html[data-look="soft"] :is(#graph,#axisSvg) .dayseg.n{fill:var(--nightbar)}
+html[data-look="soft"] :is(#graph,#axisSvg) .axisline{display:none}
+html[data-look="soft"] :is(#graph,#axisSvg) .seg{stroke-width:6;stroke-linecap:round}
+html[data-look="soft"] :is(#graph,#axisSvg) .edge:hover .seg,html[data-look="soft"] :is(#graph,#axisSvg) :is(.edge.sel,.edge.chosen) .seg{stroke-width:8}
+html[data-look="soft"] :is(#graph,#axisSvg) .pt .dot{fill:var(--c);stroke:var(--surface);stroke-width:3}
+html[data-look="soft"] :is(#graph,#axisSvg) .dwell{stroke:var(--c);stroke-width:14;stroke-linecap:round;opacity:.32}
+html[data-look="soft"] :is(#graph,#axisSvg) .wait.stacked .dwell{stroke-width:4;opacity:.7} /* plans that wait together keep their own thin lines */
+html[data-look="soft"] :is(#graph,#axisSvg) .durtag rect{fill:var(--cont);opacity:1}
+html[data-look="soft"] :is(#graph,#axisSvg) .durtag:hover rect{fill:color-mix(in srgb,var(--cont) 80%,var(--cont-ink))}
+html[data-look="soft"] :is(#graph,#axisSvg) .durtxt{fill:var(--cont-ink);font-size:11.5px;font-weight:700}
+html[data-look="soft"] :is(#graph,#axisSvg) .tl{font-size:11.5px;font-weight:600}
+html[data-look="soft"] :is(#graph,#axisSvg) .badge rect{fill:color-mix(in srgb,var(--c) 16%,var(--surface));stroke:none}
+html[data-look="soft"] :is(#graph,#axisSvg) .badge:hover rect,html[data-look="soft"] :is(#graph,#axisSvg) .badge:focus-visible rect{fill:color-mix(in srgb,var(--c) 26%,var(--surface))}
+html[data-look="soft"] :is(#graph,#axisSvg) .badge.picked rect{stroke:var(--c);stroke-width:2}
+html[data-look="soft"] :is(#graph,#axisSvg) .bufband{stroke-width:14;opacity:.18}
+html[data-look="soft"] :is(#graph,#axisSvg) .bufline{stroke-width:6;stroke-dasharray:4 5}
+html[data-look="soft"] :is(#graph,#axisSvg) .mark{stroke:var(--surface);stroke-width:3}
+html[data-look="soft"] #pinSvg .rowlbl{font-size:15px}
+html[data-look="soft"] #pinSvg .ava{fill:var(--cont)}
+html[data-look="soft"] #pinSvg .avatxt{fill:var(--cont-ink)}
+/* the colour key draws legs, waits and buffers the way this look's timeline does */
+html[data-look="soft"] .legend .kleg{stroke-width:6}
+html[data-look="soft"] .legend .kwait{stroke-width:9;opacity:.32}
+html[data-look="soft"] .legend .kbuf{stroke-width:4;stroke-dasharray:3 4}
+html[data-look="ins"] .legend .kleg{stroke-width:3}
+html[data-look="ins"] .legend .kwait{stroke-width:3;opacity:.6}
+
+/* ---------- the timeline: Instrument ---------- */
+html[data-look="ins"] :is(#graph,#axisSvg,#pinSvg) :is(.tl,.dl,.durtxt,.hrlbl,.daylbl,.costtxt,.scrubtxt,.nowlbl,.rowsub,.pinlbl){font-family:var(--num)}
+html[data-look="ins"] :is(#graph,#axisSvg) .rowline{stroke:var(--grid);stroke-width:1;stroke-dasharray:none}
+html[data-look="ins"] :is(#graph,#axisSvg) .rowsep{stroke:var(--border)}
+html[data-look="ins"] :is(#graph,#axisSvg) .midnight{stroke:var(--axis);stroke-width:1}
+html[data-look="ins"] :is(#graph,#axisSvg) .tick{stroke:var(--grid);stroke-width:1}
+html[data-look="ins"] :is(#graph,#axisSvg) .htick{stroke:var(--muted);opacity:.6}
+html[data-look="ins"] :is(#graph,#axisSvg) .htick.big{stroke:var(--ink2);opacity:1}
+html[data-look="ins"] :is(#graph,#axisSvg) .daylbl{font-size:11px;font-weight:600;letter-spacing:.06em;fill:var(--ink)}
+html[data-look="ins"] :is(#graph,#axisSvg) .hrlbl{font-weight:500}
+html[data-look="ins"] :is(#graph,#axisSvg) .seg{stroke-width:3;stroke-linecap:round}
+html[data-look="ins"] :is(#graph,#axisSvg) .edge:hover .seg,html[data-look="ins"] :is(#graph,#axisSvg) :is(.edge.sel,.edge.chosen) .seg{stroke-width:4.5}
+html[data-look="ins"] :is(#graph,#axisSvg) .pt .dot{fill:var(--surface);stroke:var(--ink);stroke-width:2.2}
+html[data-look="ins"] :is(#graph,#axisSvg) .dwell{stroke:var(--c);stroke-width:3;opacity:.9}
+html[data-look="ins"] :is(#graph,#axisSvg) .durtag rect{fill:var(--surface2);stroke:var(--axis);stroke-width:1;opacity:1}
+html[data-look="ins"] :is(#graph,#axisSvg) .durtag:hover rect{fill:var(--surface3)}
+html[data-look="ins"] :is(#graph,#axisSvg) .durtxt{fill:var(--ink);font-size:10.5px;font-weight:600}
+html[data-look="ins"] :is(#graph,#axisSvg) .tl{font-size:11px;font-weight:500}
+html[data-look="ins"] :is(#graph,#axisSvg) .badge rect{fill:var(--surface2);stroke:none}
+html[data-look="ins"] :is(#graph,#axisSvg) .badge .bt{fill:var(--ink)}
+html[data-look="ins"] :is(#graph,#axisSvg) .badge .bmark{fill:var(--c)}
+html[data-look="ins"] :is(#graph,#axisSvg) .badge:hover rect,html[data-look="ins"] :is(#graph,#axisSvg) .badge:focus-visible rect{fill:var(--surface3)}
+html[data-look="ins"] :is(#graph,#axisSvg) .badge.picked rect{stroke:var(--accent);stroke-width:1.5}
+html[data-look="ins"] :is(#graph,#axisSvg) .bufband{stroke-width:9;opacity:.16;stroke-linecap:butt}
+html[data-look="ins"] :is(#graph,#axisSvg) .bufline{stroke-width:3;stroke-dasharray:4 4;stroke-linecap:butt}
+html[data-look="ins"] :is(#graph,#axisSvg) .mark{stroke:var(--surface);stroke-width:2.5}
+html[data-look="ins"] #pinSvg .rowlbl{font-size:13.5px}
+html[data-look="ins"] #pinSvg .ava{rx:8px}
+html[data-look="ins"] .axiscorner .ac-span{font-family:var(--num);font-size:11px}
+
+/* ---------- a plan in the details panel ---------- */
+html[data-look] .pp-head{align-items:center}
+html[data-look] .pp-head .name-btn .name-txt{white-space:normal;overflow:visible;overflow-wrap:break-word} /* a long name wraps, whole words, its buttons going under it */
+html[data-look] .pp-head .key-dot{width:10px;height:10px;margin-top:0}
+html[data-look="ins"] .pp-head .key-dot{border-radius:3px}
+html[data-look="ins"] .pp-head h2{font-size:21px;letter-spacing:-.01em}
+html[data-look="soft"] .pp-head h2{font-size:23px}
+html[data-look] .pp-play{height:42px;min-height:42px;margin:0 0 18px;font-size:14px}
+html[data-look="soft"] .pp-play{height:46px;min-height:46px;border-radius:16px}
+/* Instrument: figures in a ruled row, the budget as a thin bar, each leg a departure → arrival card */
+.ins-nums{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;margin:0 0 12px;border-top:1px solid var(--axis);border-bottom:1px solid var(--axis)}
+.ins-nums div{min-width:0;padding:12px 0 12px 12px;border-left:1px solid var(--border)}
+.ins-nums div:first-child{padding-left:0;border-left:0}
+.ins-nums b{display:block;font:600 17px/1.1 var(--num);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ins-nums span{display:block;margin-top:5px;font-size:11.5px;line-height:1.25;color:var(--muted)}
+@container side (max-width:380px){
+  .ins-nums{grid-template-columns:1fr 1fr}
+  .ins-nums div:nth-child(3){padding-left:0;border-left:0}
+  .ins-nums div:nth-child(n+3){border-top:1px solid var(--border)}
+}
+.ins-budget{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:500 12px var(--num);color:var(--good)}
+.ins-budget.over{color:var(--bad)}
+.ins-budget .bar{flex:1;min-width:40px;height:4px;border-radius:2px;background:var(--surface3);overflow:hidden}
+.ins-budget .bar i{display:block;height:100%;background:var(--accent)}
+.ins-budget.over .bar i{background:var(--bad)}
+.ins-list{display:flex;flex-direction:column;gap:6px}
+.ins-day{margin:14px 0 2px;font:600 11px/1 var(--num);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.ins-list > .ins-day:first-child{margin-top:0}
+.ins-leg{padding:12px 14px 10px;border-radius:13px;background:var(--surface2);cursor:pointer;outline:none;transition:background-color .15s}
+.ins-leg:hover{background:var(--surface3)}
+.ins-leg:focus-visible{box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 60%,transparent)}
+/* both rows share one grid with equal sides, so the mode icon and the travel time under it sit on the same centre line */
+.ins-leg .r1,.ins-leg .r2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:8px}
+.ins-leg .r1{align-items:center}
+.ins-leg .end0,.ins-leg .end1{display:flex;align-items:center;gap:8px;min-width:0}
+.ins-leg .tm{flex:none;font:600 21px/1 var(--num);letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.ins-leg .tm small{margin-left:3px;font-size:11px;letter-spacing:0;color:var(--ink2)}
+.ins-leg .tm sup{margin-left:3px;font-size:10px;line-height:0;letter-spacing:0;color:var(--accent-text)}
+.ins-leg .ln{position:relative;flex:1;min-width:12px;height:2px;border-radius:1px;background:var(--c)}
+.ins-leg .end0 .ln::before,.ins-leg .end1 .ln::after{content:"";position:absolute;top:-3px;width:8px;height:8px;box-sizing:border-box;border:2px solid var(--c);border-radius:50%;background:var(--surface2);transition:background-color .15s}
+.ins-leg:hover .end0 .ln::before,.ins-leg:hover .end1 .ln::after{background:var(--surface3)}
+.ins-leg .end0 .ln::before{left:-1px}
+.ins-leg .end1 .ln::after{right:-1px}
+.ins-leg .ico{display:grid;place-items:center;width:18px;color:var(--c)}
+.ins-leg .ico::before{width:16px;height:16px}
+.ins-leg .r2{margin-top:9px;align-items:start;font-size:12.5px;line-height:1.3;color:var(--ink2)}
+.ins-leg .r2 .from{overflow-wrap:anywhere}
+.ins-leg .r2 .to{text-align:right;overflow-wrap:anywhere}
+.ins-leg .r2 .mid{padding-top:1px;font:500 11.5px/1.3 var(--num);color:var(--muted);white-space:nowrap;text-align:center}
+.ins-leg .pp-info{margin-top:8px;font-size:12.5px;color:var(--ink)}
+.ins-leg .r3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:9px;padding-top:9px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.ins-leg .r3 b{font:600 12.5px var(--num);color:var(--ink);white-space:nowrap}
+@container side (max-width:330px){.ins-leg .tm{font-size:17px}.ins-leg .tm small{font-size:10px}}
+.ins-wait{display:flex;align-items:center;gap:10px;padding:5px 0 5px 14px;font-size:12px;line-height:1.35;color:var(--muted)}
+.ins-dash{flex:none;align-self:stretch;width:2px;min-height:18px;background:repeating-linear-gradient(var(--axis) 0 3px,transparent 3px 6px)}
+.ins-wait b{flex:none;min-width:58px;font:600 11.5px var(--num);color:var(--ink2)}
+.ins-wtx{flex:1;min-width:0;overflow-wrap:anywhere}
+.ins-wait .it-wlab{color:var(--ink2)}
+.ins-wait .it-ren{flex:none}
+/* Soft: the cost on a tinted card, then the plan as a transit line with its stops */
+.soft-sum{margin:0 0 12px;padding:18px 18px 16px;border-radius:22px;background:var(--cont);color:var(--cont-ink)}
+.soft-sum .big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.soft-sum .big b{font:600 34px/1 var(--serif);letter-spacing:-.01em}
+.soft-sum .big span{font-size:14px;opacity:.8}
+.soft-sum .bar{height:10px;margin:14px 0 8px;border-radius:5px;background:color-mix(in srgb,var(--cont-ink) 14%,transparent);overflow:hidden}
+.soft-sum .bar i{display:block;height:100%;border-radius:5px;background:var(--accent)}
+.soft-sum.over .bar i{background:var(--bad)}
+.soft-sum .left{font-size:13px;font-weight:700}
+.soft-sum.over .left{color:var(--bad)}
+.soft-sum p{margin:12px 0 0;font-size:13.5px;line-height:1.5}
+.plan-panel ol.soft-steps{display:block;margin:0;padding:0;list-style:none}
+.plan-panel ol.soft-steps > li{border-left:0;padding:0;font-size:13px}
+/* time, line, words: the time and the place's name share one baseline */
+.soft-steps li{display:grid;grid-template-columns:64px 26px minmax(0,1fr);column-gap:12px;align-items:baseline}
+.soft-steps .nd{position:relative;align-self:stretch}
+.soft-steps .tm{text-align:right;font-weight:700;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.soft-steps .stop .nd i{position:absolute;z-index:1;top:1px;left:50%;width:20px;height:20px;margin-left:-10px;box-sizing:border-box;border:5px solid var(--ink);border-radius:50%;background:var(--surface)}
+.soft-steps .stop .nd::before{content:"";position:absolute;top:0;left:50%;width:6px;height:12px;margin-left:-3px;background:var(--rin,transparent)}
+.soft-steps .stop .nd::after{content:"";position:absolute;top:14px;bottom:0;left:50%;width:var(--rw,3px);margin-left:calc(var(--rw,3px) / -2);background:var(--rout,transparent)}
+.soft-steps .go .nd::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;background:var(--c)}
+.soft-steps .day .nd::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:var(--dw,3px);margin-left:calc(var(--dw,3px) / -2);background:var(--dr,transparent)}
+.soft-steps .tx{min-width:0}
+.soft-steps .stop .tx{padding:1px 0 16px}
+.soft-steps .stop b{display:block;font:600 15.5px/1.25 var(--serif);overflow-wrap:anywhere}
+.soft-steps .stop small{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--ink2)}
+.soft-steps .stop small em{font-style:normal;font-weight:700;color:var(--ink)}
+.soft-steps .stop .it-ren{display:inline-block;margin-top:3px;font-size:12px}
+.soft-steps .go{cursor:pointer;outline:none}
+.soft-steps .go .tx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:2px 0 16px}
+.mchip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:4px 13px;border-radius:15px;background:color-mix(in srgb,var(--c) 17%,var(--surface));font-weight:700;font-size:12.5px;line-height:1.3;color:var(--ink);transition:background-color .15s}
+.mchip::before{width:15px !important;height:15px !important;background:var(--c) !important}
+.soft-steps .go:hover .mchip{background:color-mix(in srgb,var(--c) 28%,var(--surface))}
+.soft-steps .go:focus-visible .mchip{box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 60%,transparent)}
+.soft-steps .fare{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums} /* fares keep to one column, at the right */
+.soft-steps .go .pp-info{flex-basis:100%;margin-top:0;font-size:12.5px;color:var(--ink2)}
+.soft-steps .day .dc{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:12px;background:var(--surface2);font-weight:700;font-size:12.5px}
+/* the other costs, the total and the budget */
+.pp-costs{margin-top:14px;font-variant-numeric:tabular-nums}
+.pp-costs .pp-sub{padding:0 0 4px;border:0}
+.pp-costs .pp-extra{padding:4px 0}
+.pp-costs .pp-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:8px;border:0;color:var(--ink)}
+.pp-costs.ins .pp-total{padding:12px 0 0;border-top:1px solid var(--axis);font-weight:600;font-size:13.5px}
+.pp-costs.ins .pp-total b{font:700 17px var(--num)}
+.pp-costs.ins .pp-budget{padding:6px 0 0;font-family:var(--num)}
+.pp-costs.soft .pp-total{padding:14px 16px;border-radius:16px;background:var(--surface2);font-weight:700;font-size:13.5px}
+.pp-costs.soft .pp-total b{font:600 18px var(--serif)}
+.pp-costs.soft :is(.pp-extra,.pp-sub){padding-left:16px;padding-right:16px}
+/* the phone list, in each look: the times column keeps its fixed width so bars and wait lines still line up */
+html[data-look] .mleg{border-radius:var(--r-lg)}
+html[data-look="soft"] .mleg{border-color:transparent;background:var(--surface2)}
+html[data-look="soft"] .mday{border-bottom:0;padding-bottom:0;font-weight:var(--head-w)}
+html[data-look="ins"] .mtimes{font-family:var(--num);font-size:12px}
+html[data-look="ins"] .mtimes b{font-size:13.5px;font-weight:700}
+html[data-look="ins"] .mday{font:600 11px/1 var(--num);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:8px}
 </style>
 </head>
 <body>
@@ -2483,10 +2652,12 @@ html.glass .trip-btn{background:var(--g-inner);border-color:var(--g-edge);box-sh
       <section class="set-sect" aria-labelledby="setA">
         <h3 id="setA">Appearance</h3>
         <div class="set-card">
+          <div class="set-row"><div class="set-lab"><b>Look</b><small>Soft is rounded and roomy. Instrument is compact, with fixed-width times.</small></div>
+            <div class="set-ctl"><div class="seg" id="setLook" role="radiogroup" aria-label="Look"><button type="button" role="radio" data-v="soft">Soft</button><button type="button" role="radio" data-v="ins">Instrument</button></div></div></div>
           <div class="set-row"><div class="set-lab"><b>Theme</b><small>Light, dark, or the same as this device</small></div>
             <div class="set-ctl"><div class="seg" id="setTheme" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-v="light">Light</button><button type="button" role="radio" data-v="dark">Dark</button><button type="button" role="radio" data-v="system">Device</button></div></div></div>
-          <div class="set-row"><div class="set-lab"><b>Moving sky</b><small>Twinkling stars, drifting clouds and glowing choices</small></div>
-            <div class="set-ctl"><label class="switch"><input type="checkbox" id="setMotion" aria-label="Moving sky"><span aria-hidden="true"></span></label></div></div>
+          <div class="set-row"><div class="set-lab"><b>Pulsing hints</b><small>In the plan maker, the legs you can pick next glow and pulse</small></div>
+            <div class="set-ctl"><label class="switch"><input type="checkbox" id="setMotion" aria-label="Pulsing hints"><span aria-hidden="true"></span></label></div></div>
           <div class="set-row"><div class="set-lab"><b>Names on buttons</b><small>On, every button shows its name and there are no tooltips. Off, buttons are icons and show their name when you point at them.</small></div>
             <div class="set-ctl"><label class="switch"><input type="checkbox" id="setLabels" aria-label="Names on buttons"><span aria-hidden="true"></span></label></div></div>
         </div>
@@ -2571,10 +2742,27 @@ const MODES = [
   ['other', 'Other', 'var(--s9)'],
 ];
 const MODE = Object.fromEntries(MODES.map(([k, label, color]) => [k, { label, color, tag: label }]));
-const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-const SERIF = '"Iowan Old Style", Charter, "Bitstream Charter", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", "DejaVu Serif", serif';
-const F = { place: `600 12px ${FONT}`, small: `11px ${FONT}`, time: `600 11px ${FONT}`, dur: `600 10.5px ${FONT}`, cost: `700 11px ${FONT}`, root: `600 14px ${SERIF}`, badge: `600 12px ${FONT}` };
-const LAY = { top: 68, rowH: 96, right: 260, sky: 48, deep: 2400 };   // deep: how far the sky is drawn below the chart, so space opening up while a panel moves is never bare   // sky: room for the sun and moon above the first place
+// The two looks, Soft (the default) and Instrument. Each has its own type, and the timeline measures its labels in
+// that type to keep them apart, so these stacks are the same as the CSS's --font, --serif (headings) and --num (figures).
+// ROW: where each look draws its stops, lanes and the time header.
+const LOOKS = {
+  soft: { font: '"Ubuntu Sans","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
+    head: '"URW Gothic","Century Gothic","Avenir Next",Futura,"Ubuntu Sans",sans-serif', num: null,
+    stop: 7, stopSt: 5.5, dur: { h: 22, rx: 11 }, badge: { h: 26, rx: 13 }, cost: { h: 20, rx: 10 }, tag: 'soft' },
+  ins: { font: '"Nimbus Sans","Helvetica Neue",Helvetica,Arial,sans-serif', head: null,
+    num: '"Ubuntu Sans Mono","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
+    stop: 5, stopSt: 4, dur: { h: 19, rx: 5 }, badge: { h: 24, rx: 6 }, cost: { h: 19, rx: 5 }, tag: 'ins' },
+};
+let LOOK = LOOKS.soft, FONT = LOOK.font, SERIF = LOOK.head;
+const F = {};
+function lookFonts() {
+  const f = LOOK.font, hd = LOOK.head || f, n = LOOK.num || f, ins = LOOK === LOOKS.ins;
+  FONT = f; SERIF = hd;
+  Object.assign(F, { place: `600 12px ${f}`, small: `11px ${n}`, time: ins ? `500 11px ${n}` : `600 11.5px ${f}`, dur: ins ? `600 10.5px ${n}` : `700 11.5px ${f}`,
+    cost: `700 11px ${n}`, root: ins ? `700 13.5px ${f}` : `600 15px ${hd}`, badge: `600 12px ${f}`, day: ins ? `600 11px ${n}` : `600 13px ${hd}`, scrub: `600 11px ${n}`, num: n });
+}
+lookFonts();
+const LAY = { top: 68, rowH: 96, right: 260, sky: 22, deep: 2400 };   // deep: how far the sky is drawn below the chart, so space opening up while a panel moves is never bare   // sky: room for the sun and moon above the first place
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -2603,7 +2791,8 @@ const UIKEY = 'wander-map.ui', OLD_UIKEY = 'route-branch-planner.ui';
 let UI = { side: true, drawer: false, theme: null, costs: false, view: false };
 try { Object.assign(UI, JSON.parse(localStorage.getItem(UIKEY) || localStorage.getItem(OLD_UIKEY) || '{}')); } catch (e) { /* ignore */ }
 delete UI.sky; // the sky is always drawn in full now
-delete UI.glass; // Liquid glass is the only look now, so there is no switch to remember
+delete UI.glass; // the Liquid glass look is gone: Soft and Instrument replace it
+if (UI.look !== 'ins') delete UI.look; // no look saved means Soft, the default
 let sideOpen = true;
 const VIEWQ = window.matchMedia ? matchMedia('(max-width: 700px)') : null;
 let viewOnly = !!(VIEWQ && VIEWQ.matches);
@@ -3752,7 +3941,7 @@ function renderGraph() {
 
   const phone = window.matchMedia && matchMedia('(max-width: 700px)').matches;
   let left = phone ? 104 : 150;
-  order.forEach(id => { left = Math.max(left, Math.min(phone ? 150 : 300, tw(nodeName(id), F.root) + 52 + (S.nodes[id].img ? 34 : 0))); });
+  order.forEach(id => { left = Math.max(left, Math.min(phone ? 150 : 300, tw(nodeName(id), F.root) + 52 + 34)); });
   const rowY = {};
   let y = LAY.top + 14 + (timeOn ? LAY.sky : 0);
   const rows = order.map(id => { const r = { id, top: y, y: y + 50, bot: y + LAY.rowH }; y = r.bot; rowY[id] = r.y; return r; });
@@ -3816,6 +4005,7 @@ function renderGraph() {
   syncScrollRoom(); // and room to scroll past the panels that float over it
   el('rect', { x: 0, y: hh, width: pw, height: height + LAY.deep - hh, class: 'pinbg' }, gPin); // above it, the corner of the frozen header
   rows.forEach((r, i) => { if (i % 2 === 0) el('rect', { x: 0, y: r.top, width: pw, height: r.bot - r.top, class: 'rowband' }, gPin); });
+  rows.forEach((r, i) => { if (i < rows.length - 1) el('line', { x1: 0, x2: pw, y1: r.bot - .5, y2: r.bot - .5, class: 'rowsep' }, gPin); }); // Instrument rules the rows off
   el('line', { x1: pw, x2: pw, y1: hh, y2: height, class: 'pinedge' }, gPin);
   const hy = LAY.top + (timeOn ? LAY.sky : 0);   // the header sits right above the first place
   txt(gPin, 16, hy + 4, 'PLACES', 'pinlbl');
@@ -3832,7 +4022,7 @@ function renderGraph() {
     // the header's parts move to its own layer; the day and night under the places stay with the chart
     el('rect', { x: 0, y: 0, width, height: hh, class: 'headbg' }, head);
     gBg.querySelectorAll('.midnight').forEach(m => { const y1 = +m.getAttribute('y1'); if (y1 < hh) el('line', { x1: m.getAttribute('x1'), x2: m.getAttribute('x2'), y1, y2: hh, class: 'midnight' }, head); });
-    gBg.querySelectorAll('[clip-path="url(#skyclip)"], .skyframe, .axisline, .daypill, .daylbl, .hrlbl').forEach(n => head.append(n));
+    gBg.querySelectorAll('.hd').forEach(n => head.append(n));
     geo.gHead = el('g', { class: 'scrub' }, head);
     // where now is, when it is on the timeline
     const now = Date.now();
@@ -3840,16 +4030,20 @@ function renderGraph() {
   }
   const meets = {};
   plist.forEach(pi => pi.nodes.forEach(n => { (meets[n] || (meets[n] = new Set())).add(pi.id); }));
-  rows.forEach(r => {
+  rows.forEach((r, i) => {
     el('line', { x1: left - 14, x2: width, y1: r.y, y2: r.y, class: 'rowline' }, gBg);
+    if (i < rows.length - 1) el('line', { x1: left - 14, x2: width + LAY.deep, y1: r.bot - .5, y2: r.bot - .5, class: 'rowsep' }, gBg);
     const g = el('g', { class: 'rowhead' + (sel && sel.k === 'node' && sel.id === r.id ? ' sel' : ''), 'data-node': r.id, tabindex: '0', role: 'button', 'aria-label': `Place ${nodeName(r.id)}. Edit` }, gPin);
     el('rect', { x: 6, y: r.y - 17, width: left - 24, height: 40, rx: 8, class: 'rowhit' }, g);
-    const im = S.nodes[r.id].img, lx = im ? 50 : 16;
+    // every place has the same picture slot, so the names line up: its picture, or the first letter of its name
+    const im = S.nodes[r.id].img, lx = 54, ar = LOOK === LOOKS.ins ? 8 : 15, av = { x: 16, y: r.y - 8, width: 30, height: 30, rx: ar }; // centred on the name and its line under it
     if (im) {
-      const cp = el('clipPath', { id: `nimg-${r.id}` }, g);
-      el('circle', { cx: 30, cy: r.y + 4, r: 14 }, cp);
-      el('image', { href: im, x: 16, y: r.y - 10, width: 28, height: 28, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#nimg-${r.id})` }, g);
-      el('circle', { cx: 30, cy: r.y + 4, r: 14, class: 'nimgring' }, g);
+      el('rect', av, el('clipPath', { id: `nimg-${r.id}` }, g));
+      el('image', { href: im, x: av.x, y: av.y, width: 30, height: 30, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#nimg-${r.id})` }, g);
+      el('rect', Object.assign({ class: 'nimgring' }, av), g);
+    } else {
+      el('rect', Object.assign({ class: 'ava' }, av), g);
+      txt(g, 31, r.y + 7.5, (Array.from(nodeName(r.id).trim())[0] || '?').toUpperCase(), 'avatxt');
     }
     txt(g, lx, r.y + 4, clip(nodeName(r.id), F.root, left - lx - 16), 'rowlbl');
     const nLegs = legsFrom(r.id).length + legsTo(r.id).length, np = meets[r.id] ? meets[r.id].size : 0;
@@ -3917,7 +4111,7 @@ function renderGraph() {
       const sk = waitStack[`${S.legs[b].from}|${Math.round(x0)}|${Math.round(x1)}`] || [pi.id];
       const gap = sk.length > 1 ? Math.min(4, 10 / (sk.length - 1)) : 0; // however many plans wait here, the lines keep to 10px
       const yy = rowY[S.legs[b].from] + (sk.indexOf(pi.id) - (sk.length - 1) / 2) * gap;
-      const g = el('g', { class: 'wait' + (sel && sel.k === 'wait' && sel.id === b && sel.plan === pi.id ? ' sel' : ''), 'data-plan': pi.id, 'data-leg': b, 'data-wait': b }, gEdge);
+      const g = el('g', { class: 'wait' + (sk.length > 1 ? ' stacked' : '') + (sel && sel.k === 'wait' && sel.id === b && sel.plan === pi.id ? ' sel' : ''), 'data-plan': pi.id, 'data-leg': b, 'data-wait': b }, gEdge);
       g.style.setProperty('--c', pi.color);
       el('line', { x1: x0, x2: x1, y1: yy, y2: yy, class: 'dwell' }, g);
       const wi = waitInfo(pi.p, b);
@@ -3949,11 +4143,11 @@ function renderGraph() {
         const st = el('rect', { x: k.x0 - 11, y: r.y - 11, width: k.x1 - k.x0 + 22, height: 22, rx: 11, class: 'station', 'data-node': r.id }, gSt);
         el('title', null, st).textContent = `${nodeName(r.id)}: ${nl} legs meet here`;
         boxes.push([k.x0 - 11, r.y - 11, k.x1 + 11, r.y + 11]);
-      } else boxes.push([k.x0 - 8, r.y - 8, k.x1 + 8, r.y + 8]);
+      } else boxes.push([k.x0 - LOOK.stop - 3, r.y - LOOK.stop - 3, k.x1 + LOOK.stop + 3, r.y + LOOK.stop + 3]);
       k.items.forEach(q => {
         const g = el('g', { class: 'pt', 'data-leg': q.leg }, gDot);
         g.style.setProperty('--c', legColor(q.leg));
-        el('circle', { cx: q.x, cy: r.y, r: k.station ? 4.5 : 5.5, class: 'dot' }, g);
+        el('circle', { cx: q.x, cy: r.y, r: k.station ? LOOK.stopSt : LOOK.stop, class: 'dot' }, g);
         el('title', null, g).textContent = legTitle(q.leg);
         if (q.arr && T[q.leg].warn.length) {
           el('circle', { cx: q.x + 9, cy: r.y - 9, r: 6.5, class: 'warnDot' }, g);
@@ -3992,21 +4186,21 @@ function renderGraph() {
   for (const j of legJobs) {
     const t = T[j.id];
     if (t.dep == null || t.arrSched == null) continue;
-    const dur = fmtDur(t.arrSched - t.dep), s = dur + (t.buf ? ` +${fmtDur(t.buf)}` : ''), w = tw(s, F.dur) + 12;
+    const dur = fmtDur(t.arrSched - t.dep), s = dur + (t.buf ? ` +${fmtDur(t.buf)}` : ''), ch = LOOK.dur.h, w = tw(s, F.dur) + (LOOK === LOOKS.ins ? 12 : 18), hy2 = ch / 2;
     let pos = null;
-    for (const dy of [0, -13, 13, -26, 26]) {
+    for (const dy of [0, -(ch - 2), ch - 2, -2 * (ch - 2), 2 * (ch - 2)]) {
       for (const dx of [0, -(w / 2 + 8), w / 2 + 8]) {
         const x = j.x + dx, yy = j.y + dy;
-        if (free(x - w / 2, yy - 8, x + w / 2, yy + 8)) { pos = [x, yy]; break; }
+        if (free(x - w / 2, yy - hy2, x + w / 2, yy + hy2)) { pos = [x, yy]; break; }
       }
       if (pos) break;
     }
     if (!pos) pos = [j.x, j.y]; // never drop a travel time
-    boxes.push([pos[0] - w / 2, pos[1] - 8, pos[0] + w / 2, pos[1] + 8]);
+    boxes.push([pos[0] - w / 2, pos[1] - hy2, pos[0] + w / 2, pos[1] + hy2]);
     const g = el('g', { class: 'durtag', 'data-leg': j.id }, gLab);
     g.style.setProperty('--c', j.c);
-    el('rect', { x: pos[0] - w / 2, y: pos[1] - 8, width: w, height: 16, rx: 8 }, g);
-    txt(g, pos[0], pos[1] + 3.8, s, 'durtxt');
+    el('rect', { x: pos[0] - w / 2, y: pos[1] - hy2, width: w, height: ch, rx: LOOK.dur.rx }, g);
+    txt(g, pos[0], pos[1] + .5, s, 'durtxt');
     el('title', null, g).textContent = `Travel time ${dur}${t.buf ? ` + ${fmtDur(t.buf)} buffer` : ''}`;
   }
 
@@ -4034,30 +4228,31 @@ function renderGraph() {
     const r = rows.find(q => q.id === node); if (!r) return; // its place is not on this view
     const k = r.cl.find(c => x >= c.x0 - .5 && x <= c.x1 + .5);
     const s = many ? `${ids.length} ${more ? 'more ' : ''}plans end here` : `${S.picked === pi.id ? '★ ' : ''}${pi.name}${UI.costs ? ' · ' + money(pi.cost) : ''}`;
-    const w = tw(s, F.badge) + 22, bx = (k ? k.x1 : x) + 20;
+    const bh = LOOK.badge.h, mk = LOOK === LOOKS.ins && !many ? 20 : 0, w = tw(s, F.badge) + 22 + mk, bx = (k ? k.x1 : x) + 20, b2 = bh / 2, gap = bh + 4;
     let dy = 0;
-    for (const o of [0, 28, -28, 56, -56, 84, -84, 112]) if (free(bx, yy + o - 12, bx + w, yy + o + 12)) { dy = o; break; }
-    boxes.push([bx, yy + dy - 12, bx + w, yy + dy + 12]);
+    for (const o of [0, gap, -gap, 2 * gap, -2 * gap, 3 * gap, -3 * gap, 4 * gap]) if (free(bx, yy + o - b2, bx + w, yy + o + b2)) { dy = o; break; }
+    boxes.push([bx, yy + dy - b2, bx + w, yy + dy + b2]);
     const g = el('g', { class: 'badge' + (many ? ' group' : S.picked === pi.id ? ' picked' : ''), 'data-plan': many ? null : pi.id, tabindex: '0', role: 'button' }, gBadge);
     g.style.setProperty('--c', many ? 'var(--ink2)' : pi.color);
     if (dy) el('path', { d: `M${x + 6} ${yy} C${bx - 6} ${yy} ${bx - 10} ${yy + dy} ${bx} ${yy + dy}`, class: 'leader' }, g);
-    el('rect', { x: bx, y: yy + dy - 12, width: w, height: 24, rx: 12 }, g);
-    txt(g, bx + 11, yy + dy + 4.5, s, 'bt');
+    el('rect', { x: bx, y: yy + dy - b2, width: w, height: bh, rx: LOOK.badge.rx }, g);
+    if (mk) el('rect', { x: bx + 10, y: yy + dy - 2, width: 14, height: 4, rx: 2, class: 'bmark' }, g); // Instrument marks the plan with its colour bar
+    txt(g, bx + 11 + mk, yy + dy + .5, s, 'bt');
     el('title', null, g).textContent = many ? `${ids.length} plans: ${ids.slice(0, 3).map(id => PLBY[id].name).join(', ')}${ids.length > 3 ? '…' : ''}` : `${pi.name} · ${money(pi.cost)}`;
   });
 
   // fare of each leg, only when "Costs" is switched on
   if (UI.costs) for (const j of legJobs) {
     if (j.cost === '') continue;
-    const s = money(j.cost), w = tw(s, F.cost) + 12;
+    const s = money(j.cost), w = tw(s, F.cost) + 12, c2 = LOOK.cost.h / 2;
     let pos = null;
-    for (const dy of [0, -14, 14, -28, 28]) { const yy = j.y + dy; if (free(j.x - w / 2, yy - 9, j.x + w / 2, yy + 9)) { pos = yy; break; } }
+    for (const dy of [0, -(c2 * 2 - 4), c2 * 2 - 4, -2 * (c2 * 2 - 4), 2 * (c2 * 2 - 4)]) { const yy = j.y + dy; if (free(j.x - w / 2, yy - c2, j.x + w / 2, yy + c2)) { pos = yy; break; } }
     if (pos == null) pos = j.y;
-    boxes.push([j.x - w / 2, pos - 9, j.x + w / 2, pos + 9]);
+    boxes.push([j.x - w / 2, pos - c2, j.x + w / 2, pos + c2]);
     const g = el('g', { class: 'costtag', 'data-leg': j.id }, gLab);
     g.style.setProperty('--c', j.c);
-    el('rect', { x: j.x - w / 2, y: pos - 9, width: w, height: 18, rx: 9 }, g);
-    txt(g, j.x, pos + 4, s, 'costtxt');
+    el('rect', { x: j.x - w / 2, y: pos - c2, width: w, height: c2 * 2, rx: LOOK.cost.rx }, g);
+    txt(g, j.x, pos + .5, s, 'costtxt');
     el('title', null, g).textContent = legTitle(j.id);
   }
 
@@ -4119,188 +4314,42 @@ function curveY(L, x) {
   const t = (a + b) / 2;
   return L.yd + (L.yk - L.yd) * (3 * t * t - 2 * t * t * t);
 }
-// Sky colours through a day, as [hour, key]; the timeline background and the strip above it
-// both fade between these, so night, sunrise, day and sunset blend instead of hard blocks.
+// Sky colours through a day, as [hour, key] (the key's swatch).
 const SKY = [[0, 'n'], [4.5, 'n'], [6, 'd'], [7.5, 'y'], [16.5, 'y'], [18, 'k'], [19.5, 'n'], [24, 'n']];
-function rng(seed) { let x = (seed * 2654435761) >>> 0 || 1; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 10000) / 10000; }; }
+// The time header and the nights under the chart, each look in its own way. Both shade the nights, 6 PM to 6 AM.
+// Instrument: a ruler, with the day in capitals at each midnight, ticks for the hours and a fine line every six
+// hours down the chart. Soft: a rounded chip for each day, a rounded daylight bar (sunny by day, dusky by night)
+// and dotted midnights. Everything drawn for the header has the class "hd", and moves to the frozen header layer.
 function drawTimeAxis(g) {
-  const { X, tmin, tmax, pph, height, left } = geo;
-  const svg = $('#graph'), defs = el('defs', null, svg);
-  const yA = LAY.top + 8, sy = 25, sh = 34, x0 = X(tmin), x1 = X(tmax), hz = sy + sh;
-  const tip = (e, t) => { el('title', null, e).textContent = t; return e; };
-  // shared paint: glows for sun and moon, and a soft depth over the strip
-  const glow = (id, v) => { const rg = el('radialGradient', { id }, defs); el('stop', { offset: '0', style: `stop-color:var(${v});stop-opacity:1` }, rg); el('stop', { offset: '1', style: `stop-color:var(${v});stop-opacity:0` }, rg); };
-  glow('sunglow', '--sun-glow'); glow('moonglow', '--moon-glow'); glow('bmoonglow', '--bmoon-glow'); glow('daylight', '--daylight');
-  const soft = el('filter', { id: 'cloudsoft', x: '-30%', y: '-60%', width: '160%', height: '220%' }, defs);
-  el('feGaussianBlur', { stdDeviation: '2.2' }, soft);
-  const shade = el('filter', { id: 'cloudshade', x: '-40%', y: '-200%', width: '180%', height: '500%' }, defs);
-  el('feGaussianBlur', { stdDeviation: '5' }, shade);
-  const depth = el('linearGradient', { id: 'skydepth', x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
-  [['0', 'rgba(8,10,24,.26)'], ['.55', 'rgba(8,10,24,0)'], ['1', 'rgba(255,255,255,.2)']].forEach(([o, c]) => el('stop', { offset: o, style: `stop-color:${c}` }, depth));
-  const clip = el('clipPath', { id: 'skyclip' }, defs);
-  el('rect', { x: x0, y: sy, width: x1 - x0, height: sh, rx: 9 }, clip);
-  const sky = el('g', { 'clip-path': 'url(#skyclip)' }, g);
-  const art = [];   // drawn over the strip's depth layer
-  // the sun, the moon and the clouds over the chart: added after the grid lines, so none crosses them
-  const bodyArt = el('g', { class: 'bodyart nohit' });
-  const moonGap = new Map();   // the midnight line leaves a gap where the moon is
-  const k = Math.max(.55, Math.min(1, pph / 13));   // smaller when the days are narrow
-  // a cloud over the chart keeps to its room: it moves in from an edge, shrinks only when it must,
-  // and is left out when it would be too small; dx is how far it drifts each way
-  const fitCloud = (cx, cy, C, roomL, roomR, dx) => {
-    const w = Math.min(16 * C, (roomR - roomL - 2 * dx) / 2.15, (cy - yA - 6) / .5625, (height - 6 - cy) / .6);
-    if (!(w >= 9)) return null;
-    return { w, cx: Math.max(roomL + dx + w, Math.min(roomR - dx - 1.15 * w, cx)) };
-  };
-  const drawCloud = (cls, style, cx, cy, w, shade) => {
-    const cl = el('g', { class: cls, style }, bodyArt), hh = w * .375;
-    if (shade) el('ellipse', { cx: cx + w * .1, cy: cy + hh * 1.25, rx: w * 1.05, ry: hh * .32, class: 'cshade' }, cl);
-    const puffs = el('g', { class: 'cpuffs' }, cl);
-    el('ellipse', { cx, cy: cy + hh * .38, rx: w, ry: hh * .62 }, puffs);
-    el('circle', { cx: cx - w * .42, cy: cy + hh * .1, r: hh * .82 }, puffs);
-    el('circle', { cx: cx - w * .05, cy: cy - hh * .38, r: hh * 1.12 }, puffs);
-    el('circle', { cx: cx + w * .42, cy: cy - hh * .05, r: hh * .9 }, puffs);
-    el('circle', { cx: cx + w * .76, cy: cy + hh * .3, r: hh * .55 }, puffs);
-  };
-  const d0 = new Date(tmin); d0.setHours(0, 0, 0, 0);
-  let i = 0;
-  for (let day = d0.getTime(); day < tmax; i++) {
-    const nd = new Date(day); nd.setDate(nd.getDate() + 1);
-    const next = nd.getTime();
-    for (const body of [false, true]) {
-      const lg = el('linearGradient', { id: `sky${body ? 'b' : ''}${i}`, gradientUnits: 'userSpaceOnUse', x1: X(day), x2: X(next), y1: 0, y2: 0 }, defs);
-      SKY.forEach(([hr, k]) => el('stop', { offset: (hr / 24).toFixed(4), style: body ? `stop-color:var(--sky-${k});stop-opacity:var(--sky-a-${k})` : `stop-color:var(--strip-${k})` }, lg));
-    }
-    const a = Math.max(tmin, day), b = Math.min(tmax, next);
-    if (b > a) {
-      // the day's light across the whole chart
-      el('rect', { x: X(a), y: yA, width: X(b) - X(a), height: height - yA + LAY.deep, fill: `url(#skyb${i})`, class: 'skybody' }, g);
-      el('rect', { x: X(day), y: sy, width: X(next) - X(day), height: sh, fill: `url(#sky${i})` }, sky);
-      const r = rng(day / H + 7);
-      // the midday sky is brightest near the top, as a clear sky is
-      { const tn = day + 12 * H; if (tn > tmin - 7 * H && tn < tmax + 7 * H) el('ellipse', { cx: X(tn), cy: yA, rx: 5.6 * pph, ry: Math.max(150, (height - yA) * .8), fill: 'url(#daylight)', class: 'nohit' }, g); }
-      // the sun high over the middle of the day, the counterpart of the night's stars
-      { const tn = day + 12 * H;
-        if (pph >= 5 && tn >= tmin && tn <= tmax) {
-          const cx = X(tn), cy = yA + 25, sn = el('g', { class: 'daysun' }, bodyArt);
-          el('circle', { cx, cy, r: 30 * k, fill: 'url(#sunglow)', class: 'dshalo' }, sn);
-          const rays = el('g', { class: 'dsrays' }, sn);
-          for (let q = 0; q < 12; q++) { const an = q * Math.PI / 6, r1 = 14.5 * k, r2 = (q % 2 ? 18 : 20.5) * k; el('line', { x1: cx + Math.cos(an) * r1, y1: cy + Math.sin(an) * r1, x2: cx + Math.cos(an) * r2, y2: cy + Math.sin(an) * r2 }, rays); }
-          el('circle', { cx, cy, r: 10.5 * k, class: 'dsdisc' }, sn);
-        } }
-      // the moon high over the middle of the night, with one small cloud passing it
-      if (pph >= 5 && day >= tmin && day <= tmax) {
-        const cx = X(day), cy = yA + 25, R = 11.5 * k, mn = el('g', { class: 'nightmoon' }, bodyArt);
-        el('circle', { cx, cy, r: 24 * k, fill: 'url(#bmoonglow)', class: 'nmglow mglow' }, mn);
-        // only the crescent: the disc, with an offset circle masked out of it
-        const mk = el('mask', { id: `mmask${i}`, maskUnits: 'userSpaceOnUse', x: cx - R - 4, y: cy - R - 4, width: 2 * R + 8, height: 2 * R + 8 }, defs);
-        el('circle', { cx, cy, r: R + 2, fill: '#fff' }, mk);
-        el('circle', { cx: cx + R * .5, cy: cy - R * .22, r: R * .86, fill: '#000' }, mk);
-        el('circle', { cx, cy, r: R, class: 'nmdisc', mask: `url(#mmask${i})` }, el('g', { class: 'nmcres' }, mn));   // the shadow falls from the crescent itself
-        moonGap.set(day, [cy - R - 3, cy + R + 3]);
-        const nR = Math.min(X(tmax) - 6, X(Math.min(tmax, day + 4.5 * H))), dx = Math.max(4, Math.min(12, (nR - cx) * .1));
-        const f = fitCloud(cx + 34 * k, cy + 15 * k, 1.1 * k, cx + 8 * k, nR, dx);
-        if (f) drawCloud('skycloud ncloud', `--dx:${dx.toFixed(1)}px;animation-duration:38s`, f.cx, cy + 15 * k, f.w, false);
-      }
-      // daytime over the chart: a clear sky with a few big, soft clouds drifting slowly, each with a
-      // faint shadow, in two layers that move at different speeds. Each keeps between sunrise and sunset.
-      {
-        const ta = Math.max(tmin, day + 7.5 * H), tb = Math.min(tmax, day + 16.5 * H);
-        if (tb > ta) {
-          const rr = rng(day / H + 31), top = yA, deep = height - yA, span = X(tb) - X(ta);
-          const n = Math.max(1, Math.round(span / 210));
-          const rL = Math.max(left + 6, X(Math.max(tmin, day + 6 * H))), rR = Math.min(X(tmax) - 6, X(Math.min(tmax, day + 18 * H))), slot = (rR - rL) / n;
-          for (let q = 0; q < n; q++) {
-            const far = q % 2 === 1, C = (far ? 1.5 : 2.3) + rr() * (far ? .8 : 1.3);
-            const cx = X(ta) + span * (q + .5 + (rr() - .5) * .5) / n, cy = top + (far ? 26 : 56) + rr() * Math.max(12, deep * (far ? .35 : .6) - 60);
-            const delay = (rr() * 60).toFixed(1), dur = ((far ? 70 : 48) + rr() * 24).toFixed(1), dx = Math.min(46, Math.max(5, slot * .16));
-            const f = fitCloud(cx, cy, C, rL + q * slot, rL + (q + 1) * slot, dx);
-            if (f) drawCloud('skycloud' + (far ? ' far' : ''), `--dx:${dx.toFixed(1)}px;animation-delay:-${delay}s;animation-duration:${dur}s`, f.cx, cy, f.w, true);
-          }
-        }
-      }
-      // soft clouds drifting across the daytime sky
-      if (6 * pph >= 36) for (const [hc, dy] of [[8.7 + r() * 1.6, 9 + r() * 4], [13.6 + r() * 1.8, 13 + r() * 4]]) {
-        const t = day + hc * H; if (t < tmin || t > tmax) continue;
-        const cx = X(t), cy = sy + dy, sc_ = .75 + r() * .45;
-        art.push(['cloud', cx, cy, sc_, (r() * 12).toFixed(1)]);
-      }
-      // stars: in the night sky, and a few faint ones over the chart's night hours
-      for (const [h0, h1] of [[0, 4.4], [19.6, 24]]) {
-        const ta = Math.max(tmin, day + h0 * H), tb = Math.min(tmax, day + h1 * H);
-        if (tb <= ta) continue;
-        const w = X(tb) - X(ta);
-        for (let k = 0, n = Math.round(w / 7); k < n; k++) {
-          const big = r() < .12, o = (.5 + r() * .5).toFixed(2);
-          art.push(['circle', { cx: X(ta) + r() * w, cy: sy + 3 + r() * (sh - 12), r: big ? 1.4 : .5 + r() * .7, class: 'star tw', style: `--o:${o};opacity:${o};animation-delay:-${(r() * 4).toFixed(2)}s;animation-duration:${(2.4 + r() * 3).toFixed(2)}s` }]);
-        }
-        for (let k = 0, n = Math.round(w * (height - yA) / 4200); k < n; k++) {
-          const o = (.45 + r() * .5).toFixed(2), cx = X(ta) + r() * w, cy = yA + 8 + r() * (height - yA - 16);
-          const st = `--o:calc(${o} * var(--bstar));opacity:calc(${o} * var(--bstar));animation-delay:-${(r() * 5).toFixed(2)}s;animation-duration:${(2.6 + r() * 3.4).toFixed(2)}s`;
-          if (r() < .45) { const R = 2.2 + r() * 2.2, q = R * .28; el('path', { d: `M${cx} ${cy - R}L${cx + q} ${cy - q}L${cx + R} ${cy}L${cx + q} ${cy + q}L${cx} ${cy + R}L${cx - q} ${cy + q}L${cx - R} ${cy}L${cx - q} ${cy - q}Z`, class: 'bstar spark tw', style: st }, g); }
-          else el('circle', { cx, cy, r: .7 + r() * .7, class: 'bstar tw', style: st }, g);
-        }
-      }
-      // sunrise and sunset: a gold line down the chart, and a sun on the horizon
-      for (const [hr, name] of [[6, 'Sunrise, about 6 AM'], [18, 'Sunset, about 6 PM']]) {
-        const t = day + hr * H; if (t < tmin || t > tmax) continue;
-        const x = X(t);
-        tip(el('line', { x1: x, x2: x, y1: yA, y2: height + LAY.deep, class: 'goldline' }, g), name);
-        art.push(['circle', { cx: x, cy: hz, r: 13, fill: 'url(#sunglow)', class: 'nohit' }]);
-        art.push(['path', { d: `M${x - 6.5} ${hz} A6.5 6.5 0 0 1 ${x + 6.5} ${hz} Z`, class: 'halfsun' }, name]);
-      }
-      // the sun's arc, with the midday sun at its peak
-      const xr = X(day + 6 * H), xs = X(day + 18 * H), xn = X(day + 12 * H), peak = sy + 11;
-      art.push(['path', { d: `M${xr} ${hz - 1} Q${xn} ${peak * 2 - hz + 9} ${xs} ${hz - 1}`, class: 'sunpath' }]);
-      if (day + 12 * H >= tmin && day + 12 * H <= tmax) art.push(['sun', xn, peak]);
-      // the moon at midnight
-      if (day >= tmin && day <= tmax) art.push(['moon', X(day), sy + 15]);
-    }
-    day = next;
+  const { X, tmin, tmax, pph, height } = geo;
+  const ins = LOOK === LOOKS.ins, hh = LAY.top + 9, yB = height + LAY.deep;
+  const d0 = new Date(tmin); d0.setHours(0, 0, 0, 0); d0.setDate(d0.getDate() - 1); // the night that began the evening before
+  const days = [];
+  for (let day = d0.getTime(); day < tmax; ) { const nd = new Date(day); nd.setDate(nd.getDate() + 1); days.push([day, nd.getTime()]); day = nd.getTime(); }
+  const clipX = (a, b) => [X(Math.max(tmin, a)), X(Math.min(tmax, b))];
+  // the nights
+  for (const [day, next] of days) {
+    const [x0, x1] = clipX(day + 18 * H, next + 6 * H), inset = ins ? 0 : 2;
+    if (x1 - x0 > 2 * inset + 1) el('rect', { x: x0 + inset, y: hh + (ins ? 0 : 4), width: x1 - x0 - 2 * inset, height: yB - hh, class: 'nightband' }, g);
   }
-  el('rect', { x: x0, y: sy, width: x1 - x0, height: sh, fill: 'url(#skydepth)', class: 'nohit' }, sky);
-  for (let [kind, A, B, C, D] of art) {
-    if (kind === 'cloud') {
-      // a soft cloud: three overlapping puffs on a flat base, drifting slowly
-      // it fits the strip: never cut by its top, bottom or ends
-      C = Math.min(C, (B - sy - 1.5) / (1.7 * 5.2), (hz - 1.5 - B) / (1.1 * 5.2), (x1 - x0 - 26) / 30);
-      if (!(C >= .4)) continue;
-      A = Math.max(x0 + 10 + 15 * C, Math.min(x1 - 10 - 15 * C, A));
-      const cl = el('g', { class: 'cloudg drift', style: `animation-delay:-${D}s` }, sky);
-      const w = 15 * C, hh = 5.2 * C;
-      el('ellipse', { cx: A, cy: B + hh * .35, rx: w, ry: hh * .75, class: 'cloud' }, cl);
-      el('circle', { cx: A - w * .38, cy: B, r: hh * .95, class: 'cloud' }, cl);
-      el('circle', { cx: A + w * .05, cy: B - hh * .45, r: hh * 1.25, class: 'cloud' }, cl);
-      el('circle', { cx: A + w * .45, cy: B + hh * .05, r: hh * .9, class: 'cloud' }, cl);
-      continue;
-    }
-    if (kind === 'sun') {
-      const sun = el('g', { class: 'sun' }, sky);
-      el('circle', { cx: A, cy: B, r: 15, class: 'glow' }, sun);
-      const rays = el('g', { class: 'rays' }, sun);
-      for (let k = 0; k < 12; k++) { const an = k * Math.PI / 6, r1 = k % 2 ? 7.4 : 7, r2 = k % 2 ? 9.2 : 10.5; el('line', { x1: A + Math.cos(an) * r1, y1: B + Math.sin(an) * r1, x2: A + Math.cos(an) * r2, y2: B + Math.sin(an) * r2 }, rays); }
-      el('circle', { cx: A, cy: B, r: 5.2, class: 'disc' }, sun);
-      tip(sun, 'Midday');
-    } else if (kind === 'moon') {
-      const mg = el('g', { class: 'moong' }, sky);
-      el('circle', { cx: A, cy: B, r: 13, fill: 'url(#moonglow)', class: 'mglow' }, mg);
-      el('path', { d: `M${A + 1.8} ${B - 6.5} A6.5 6.5 0 1 0 ${A + 1.8} ${B + 6.5} A5 5 0 1 1 ${A + 1.8} ${B - 6.5} Z`, class: 'moon' }, mg);
-      tip(mg, 'Midnight');
-    } else {
-      const e = el(kind, A, sky);
-      if (B) tip(e, B);
-    }
+  const step = pph >= 40 ? 1 : pph >= 20 ? 3 : pph >= 9 ? 6 : 12;   // hours between the hour labels
+  // Soft: the daylight bar under the hours
+  if (!ins) for (const [day, next] of days) for (const [a, b, n] of [[day + 6 * H, day + 18 * H, false], [day + 18 * H, next + 6 * H, true]]) {
+    const [x0, x1] = clipX(a, b);
+    if (x1 - x0 > 4) el('title', null, el('rect', { x: x0 + 1.5, y: hh - 20, width: x1 - x0 - 3, height: 9, rx: 4.5, class: 'hd dayseg' + (n ? ' n' : '') }, g)).textContent = n ? 'Night, 6 PM to 6 AM' : 'Day, 6 AM to 6 PM';
   }
-  el('rect', { x: x0, y: sy, width: x1 - x0, height: sh, rx: 9, class: 'skyframe' }, g);
-  el('line', { x1: x0, x2: x1, y1: yA, y2: yA, class: 'axisline' }, g);
-  const step = pph >= 40 ? 1 : pph >= 20 ? 3 : pph >= 9 ? 6 : 12;
-  let pillEnd = -Infinity;   // where the last day label ends: at the smallest zoom a day is narrower than its label
-  const dayPill = (x, t) => {
-    const s = dayLbl(t), w = tw(s, `600 12px ${FONT}`) + 14;
-    if (x < pillEnd + 6) return;
-    pillEnd = x + w;
-    el('rect', { x, y: 2, width: w, height: 20, rx: 10, class: 'daypill' }, g);
-    txt(g, x + 7, 16, s, 'daylbl');
+  if (ins) el('line', { x1: X(tmin), x2: X(tmax), y1: hh - .5, y2: hh - .5, class: 'hd axisline' }, g);
+  // the day's name: a chip in Soft, capitals in Instrument; when a day is too narrow for it, the short name
+  let dayEnd = -Infinity;
+  const dayName = (x, t) => {
+    const d = new Date(t), room = 24 * pph - 10;
+    let s = dayLbl(t), w = tw(ins ? s.toUpperCase() : s, F.day) + (ins ? s.length * .66 : 0);
+    if (w + (ins ? 8 : 22) > room) { s = `${DAYS[d.getDay()]} ${d.getDate()}`; w = tw(ins ? s.toUpperCase() : s, F.day) + (ins ? s.length * .66 : 0); }
+    if (x < dayEnd + 8) return;
+    if (ins) { txt(g, x + 8, 18, s.toUpperCase(), 'hd daylbl'); dayEnd = x + 8 + w; return; }
+    const cw = w + 22; dayEnd = x + cw;
+    el('rect', { x, y: 8, width: cw, height: 24, rx: 12, class: 'hd daypill' }, g);
+    txt(g, x + cw / 2, 20, s, 'hd daylbl');
   };
   let firstMid = null;
   for (let t = tmin; t <= tmax; t += H) {
@@ -4308,17 +4357,18 @@ function drawTimeAxis(g) {
     if (dt.getMinutes() !== 0) continue;
     if (hr === 0) {
       if (firstMid == null) firstMid = x;
-      const gap = moonGap.get(t);
-      if (gap) { el('line', { x1: x, x2: x, y1: hz, y2: gap[0], class: 'midnight' }, g); el('line', { x1: x, x2: x, y1: gap[1], y2: height + LAY.deep, class: 'midnight' }, g); }
-      else el('line', { x1: x, x2: x, y1: hz, y2: height + LAY.deep, class: 'midnight' }, g);
-      dayPill(x + 4, t);
-    } else if (hr % step === 0) {
-      el('line', { x1: x, x2: x, y1: yA, y2: height + LAY.deep, class: 'tick' + (hr === 12 ? ' noon' : '') }, g);
-      if (pph * step >= 34) txt(g, x, yA - 4, hm(t), 'hrlbl halo');
+      el('line', { x1: x, x2: x, y1: ins ? 4 : hh, y2: yB, class: 'midnight' }, g);
+      dayName(ins ? x : x + 4, t);
+      continue;
     }
+    if (ins) {
+      const big = hr % 6 === 0, mid = hr % 3 === 0;
+      if (big || (mid && pph >= 3) || pph >= 7) el('line', { x1: x, x2: x, y1: hh - (big ? 10 : mid ? 6 : 3), y2: hh, class: 'hd htick' + (big ? ' big' : '') }, g);
+      if (big) el('line', { x1: x, x2: x, y1: hh, y2: yB, class: 'tick' }, g);
+    }
+    if (hr % step === 0 && pph * step >= 34 && x - X(tmin) > 18) txt(g, x, ins ? hh - 15 : hh - 27, hm(t), 'hd hrlbl');
   }
-  g.append(bodyArt);
-  if (firstMid == null || firstMid - X(tmin) > 110) { pillEnd = -Infinity; dayPill(X(tmin) + 4, tmin); }
+  if (firstMid == null || firstMid - X(tmin) > 110) { dayEnd = -Infinity; dayName(X(tmin) + (ins ? 0 : 6), tmin); } // the first day, when its midnight is off to the left
 }
 function drawScrub() {
   if (!gScrub) return;
@@ -4327,11 +4377,11 @@ function drawScrub() {
   if (!geo || !geo.time || scrubT == null) return;
   const x = geo.X(scrubT);
   el('line', { x1: x, x2: x, y1: LAY.top + 8, y2: geo.height, class: 'scrubline' + (pinned ? ' pinned' : '') }, gScrub);
-  const s = fmtDT(scrubT), w = tw(s, `600 11px ${FONT}`) + 16;
+  const s = fmtDT(scrubT), w = tw(s, F.scrub) + 16;
   const px = Math.min(Math.max(x, w / 2 + 2), geo.width - w / 2 - 2);
   const pg = geo.gHead || gScrub; // in the frozen header, so it stays in view
-  el('rect', { x: px - w / 2, y: 26, width: w, height: 20, rx: 10, class: 'scrubpill' }, pg);
-  txt(pg, px, 40, s, 'scrubtxt');
+  el('rect', { x: px - w / 2, y: 26, width: w, height: 20, rx: LOOK === LOOKS.ins ? 5 : 10, class: 'scrubpill' }, pg);
+  txt(pg, px, 36.5, s, 'scrubtxt');
   const seen = new Set();
   for (const pi of (viewPlan && PLBY[viewPlan] ? [PLBY[viewPlan]] : PL)) {
     const st = statusAt(pi, scrubT);
@@ -5519,14 +5569,14 @@ function helpPanel() {
 }
 function modeSwatch(color, w) {
   const s = el('svg', { width: w, height: 10, viewBox: `0 0 ${w} 10`, 'aria-hidden': 'true' });
-  el('line', { x1: 3, y1: 5, x2: w - 3, y2: 5, 'stroke-width': 4, 'stroke-linecap': 'round', style: `stroke:${color}` }, s);
+  el('line', { x1: 3, y1: 5, x2: w - 3, y2: 5, 'stroke-width': 4, 'stroke-linecap': 'round', class: 'kleg', style: `stroke:${color}` }, s);
   return s;
 }
 function bufSwatch() {
   const s = el('svg', { width: 34, height: 12, viewBox: '0 0 34 12', 'aria-hidden': 'true' });
-  el('line', { x1: 3, y1: 6, x2: 12, y2: 6, stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
+  el('line', { x1: 3, y1: 6, x2: 12, y2: 6, stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round', class: 'kleg' }, s);
   el('line', { x1: 14, y1: 6, x2: 31, y2: 6, stroke: 'currentColor', 'stroke-width': 10, opacity: .2, 'stroke-linecap': 'round' }, s);
-  el('line', { x1: 14, y1: 6, x2: 31, y2: 6, stroke: 'currentColor', 'stroke-width': 2, 'stroke-dasharray': '2 3', 'stroke-linecap': 'round' }, s);
+  el('line', { x1: 14, y1: 6, x2: 31, y2: 6, stroke: 'currentColor', 'stroke-width': 2, 'stroke-dasharray': '2 3', 'stroke-linecap': 'round', class: 'kbuf' }, s);
   return s;
 }
 function todSwatch() {
@@ -5544,7 +5594,7 @@ function durSwatch() {
 }
 function lineSwatch() {
   const s = el('svg', { width: 34, height: 10, viewBox: '0 0 34 10', 'aria-hidden': 'true' });
-  el('line', { x1: 3, y1: 5, x2: 31, y2: 5, stroke: 'currentColor', 'stroke-width': 2, opacity: .4 }, s);
+  el('line', { x1: 6, y1: 5, x2: 28, y2: 5, stroke: 'currentColor', 'stroke-width': 2, opacity: .4, 'stroke-linecap': 'round', class: 'kwait' }, s);
   return s;
 }
 function renderLegend() {
@@ -6405,8 +6455,9 @@ function planActs(p) {
     { label: 'Delete plan', sub: 'You can undo it (Del)', ico: 'trash', danger: true, run: () => delPlan(p.id) });
   return headActs(headBtn('Edit', () => startBuilder(p.id), 'edit', 'Edit route and costs'), items);
 }
-// A plan in the details panel: its key figures, then every leg and wait in order, day by day, with
-// this plan's other costs and the total. Click a leg for its details; Rename names a wait.
+// A plan in the details panel: its key figures, then every leg and wait in order, day by day, with this plan's
+// other costs and the total. Each look lays it out its own way: Instrument as departure → arrival cards, Soft as a
+// transit line with its stops. Click a leg for its details; Rename names a wait.
 function planPanel(p) {
   const box = h('div', { class: 'plan-panel' });
   const budget = +S.budget || 0;
@@ -6418,53 +6469,114 @@ function planPanel(p) {
     h('div', { class: 'pp-titles' }, h('h2', null, renaming && renaming.id === p.id && renaming.where === 'side' ? nameEditor(p.id) : nameTitle(p, 'side'))),
     planActs(p), close));
   if (p.issues.length) box.append(h('div', { class: 'warnbox' }, ...p.issues.map(x => h('p', { text: '⚠ ' + x }))));
-  // the slide show, in plain sight under the name
+  const ins = LOOK === LOOKS.ins, steps = planSteps(p);
+  putIn(box, ...(ins ? insFigures(p, budget) : [softSummary(p, budget, steps)]));
+  // the slide show, in plain sight under the figures
   if (p.legs.length) box.append(h('button', { type: 'button', class: 'btn primary pp-play', 'data-ico': 'play', title: 'Every stop and leg, full screen',
     onclick: () => startShow(p.id) }, h('span', { text: 'Play slide show' }), h('small', { text: `${showSlides(p).length} slides` })));
-  const stat =(label, value, sub) => h('div', { class: 'it-stat' }, h('span', { class: 'it-lab', text: label }), h('b', { class: 'it-val', text: value }),
-    sub == null ? null : typeof sub === 'string' ? h('small', { text: sub }) : sub);
-  const span = (a, b) => a == null || b == null ? '' : new Date(a).toDateString() === new Date(b).toDateString() ? `${hm(a)} – ${hm(b)}` : `${shortDT(a)} – ${shortDT(b)}`;
-  box.append(h('div', { class: 'it-stats pp-stats' },
-    stat('Total per head', money(p.cost), budget > 0 ? budgetMeter(p.cost, budget) : `Legs ${money(p.legCost)} + other ${money(p.extra)}`),
-    stat('Door to door', fmtDur(p.dur), span(p.start, p.end)),
-    stat('Travelling', fmtDur(p.move), `${p.legs.length} leg${p.legs.length === 1 ? '' : 's'}`),
-    stat('Waiting', fmtDur(p.wait), p.legs.length > 1 ? `${p.legs.length - 1} stop${p.legs.length > 2 ? 's' : ''}` : 'No stops')));
-  const list = h('div', { class: 'pp-list', role: 'list', 'aria-label': 'Itinerary' });
-  let day = null;
-  p.legs.forEach((id, i) => {
-    const l = S.legs[id], t = T[id], m = MODE[l.mode] || MODE.other;
-    if (i > 0) {
-      const a = T[p.legs[i - 1]].arr;
-      if (a != null && t.dep != null && t.dep - a > MIN) {
-        const w = waitInfo(p.p, id);
-        list.append(h('div', { class: 'pp-wait', role: 'listitem' }, h('span'), h('span', { class: 'pp-wbar', 'aria-hidden': 'true' }),
-          h('div', { class: 'pp-what' }, h('span', { class: 'it-wlab', text: w.label }), h('span', { text: ` at ${nodeName(l.from)} · ${fmtDur(w.ms)}` }),
-            canEdit() ? h('button', { type: 'button', class: 'linkbtn it-ren', text: 'Rename', onclick: () => select({ k: 'wait', id, plan: p.id }, '#fWait') }) : null),
-          h('span')));
-      }
-    }
-    const dk = t.dep != null ? new Date(t.dep).toDateString() : '';
-    if (dk && dk !== day) { day = dk; list.append(h('div', { class: 'pp-day', role: 'listitem', text: dayLbl(t.dep) })); }
-    const later = t.arrSched != null && new Date(t.arrSched).toDateString() !== dk;
-    const row = h('div', { class: 'pp-leg', role: 'listitem', tabindex: '0', style: `--c:${legColor(id)}`, title: 'Show this leg', onclick: () => select({ k: 'leg', id }) },
-      h('div', { class: 'pp-time' }, h('b', { text: hm(t.dep) }), h('small', { text: `to ${later ? shortDT(t.arrSched) : hm(t.arrSched)}` })),
-      h('span', { class: 'pp-bar', 'aria-hidden': 'true' }),
-      h('div', { class: 'pp-what' }, h('b', { text: legLabel(id) }),
-        h('small', { text: [m.label, fmtDur(t.arrSched - t.dep), t.buf ? `+${fmtDur(t.buf)} buffer` : null].filter(Boolean).join(' · ') }),
-        l.info ? infoLine(l.info) : null),
-      h('span', { class: 'pp-fare', text: l.cost === '' ? '—' : money(l.cost) }));
-    row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select({ k: 'leg', id }); } });
-    hoverRow(row, id);
-    list.append(row);
+  box.append(ins ? insItinerary(p, steps) : softItinerary(p, steps));
+  box.append(planCosts(p, budget, ins));
+  putIn(box, planRemarks(p)); // in View, a plan with no remarks has none to show
+  return box;
+}
+// A plan's legs in order, each with the wait before it (when there is one) and the days it starts and ends on.
+function planSteps(p) {
+  return p.legs.map((id, i) => {
+    const l = S.legs[id], t = T[id];
+    let wait = null;
+    if (i > 0) { const a = T[p.legs[i - 1]].arr; if (a != null && t.dep != null && t.dep - a > MIN) wait = waitInfo(p.p, id); }
+    return { id, l, t, m: MODE[l.mode] || MODE.other, wait, d0: t.dep != null ? new Date(t.dep).toDateString() : '', d1: t.arrSched != null ? new Date(t.arrSched).toDateString() : '' };
   });
-  if (p.p.extras.length) {
-    list.append(h('div', { class: 'pp-sub', role: 'listitem', text: 'Other costs in this plan' }));
-    p.p.extras.forEach(x => list.append(h('div', { class: 'pp-extra', role: 'listitem' }, h('span', { text: x.label || 'Other cost' }), h('span', { text: x.amount === '' ? '—' : money(x.amount) }))));
+}
+const modeIco = mode => ['flight', 'train', 'bus', 'cab', 'ferry'].includes(mode) ? 'm-' + mode : 'leg';
+const hmOr = t => t == null ? '—' : hm(t);
+// a time as its figures and its AM or PM, for the big Instrument times
+function hmSplit(t) { if (t == null) return ['—', '']; const d = new Date(t), hr = d.getHours(); return [`${hr % 12 || 12}:${pad(d.getMinutes())}`, hr < 12 ? 'AM' : 'PM']; }
+function legKeys(row, id) {
+  row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select({ k: 'leg', id }); } });
+  hoverRow(row, id);
+  return row;
+}
+function waitRename(p, id) { return canEdit() ? h('button', { type: 'button', class: 'linkbtn it-ren', text: 'Rename', title: 'Name this wait', onclick: () => select({ k: 'wait', id, plan: p.id }, '#fWait') }) : null; }
+// Instrument: four figures in a ruled row, then the budget as a thin bar
+function insFigures(p, budget) {
+  const cell = (v, l) => h('div', null, h('b', { text: v }), h('span', { text: l }));
+  const out = [h('div', { class: 'ins-nums' }, cell(money(p.cost), 'per head'), cell(fmtDur(p.dur), 'door to door'), cell(fmtDur(p.move), 'on the move'), cell(fmtDur(p.wait), 'waiting'))];
+  if (budget > 0) {
+    const over = p.cost > budget;
+    out.push(h('div', { class: 'ins-budget' + (over ? ' over' : '') }, h('span', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.min(100, Math.max(0, p.cost / budget * 100)).toFixed(1)}%` })),
+      h('span', { text: over ? `${money(p.cost - budget)} over ${money(budget)}` : `${money(budget - p.cost)} left of ${money(budget)}` })));
   }
-  list.append(h('div', { class: 'pp-total', role: 'listitem' }, h('span', { text: 'Total per head' }), h('span', { text: money(p.cost) })));
-  if (budget > 0) list.append(h('div', { class: 'pp-budget' + (p.cost > budget ? ' over' : ''), role: 'listitem' }, h('span', { text: `Budget ${money(budget)} per head` }),
+  return out;
+}
+function insItinerary(p, steps) {
+  const list = h('div', { class: 'ins-list', role: 'list', 'aria-label': 'Itinerary' });
+  let day = null;
+  steps.forEach(({ id, l, t, m, wait, d0, d1 }) => {
+    if (wait) list.append(h('div', { class: 'ins-wait', role: 'listitem' }, h('span', { class: 'ins-dash', 'aria-hidden': 'true' }), h('b', { text: fmtDur(wait.ms) }),
+      h('span', { class: 'ins-wtx' }, h('span', { class: 'it-wlab', text: wait.label }), ` at ${nodeName(l.from)}`), waitRename(p, id)));
+    if (d0 && d0 !== day) { day = d0; list.append(h('div', { class: 'ins-day', role: 'listitem', text: dayLbl(t.dep) })); }
+    const [dt, dp] = hmSplit(t.dep), [at, ap] = hmSplit(t.arrSched);
+    const plus = d0 && d1 && d1 !== d0 ? `+${Math.round((new Date(d1) - new Date(d0)) / (24 * H))}` : '';
+    list.append(legKeys(h('div', { class: 'ins-leg', role: 'listitem', tabindex: '0', style: `--c:${legColor(id)}`, title: 'Show this leg', onclick: () => select({ k: 'leg', id }) },
+      h('div', { class: 'r1' },
+        h('span', { class: 'end0' }, h('b', { class: 'tm' }, dt, h('small', { text: dp })), h('i', { class: 'ln', 'aria-hidden': 'true' })),
+        h('span', { class: 'ico', 'data-ico': modeIco(l.mode), title: m.label }),
+        h('span', { class: 'end1' }, h('i', { class: 'ln', 'aria-hidden': 'true' }), h('b', { class: 'tm' }, at, h('small', { text: ap }), plus ? h('sup', { text: plus, title: `Arrives ${dayLbl(t.arrSched)}` }) : null))),
+      h('div', { class: 'r2' }, h('span', { class: 'from', text: nodeName(l.from) }), h('span', { class: 'mid', text: t.noDep || t.noArr ? '—' : fmtDur(t.arrSched - t.dep) }), h('span', { class: 'to', text: nodeName(l.to) })),
+      l.info ? infoLine(l.info) : null,
+      h('div', { class: 'r3' }, h('span', { text: [m.label, t.buf ? `+${fmtDur(t.buf)} buffer` : null].filter(Boolean).join(' · ') }), h('b', { text: l.cost === '' ? '—' : money(l.cost) }))), id));
+  });
+  return list;
+}
+// Soft: the cost large on a tinted card, the budget as a bar, and the times said as one sentence
+function softSummary(p, budget, steps) {
+  const stops = steps.filter(x => x.wait).length, over = p.cost > budget;
+  const said = !p.legs.length ? 'No legs yet.'
+    : `${fmtDur(p.dur)} door to door: ${stops ? `${fmtDur(p.move)} on the move, and ${fmtDur(p.wait)} waiting at ${stops} stop${stops > 1 ? 's' : ''}.` : 'all of it on the move.'}`;
+  return h('div', { class: 'soft-sum' + (budget > 0 && over ? ' over' : '') },
+    h('div', { class: 'big' }, h('b', { text: money(p.cost) }), h('span', { text: 'per head' })),
+    budget > 0 ? h('div', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.min(100, Math.max(0, p.cost / budget * 100)).toFixed(1)}%` })) : null,
+    budget > 0 ? h('div', { class: 'left', text: over ? `${money(p.cost - budget)} over your ${money(budget)} budget` : `${money(budget - p.cost)} left of your ${money(budget)} budget` }) : null,
+    h('p', { text: said }));
+}
+function softItinerary(p, steps) {
+  const ol = h('ol', { class: 'soft-steps', 'aria-label': 'Itinerary' });
+  if (!steps.length) return ol;
+  const DOTS = 'repeating-linear-gradient(var(--muted) 0 3px,transparent 3px 7px)';
+  const dayLong = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  // a day's name sits on the line, which runs on through it: dotted while waiting, the leg's colour while moving
+  const chip = (t, rail, w) => h('li', { class: 'day', style: `--dr:${rail || 'transparent'};--dw:${w || '3px'}` }, h('span'), h('span', { class: 'nd' }), h('div', null, h('span', { class: 'dc', text: dayLong(t) })));
+  const stop = (time, name, sub, rin, rout, rw, extra) => h('li', { class: 'stop', style: `--rin:${rin || 'transparent'};--rout:${rout || 'transparent'};--rw:${rw || '3px'}` },
+    h('span', { class: 'tm', text: time }), h('span', { class: 'nd' }, h('i')), h('div', { class: 'tx' }, h('b', { text: name }), sub, extra || null));
+  const first = steps[0];
+  let day = first.d0;
+  if (day) ol.append(chip(first.t.dep));
+  ol.append(stop(hmOr(first.t.dep), nodeName(first.l.from), h('small', { text: 'Start' }), null, legColor(first.id), '6px'));
+  steps.forEach((x, i) => {
+    const { id, l, t, m, d0, d1 } = x, nx = steps[i + 1], c = legColor(id);
+    if (d0 && d0 !== day) { day = d0; ol.append(chip(t.dep, DOTS)); }
+    const meta = [m.label, t.noDep || t.noArr ? null : fmtDur(t.arrSched - t.dep), t.buf ? `+${fmtDur(t.buf)} buffer` : null].filter(Boolean).join(' · ');
+    ol.append(legKeys(h('li', { class: 'go', tabindex: '0', style: `--c:${c}`, title: 'Show this leg', onclick: () => select({ k: 'leg', id }) }, h('span'), h('span', { class: 'nd' }),
+      h('div', { class: 'tx' }, h('span', { class: 'mchip', 'data-ico': modeIco(l.mode) }, meta), h('span', { class: 'fare', text: l.cost === '' ? '—' : money(l.cost) }), l.info ? infoLine(l.info) : null)), id));
+    if (d1 && d1 !== day) { day = d1; ol.append(chip(t.arrSched, c, '6px')); }
+    const w = nx && nx.wait;
+    const sub = w ? h('small', null, h('em', { text: `${w.label} · ${fmtDur(w.ms)}` }), ` · leaves ${nx.d0 && nx.d0 !== day ? dayLbl(nx.t.dep) + ', ' : ''}${hmOr(nx.t.dep)}`)
+      : h('small', { text: nx ? 'Change here' : 'End of the trip' });
+    ol.append(stop(hmOr(t.arrSched), nodeName(l.to), sub, c, w ? DOTS : nx ? legColor(nx.id) : null, w || !nx ? '3px' : '6px', w ? waitRename(p, nx.id) : null));
+  });
+  return ol;
+}
+// this plan's other costs, the total, and what is left of the budget
+function planCosts(p, budget, ins) {
+  const box = h('div', { class: 'pp-costs ' + (ins ? 'ins' : 'soft') });
+  if (p.p.extras.length) {
+    box.append(h('div', { class: 'pp-sub', text: 'Other costs in this plan' }));
+    p.p.extras.forEach(x => box.append(h('div', { class: 'pp-extra' }, h('span', { text: x.label || 'Other cost' }), h('span', { text: x.amount === '' ? '—' : money(x.amount) }))));
+  }
+  box.append(h('div', { class: 'pp-total' }, h('span', { text: 'Total per head' }), h('b', { text: money(p.cost) })));
+  if (budget > 0 && ins) box.append(h('div', { class: 'pp-budget' + (p.cost > budget ? ' over' : '') }, h('span', { text: `Budget ${money(budget)} per head` }),
     h('span', { text: p.cost > budget ? `${money(p.cost - budget)} over` : `${money(budget - p.cost)} left` })));
-  putIn(box, list, planRemarks(p)); // in View, a plan with no remarks has none to show
   return box;
 }
 // Remarks: whatever you want to remember about a plan. They are kept when you leave the box, and Undo takes them back.
@@ -6670,6 +6782,7 @@ function effectiveTheme() {
 function syncSettings() {
   const th = UI.theme === 'light' || UI.theme === 'dark' ? UI.theme : 'system';
   document.querySelectorAll('#setTheme [data-v]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === th)));
+  document.querySelectorAll('#setLook [data-v]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === lookKey())));
   $('#setMotion').checked = UI.motion !== false;
   $('#setLabels').checked = labelsOn();
   $('#setCosts').checked = !!UI.costs;
@@ -6737,6 +6850,15 @@ new MutationObserver(ms => {
     else m.addedNodes.forEach(n => { if (n.nodeType === 1) { stashTip(n); if (n.querySelectorAll) n.querySelectorAll('[title]').forEach(stashTip); } });
   }
 }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['title'] });
+// The look, Soft (the default) or Instrument: on <html> for the CSS, and the type the timeline measures its labels in.
+// Says whether it changed, so a caller knows to draw the timeline again.
+function lookKey() { return UI.look === 'ins' ? 'ins' : 'soft'; }
+function applyLook() {
+  const k = lookKey();
+  document.documentElement.dataset.look = k;
+  if (LOOK === LOOKS[k]) return false;
+  LOOK = LOOKS[k]; lookFonts(); return true;
+}
 function applyTheme() {
   if (UI.theme === 'light' || UI.theme === 'dark') document.documentElement.dataset.theme = UI.theme;
   else delete document.documentElement.dataset.theme;
@@ -7926,6 +8048,8 @@ function bind() {
   $('#themeBtn').addEventListener('click', () => fadeSwap(() => { UI.theme = effectiveTheme() === 'dark' ? 'light' : 'dark'; saveUI(); applyTheme(); syncSettings(); }));
   $('#setSavedAdd').addEventListener('click', () => { closeSettings(); savedDialog(); });
   $('#setTheme').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; fadeSwap(() => { UI.theme = b.dataset.v === 'system' ? null : b.dataset.v; saveUI(); applyTheme(); syncSettings(); }); });
+  $('#setLook').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b || b.dataset.v === lookKey()) return;
+    fadeSwap(() => { if (b.dataset.v === 'ins') UI.look = 'ins'; else delete UI.look; saveUI(); if (applyLook()) renderAll(); syncSettings(); }); });
   $('#setMotion').addEventListener('change', e => { UI.motion = e.target.checked; saveUI(); applyMotion(); });
   $('#setLabels').addEventListener('change', e => { UI.labels = e.target.checked; saveUI(); applyLabels(); });
   $('#setCosts').addEventListener('change', e => { UI.costs = e.target.checked; saveUI(); syncCostBtn(); renderGraph(); });
@@ -7941,6 +8065,7 @@ function bind() {
   });
   arrowGroup($('#viewTabs'), '.vtab', false);
   arrowGroup($('#setTheme'), '[data-v]', true);
+  arrowGroup($('#setLook'), '[data-v]', true);
   $('#sideHide').addEventListener('click', () => closeSide());
   $('#drawerTab').addEventListener('click', () => { const bar = $('.dock-bar'); if (bar.dataset.dragged) { delete bar.dataset.dragged; return; } setDrawer(!UI.drawer); });
   $('#drawerClose').addEventListener('click', () => setDrawer(false));
@@ -8071,12 +8196,13 @@ function bind() {
       toast('Updated from another tab');
     } else if (e.key === UIKEY && e.newValue) {
       let u = null; try { u = JSON.parse(e.newValue); } catch (err) { return; }
-      const pinWas = pinOn(), costsWas = !!UI.costs, keys = ['theme', 'costs', 'pinPlaces', 'motion', 'autoFit'], fitWas = autoFitOn();
-      for (const k of keys) if (k in u) UI[k] = u[k];
+      const pinWas = pinOn(), costsWas = !!UI.costs, keys = ['theme', 'costs', 'pinPlaces', 'motion', 'autoFit', 'look'], fitWas = autoFitOn();
+      for (const k of keys) if (k in u) UI[k] = u[k]; else if (k === 'look') delete UI.look;
       // during the tour, keep them for when your own plans come back too, so ending it does not write older ones back
       if (TOUR) { try { const t = JSON.parse(TOUR.ui); for (const k of keys) if (k in u) t[k] = u[k]; TOUR.ui = JSON.stringify(t); } catch (err) { /* keep what is there */ } }
       applyTheme(); applyMotion(); applyLabels(); syncCostBtn(); syncSettings();
-      if (pinWas !== pinOn() || costsWas !== !!UI.costs || fitWas !== autoFitOn()) { renderGraph(); syncToolbar(); }
+      if (applyLook()) renderAll();
+      else if (pinWas !== pinOn() || costsWas !== !!UI.costs || fitWas !== autoFitOn()) { renderGraph(); syncToolbar(); }
     }
   });
   // reloading or closing the page with unsaved work (or after the browser could not save) asks first
@@ -8461,7 +8587,7 @@ const TOUR_STEPS = [
   { title: 'Welcome to Wander Map', body: 'This tour uses a sample trip, so nothing of yours changes. It takes about a minute.' },
   { target: () => $('#pinSvg .rowhead'), before: () => $('#graphScroll').scrollTo({ left: 0, top: 0 }), title: 'Places are rows', body: 'Every place you might pass through gets a row: home, a station, an airport, a town. Legs that touch a place meet on its row.' },
   { target: () => $('#graph .edge'), before: () => $('#graphScroll').scrollTo({ left: 0, top: 0 }), title: 'Legs are the lines', body: 'A leg is one way to travel between two places: how, when it leaves and arrives, and the fare. Its colour shows the transport.' },
-  { target: () => $('#graphScroll'), title: 'Read the timeline', body: 'Move the pointer across it and a card shows where each plan is at that moment. Night, sunrise, day and sunset run along the top.' },
+  { target: () => $('#graphScroll'), title: 'Read the timeline', body: 'Move the pointer across it and a card shows where each plan is at that moment. The days and hours run along the top, and nights are shaded.' },
   { target: () => $('#dayBtn'), title: 'Choose the day', body: 'The calendar icon picks the day the timeline shows: today, a day you choose, or the day of your first leg. It lights up while a day you chose is in view.' },
   { target: () => $('#arrangeBtn'), title: 'Arrange by dragging', body: 'The arrows icon turns Arrange on. Then drag a place up or down, drag a leg sideways to move its times, or drag from one place’s line to another to add a leg. Esc, or the icon again, turns it off.' },
   { target: () => $('#viewTabs'), title: 'One tab for each plan', body: 'A plan is one complete way from start to finish. Choose its tab to see only that plan.' },
@@ -8469,7 +8595,7 @@ const TOUR_STEPS = [
   { target: () => $('#createGroup'), title: 'Add, and make plans', body: 'Choose New, beside the trip’s name at the top, to add a place, a leg or a plan. For a plan, click the leg you leave on, then take the way on at each place until you get there.' },
   { target: () => $('#modeSeg'), title: 'Edit, or just view', body: 'Switch to View to look at everything without changing anything.' },
   { target: () => $('#keysBtn'), title: 'Shortcuts', body: 'The keyboard icon (or the ? key) lists every keyboard and mouse shortcut, with what each one does.' },
-  { target: () => $('#settingsBtn'), title: 'Settings', body: 'The theme, the sky, your currency and budget, and Export and Import to keep a copy or move your plans to another device.' },
+  { target: () => $('#settingsBtn'), title: 'Settings', body: 'The look and theme, your currency and budget, and Export and Import to keep a copy or move your plans to another device.' },
   { title: 'You’re ready', body: 'Try the sample for yourself, or go back to your own plans. You can take it again any time from Settings.', last: true },
 ];
 function sampleTrip() {
@@ -8595,7 +8721,7 @@ function endTour() {
   UI.theme = theme; // a theme picked during the tour stays
   undoStack.splice(0, undoStack.length, ...t.undo); redoStack.splice(0, redoStack.length, ...t.redo);
   sel = null; edit = null; draft = null; B = null; viewPlan = t.view && S.plans[t.view] ? t.view : null; focusPlan = viewPlan; hoverPlan = null; hoverLeg = null; renaming = null; scrubT = null; pinned = false;
-  saveUI(); applyMode(); applyTheme(); applyMotion(); applyLabels(); syncCostBtn(); // settings changed during the tour go back on screen too
+  saveUI(); applyMode(); applyTheme(); applyLook(); applyMotion(); applyLabels(); syncCostBtn(); // settings changed during the tour go back on screen too
   // the details panel is closed until something is picked
   sideOpen = false; $('#main').classList.add('side-hidden');
   applySideW(); // the panel width you had before the tour
@@ -8810,6 +8936,7 @@ TRIP = LIB.trips[UI.trip] ? UI.trip : LIB.tripOrder[0];
 UI.trip = TRIP;
 S = tripView(TRIP);
 { const bm = document.querySelector('.brand-mark'), fav = document.querySelector('link[rel=icon]'); if (bm && fav) bm.src = fav.href; }
+applyLook();
 applyViewOnly();
 applyTheme();
 applyMotion();
