@@ -261,8 +261,8 @@ table.plans tbody tr.focus{background:var(--surface2);box-shadow:inset 3px 0 0 v
 .pname{display:inline-flex;align-items:baseline;gap:8px;font-weight:600;white-space:nowrap}
 td.route{color:var(--ink2);min-width:200px}
 /* names on buttons: icon buttons show their name beside the icon (Settings > Appearance) */
-html.labels .btn.icon:not(.lkrow .btn):not(.pickpop .btn):not(.topbar .btn):not(#fit):not([data-ico="dots"]),html.labels #arrangeBtn,html.labels #dayBtn,html.labels #costBtn,html.labels #keyBtn{width:auto !important;padding:0 11px !important;font-size:12.5px !important;gap:6px !important;border-radius:999px !important}
-html.labels .btn.small.icon:not(.lkrow .btn):not(.pickpop .btn):not(.topbar .btn):not(#fit):not([data-ico="dots"]),html.labels #arrangeBtn,html.labels #dayBtn,html.labels #costBtn,html.labels #keyBtn{padding:0 9px !important;font-size:12px !important}
+html.labels .btn.icon:not(.lkrow .btn):not(.pickpop .btn):not(.topbar .btn):not(#fit):not([data-ico="dots"]),html.labels #arrangeBtn,html.labels #dayBtn,html.labels #costBtn,html.labels #keyBtn,html.labels #showBtn{width:auto !important;padding:0 11px !important;font-size:12.5px !important;gap:6px !important;border-radius:999px !important}
+html.labels .btn.small.icon:not(.lkrow .btn):not(.pickpop .btn):not(.topbar .btn):not(#fit):not([data-ico="dots"]),html.labels #arrangeBtn,html.labels #dayBtn,html.labels #costBtn,html.labels #keyBtn,html.labels #showBtn{padding:0 9px !important;font-size:12px !important}
 html.labels .side-foot .btn.primary .lbl{display:inline !important}
 html.labels .side-foot > .btn.danger{width:auto !important;padding:0 11px !important;font-size:12.5px !important;gap:6px !important}
 /* The top bar: Undo, Redo, Theme, Settings, Shortcuts and Help (and Fit, and every More ⋯) are always symbols, with
@@ -974,6 +974,13 @@ table.plans tbody tr.focus{background:var(--surface2);box-shadow:inset 2px 0 0 v
 [data-ico="move"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3%22/%3E%3C/svg%3E")}
 [data-ico="dup"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%228%22 y=%228%22 width=%2213%22 height=%2213%22 rx=%222.5%22/%3E%3Cpath d=%22M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8M14.5 11.5v6M11.5 14.5h6%22/%3E%3C/svg%3E")}
 [data-ico="fit"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5%22/%3E%3C/svg%3E")}
+[data-ico="play"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7.5 5.2v13.6a.9.9 0 0 0 1.4.8l10.4-6.8a.9.9 0 0 0 0-1.6L8.9 4.4a.9.9 0 0 0-1.4.8z%22 fill=%22black%22/%3E%3C/svg%3E")}
+[data-ico="pause"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%226.5%22 y=%225%22 width=%223.5%22 height=%2214%22 rx=%221%22 fill=%22black%22/%3E%3Crect x=%2214%22 y=%225%22 width=%223.5%22 height=%2214%22 rx=%221%22 fill=%22black%22/%3E%3C/svg%3E")}
+[data-ico="m-flight"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z%22/%3E%3C/svg%3E")}
+[data-ico="m-train"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 3.1V7a4 4 0 0 0 8 0V3.1%22/%3E%3Cpath d=%22m9 15-1-1%22/%3E%3Cpath d=%22m15 15 1-1%22/%3E%3Cpath d=%22M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z%22/%3E%3Cpath d=%22m8 19-2 3%22/%3E%3Cpath d=%22m16 19 2 3%22/%3E%3C/svg%3E")}
+[data-ico="m-bus"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 6v6%22/%3E%3Cpath d=%22M15 6v6%22/%3E%3Cpath d=%22M2 12h19.6%22/%3E%3Cpath d=%22M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3%22/%3E%3Ccircle cx=%227%22 cy=%2218%22 r=%222%22/%3E%3Cpath d=%22M9 18h5%22/%3E%3Ccircle cx=%2216%22 cy=%2218%22 r=%222%22/%3E%3C/svg%3E")}
+[data-ico="m-cab"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2%22/%3E%3Ccircle cx=%227%22 cy=%2217%22 r=%222%22/%3E%3Cpath d=%22M9 17h6%22/%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%222%22/%3E%3C/svg%3E")}
+[data-ico="m-ferry"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1%22/%3E%3Cpath d=%22M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76%22/%3E%3Cpath d=%22M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6%22/%3E%3Cpath d=%22M12 10v4%22/%3E%3Cpath d=%22M12 2v3%22/%3E%3C/svg%3E")}
 [data-ico="coin"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.5%22/%3E%3Cpath d=%22M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.6 0-2.7.8-2.7 2s1.1 1.7 2.7 2 2.7.8 2.7 2-1.1 2-2.7 2c-1.3 0-2.3-.4-2.8-1.2M12 6.5V8M12 16v1.5%22/%3E%3C/svg%3E")}
 [data-ico="undo"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 14 4 9l5-5%22/%3E%3Cpath d=%22M4 9h10.5a5.5 5.5 0 0 1 0 11H11%22/%3E%3C/svg%3E")}
 [data-ico="down"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4v11M7 10l5 5 5-5M5 20h14%22/%3E%3C/svg%3E")}
@@ -1984,7 +1991,7 @@ html.glass .side-split::after{background:var(--g-field)}
 .card-head .now strong{color:var(--ink) !important;font-weight:600}
 /* narrower windows: Arrange shows its icon only, and the hint gives way before it is squeezed to nothing */
 /* Arrange and the day are icons (their names are in their tooltips, and the tour shows what they do) */
-#arrangeBtn,#dayBtn,#costBtn,#keyBtn{width:30px;padding:0 !important;font-size:0;gap:0;justify-content:center}
+#arrangeBtn,#dayBtn,#costBtn,#keyBtn,#showBtn{width:30px;padding:0 !important;font-size:0;gap:0;justify-content:center}
 /* the hint takes only the room the title and the tools leave, and steps aside before it is squeezed to nothing */
 .graph-card .card-head{container-type:inline-size}
 @container (max-width:830px){.card-head .now{display:none}}
@@ -2198,6 +2205,77 @@ html.glass .dragtip{background:var(--g-strong);border-color:var(--g-edge);-webki
 .trip-body .fld input{width:100%}
 .trip-err{min-height:18px;margin:6px 0 0 !important;font-size:12px !important;color:var(--bad) !important}
 .trip-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+/* the slide show: a plan full screen, stop by stop and leg by leg (always dark, like a photo viewer) */
+body.showing{overflow:hidden}
+.show{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;background:#07090d;color:#f4f1ea;font-family:var(--font);outline:none;animation:wmFade .2s ease both}
+.sh-top{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;gap:12px;padding:14px 18px 26px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+.sh-title{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.sh-title .key{transform:none;width:16px}
+.sh-title b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-title small{font-size:12.5px;color:rgba(244,241,234,.7);white-space:nowrap}
+.sh-ctl{display:flex;gap:8px;flex:none}
+.sh-btn{width:40px;height:40px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(18,20,26,.5);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .15s,opacity .15s}
+.sh-btn::before{width:18px;height:18px}
+.sh-btn:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.sh-btn:focus-visible,.sh-seg:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sh-btn:disabled{opacity:0;pointer-events:none}
+.sh-btn[aria-pressed="true"]{background:rgba(255,255,255,.22)}
+.sh-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;user-select:none}
+.sh-nav{position:absolute;top:50%;z-index:4;width:50px;height:50px;margin-top:-25px}
+.sh-nav.prev{left:18px}.sh-nav.next{right:18px}
+.sh-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;animation:shIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes shIn{from{opacity:0;transform:scale(1.02)}}
+.sh-fill{position:absolute;inset:0;background:radial-gradient(110% 90% at 18% 12%,color-mix(in srgb,var(--c) 58%,#0b0e14) 0%,color-mix(in srgb,var(--c) 18%,#0b0e14) 45%,#07090d 100%)}
+.sh-media{position:absolute;inset:0;overflow:hidden;background:#000}
+.sh-media img{position:absolute;display:block}
+.sh-media .bk{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(30px) brightness(.5);opacity:.9}
+.sh-media .fr{inset:0;width:100%;height:100%;object-fit:contain;animation:shZoom 9s ease-out both}
+@keyframes shZoom{to{transform:scale(1.05)}}
+.sh-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,10,.94) 0%,rgba(5,7,10,.62) 36%,rgba(5,7,10,0) 72%)}
+.sh-body{position:relative;z-index:2;max-height:100%;overflow:auto;padding:90px clamp(20px,8vw,110px) clamp(86px,12vh,124px);max-width:1160px;scrollbar-width:thin}
+.sh-eye{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 65%,#fff)}
+.sh-h{margin:0;font-family:var(--serif,Georgia,serif);font-weight:600;font-size:clamp(32px,5.6vw,68px);line-height:1.04;letter-spacing:-.01em;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.sh-route{margin:14px 0 0;font-size:clamp(14px,1.6vw,18px);line-height:1.5;color:rgba(244,241,234,.84)}
+.sh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sh-chip{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sh-chip.wait{background:color-mix(in srgb,var(--c) 34%,transparent);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.sh-note{margin:18px 0 0;max-width:68ch;font-size:clamp(14px,1.5vw,17px);line-height:1.6;color:rgba(244,241,234,.88);white-space:pre-wrap;overflow-wrap:anywhere}
+.sh-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));align-items:start;gap:10px;margin-top:22px;max-width:940px}
+.sh-fact.wide{grid-column:span 2}
+.sh-fact{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sh-fact small{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,241,234,.62)}
+.sh-fact b{display:block;margin-top:5px;font-size:clamp(15px,1.7vw,20px);font-weight:600;color:#fff;overflow-wrap:anywhere}
+.sh-fact.total{background:color-mix(in srgb,var(--c) 30%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.sh-hint{margin:20px 0 0;font-size:13px;color:rgba(244,241,234,.6)}
+.sh-mode{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 13px 6px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 34%,transparent);border:1px solid color-mix(in srgb,var(--c) 62%,transparent);font-size:13.5px;font-weight:600;color:#fff}
+.sh-mode::before{width:18px;height:18px}
+.sh-path{display:flex;align-items:center;max-width:760px;margin:26px 0 8px}
+.sh-dot{width:14px;height:14px;flex:none;border-radius:50%;border:3px solid var(--c);background:#0b0e14}
+.sh-line{position:relative;flex:1;height:3px;margin:0 6px;background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 18px)}
+.sh-mover{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--c);color:#0b0e14;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent);animation:shMove 5.4s cubic-bezier(.45,0,.3,1) both}
+.sh-mover::before{width:19px;height:19px}
+@keyframes shMove{from{left:0}to{left:100%}}
+.sh-ends{display:flex;justify-content:space-between;gap:12px;max-width:760px;font-size:14px;color:rgba(244,241,234,.8)}
+.sh-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;gap:4px;padding:18px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.sh-seg{position:relative;flex:1;min-width:0;height:20px;padding:0;border:0;background:none;cursor:pointer}
+.sh-seg::after,.sh-seg i{content:"";position:absolute;left:0;top:8px;height:4px;border-radius:4px}
+.sh-seg::after{right:0;background:rgba(255,255,255,.24)}
+.sh-seg i{z-index:1;width:0;background:#fff}
+.sh-seg.done i,.sh-seg.on i{width:100%}
+.sh-seg.on.run i{animation:shFill 6s linear both}
+@keyframes shFill{from{width:0}to{width:100%}}
+.sh-seg:hover::after{background:rgba(255,255,255,.42)}
+@media (max-width:700px){
+  .sh-nav{display:none}
+  .sh-top{padding:10px 12px 24px}
+  .sh-ctl{gap:6px}.sh-btn{width:38px;height:38px}
+  .sh-body{padding:72px 20px 72px}
+  .sh-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sh-bar{gap:3px;padding:14px 12px 12px}
+}
+.still .show,.still .sh-slide,.still .sh-media .fr,.still .sh-mover{animation:none !important}
+@media (prefers-reduced-motion:reduce){.show,.sh-slide,.sh-media .fr,.sh-mover{animation:none !important}}
+.mshow{display:flex;justify-content:flex-end;margin:12px 2px 0}
 /* saved places to tick: for a new trip, or to add to this one */
 .pick{display:flex;flex-direction:column;gap:8px}
 .pick-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -2286,6 +2364,7 @@ html.glass .trip-btn{background:var(--g-inner);border-color:var(--g-edge);box-sh
           <span class="zoomgrp"><span class="tb-label">Zoom</span><input id="zoom" type="range" min="3" max="60" step="1" aria-label="Zoom timeline"></span>
           <button id="fit" class="btn small icon" type="button" data-ico="fit" title="Fit the whole timeline on screen">Fit</button>
           <div class="menu" id="dayMenu"><button class="btn small" id="dayBtn" type="button" data-menu-btn aria-haspopup="dialog" aria-expanded="false" data-ico="cal" title="Choose the day the timeline shows">Day</button><div class="menu-pop right daypop" role="dialog" aria-label="The day the timeline shows" hidden><div class="dp-head">Day on the timeline</div><span id="dayBox"></span><div class="dp-btns"><button type="button" class="btn small" id="dayToday">Today</button><button type="button" class="btn small" id="dayAuto" title="Start at the first leg">From the first leg</button></div><p class="dp-note">With no legs yet the timeline shows today. A day you choose is added to the timeline and kept with this trip, so you can start planning right there.</p></div></div>
+          <button id="showBtn" class="btn small" type="button" data-ico="play" aria-label="Slide show" title="Slide show of this plan" hidden>Slide show</button>
           <button id="arrangeBtn" class="btn small" type="button" data-ico="move" aria-pressed="false" aria-label="Arrange" title="Arrange: drag places and legs">Arrange</button>
           <div class="menu" id="keyMenu"><button class="btn small" id="keyBtn" type="button" data-menu-btn aria-haspopup="dialog" aria-expanded="false" data-ico="key" aria-label="Key: what the colours mean" title="Key: what the colours mean">Key</button><div class="menu-pop right keypop" role="dialog" aria-label="Colour key" hidden><div class="legend" id="legend"></div></div></div>
         </div>
@@ -3588,6 +3667,7 @@ function renderMobileList() {
   if (!vp) { box.append(h('p', { class: 'hint', style: 'padding:16px', text: 'No plans yet. Make your plans on a computer, export them from Settings there, then import the file here.' })); return; }
   const ids = vp.legs.slice();
   if (!ids.length) { box.append(h('p', { class: 'hint', style: 'padding:16px', text: 'This plan has no legs yet.' })); return; }
+  box.append(h('div', { class: 'mshow' }, icoBtn('Slide show', () => startShow(vp.id), 'small', 'play', 'Every stop and leg, full screen')));
   let day = null;
   ids.forEach((id, i) => {
     const l = S.legs[id], t = T[id], m = MODE[l.mode] || MODE.other;
@@ -5424,6 +5504,7 @@ function helpPanel() {
       h('li', null, h('b', { text: 'Make a plan' }), ': choose New, then Plan. Click the leg you leave on in the timeline, then take the way on at each place (when there is more than one, they are numbered) until you get there, and choose Finish.'),
       h('li', null, 'Name the plan and add its own other costs (stay, food), then save. Travel fares belong to the legs, so a fare is the same in every plan. Compare saved plans below and star the one you pick.'),
       h('li', null, h('b', { text: 'Trips' }), ': each trip has its own legs, plans, budget and currency. Open another or add one from the trip name at the top.'),
+      h('li', null, h('b', { text: 'Slide show' }), ': a plan’s ⋯ menu › Slide show plays it full screen, place by place and leg by leg, with Play to move on by itself.'),
       h('li', null, h('b', { text: 'Saved places' }), ': every place you make is saved once, for all your trips. Add one to a trip from New › Saved places, or pick it in a leg’s From or To. Remove from this trip keeps it saved; Delete place takes it out of every trip.'),
       h('li', null, h('b', { text: 'Arrange' }), ': turn it on above the timeline, then drag a place name up or down, a leg sideways to move its times, or a leg’s end dot to another time or place. Drag from a place’s line to another place to draw a new leg. Shift-click, or drag a box over empty space or the place names, to select several, then drag any of them (or inside their dashed frame) to move them together; the arrow keys nudge them. Undo puts it back.'),
       h('li', null, h('b', { text: 'Right-click' }), ' a leg, a place, a plan or the timeline for what you can do with it. Esc cancels a new place, leg or plan, or unsaved changes (Undo brings them back), and Enter saves. Drag an empty part of the timeline to scroll it; double-click a place’s row for a new leg there.'),
@@ -6262,6 +6343,7 @@ function renderViewTabs() {
   };
   if (!viewOnly) box.append(tab(null, 'Whole trip'));
   PL.forEach(p => box.append(tab(p.id, p.name, p.color)));
+  { const vp = viewPlan && PLBY[viewPlan], sb = $('#showBtn'); if (sb) sb.hidden = !(vp && vp.legs.length); } // the play icon, for the plan in view
   placeTabInd();
   syncTabScroll();
   // a newly chosen tab scrolls into view; a redraw for anything else leaves the strip where you scrolled it
@@ -6308,6 +6390,7 @@ function planActs(p) {
   const items = [
     viewPlan === p.id ? { label: 'Show the whole trip', sub: 'Every place and leg', ico: 'eye', run: () => setView(null) }
                       : { label: 'Show on the timeline', sub: 'Only this plan', ico: 'eye', run: () => setView(p.id) },
+    { label: 'Slide show', sub: p.legs.length ? 'Every stop and leg, full screen' : 'It has no legs yet', ico: 'play', disabled: !p.legs.length, run: () => startShow(p.id) },
     { label: 'Copy as text', sub: 'To paste into a message', ico: 'copy', run: () => copyText(planText(p)) },
   ];
   if (!canEdit()) return headActs(null, items);
@@ -7467,6 +7550,7 @@ function planCtx(id) {
     { head: p.name },
     viewPlan === id ? { label: 'Show the whole trip', ico: 'eye', run: () => setView(null) } : { label: 'Show on the timeline', ico: 'eye', run: () => setView(id) },
     { label: 'Open itinerary', ico: 'list', run: () => togglePlan(id, true) },
+    { label: 'Slide show', ico: 'play', disabled: !p.legs.length || !!B, run: () => startShow(id) },
     { label: 'Copy as text', ico: 'copy', run: () => copyText(planText(p)) },
     ed ? '-' : null,
     ed ? { label: 'Edit route and costs', ico: 'edit', run: () => startBuilder(id) } : null,
@@ -7638,6 +7722,7 @@ function bind() {
   // (only on the timeline: a button elsewhere, such as Undo in a note, works at once)
   document.addEventListener('click', e => { if (performance.now() < noClickUntil && e.target instanceof Element && e.target.closest('#graphScroll')) { noClickUntil = 0; e.stopPropagation(); e.preventDefault(); } }, true);
   $('#arrangeBtn').addEventListener('click', () => setArrange(!arranging));
+  $('#showBtn').addEventListener('click', () => { if (viewPlan) startShow(viewPlan); });
   // the plan tabs: arrows, the wheel, and the list of every plan
   {
     const box = $('#viewTabs');
@@ -8156,6 +8241,7 @@ function bind() {
 
   document.addEventListener('keydown', e => {
     if (drag && e.key === 'Escape') { e.preventDefault(); dropDrag(false); return; } // Esc puts a drag back
+    if (SHOW) { showKey(e); return; } // the slide show takes every key while it is open
     if ($('#tripDlg')) { if (e.key === 'Escape') { e.preventDefault(); closeTripDlg(); } return; } // while the trip dialog is open, keys stay with it
     if (!$('#keysDlg').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeKeys(); } return; } // and the shortcuts
     if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && $('#settings').hidden) { e.preventDefault(); openKeys(); return; }
@@ -8302,6 +8388,14 @@ function shortcutGroups() {
       [['Double-click a tab'], 'Rename the plan', ''],
       [['Click its name'], 'Rename the plan', 'In the details panel.'],
       [['Wheel over the tabs'], 'Scroll the tabs', 'When there are more than fit.'],
+    ]],
+    ['Slide show', [
+      [['A plan’s ⋯ menu'], 'Start it', 'Slide show, there or in the plan’s right-click menu. The play icon above the timeline starts the plan in view.'],
+      [[['←'], ['→']], 'Previous or next slide', 'Or swipe, or use the arrows at the sides.'],
+      [[['Space']], 'Play or pause', `A new slide every ${SHOW_MS / 1000} seconds. It stops at the last one.`],
+      [[['Home'], ['End']], 'First or last slide', ''],
+      [[['F']], 'Full screen', 'Press it again, or Esc, to leave full screen.'],
+      [[['Esc']], 'Close', 'Back to where you were.'],
     ]],
     ['Menus, calendar and clock', [
       [[['↑'], ['↓']], 'Move', 'Through a menu, or the clock’s hours and minutes.'],
@@ -8501,6 +8595,205 @@ function endTour() {
   renderAll();
   $('#graphScroll').scrollTo({ left: t.sl || 0, top: t.st || 0 });
   toast('Your plans are back');
+}
+
+/* ---------- slide show: a plan full screen, stop by stop and leg by leg ---------- */
+let SHOW = null;        // the open slide show: its plan, its slides, the one shown, and whether it plays
+const SHOW_MS = 6000;   // how long a slide stays while the show plays (the bar under it fills in this time)
+const SHOW_ICO = { flight: 'm-flight', train: 'm-train', bus: 'm-bus', cab: 'm-cab', ferry: 'm-ferry' };
+// Its slides: the plan, then each place and leg in order (a place with when you arrive and leave, and the wait
+// there), the place it ends at, and what it all comes to. Nothing here is saved or changed.
+function showSlides(pi) {
+  const out = [{ k: 'start' }], legs = pi.legs;
+  legs.forEach((id, i) => {
+    const l = S.legs[id], t = T[id], pt = i ? T[legs[i - 1]] : null;
+    out.push({ k: 'place', node: l.from, stop: i, arrive: pt && !pt.noArr ? pt.arrSched : null, leave: t.noDep ? null : t.dep, wait: i ? waitInfo(pi.p, id) : null });
+    out.push({ k: 'leg', id, n: i + 1 });
+  });
+  const last = legs[legs.length - 1], lt = T[last];
+  out.push({ k: 'place', node: S.legs[last].to, stop: legs.length, last: true, arrive: lt.noArr ? null : lt.arrSched, leave: null });
+  out.push({ k: 'end' });
+  return out;
+}
+// a time, with its day only when the day differs from the time before it
+function showWhen(t, after) { return t == null ? '—' : after != null && dayLbl(after) === dayLbl(t) ? hm(t) : fmtDT(t); }
+function showBudget(cost) { const b = +S.budget || 0; return !b ? null : cost <= b ? `${money(b - cost)} under` : `${money(cost - b)} over`; }
+function showFact(label, value, cls) { return value == null || value === '' ? null : h('div', { class: 'sh-fact' + (cls ? ' ' + cls : '') }, h('small', { text: label }), h('b', { text: value })); }
+function showSegTitle(s) { return s.k === 'start' ? 'The plan' : s.k === 'end' ? 'Summary' : s.k === 'leg' ? legLabel(s.id) : nodeName(s.node); }
+// A place's picture, whole, over a blurred copy that fills the screen. One that does not load leaves a text slide.
+function showMedia(src, alt) {
+  const fr = h('img', { class: 'fr', alt: alt || '', decoding: 'async' }), bk = h('img', { class: 'bk', alt: '', 'aria-hidden': 'true', decoding: 'async' });
+  const box = h('div', { class: 'sh-media' }, bk, fr);
+  fr.addEventListener('error', () => box.remove());
+  fr.src = bk.src = src;
+  return box;
+}
+// append what is there (a slide leaves out what a plan, place or leg does not have)
+function putIn(el, ...kids) { el.append(...kids.filter(x => x != null && x !== false)); }
+function showSlide(s, pi) {
+  const sl = h('div', { class: 'sh-slide sh-' + s.k }), body = h('div', { class: 'sh-body' });
+  let img = null, alt = '';
+  if (s.k === 'start') {
+    const withImg = pi.nodes.find(id => S.nodes[id] && S.nodes[id].img); img = withImg ? S.nodes[withImg].img : null;
+    putIn(body, h('p', { class: 'sh-eye', text: 'Plan' }),
+      h('h2', { class: 'sh-h', text: (S.picked === pi.id ? '★ ' : '') + pi.name }),
+      h('p', { class: 'sh-route', text: pi.route }),
+      h('div', { class: 'sh-facts' },
+        showFact('When', `${fmtDT(pi.start)} → ${showWhen(pi.end, pi.start)}`, 'wide'),
+        showFact('Door to door', fmtDur(pi.dur)),
+        showFact('Stops', `${pi.nodes.length} places · ${pi.legs.length} leg${pi.legs.length > 1 ? 's' : ''}`),
+        showFact('Per head', money(pi.cost), 'total'),
+        showFact('Budget', showBudget(pi.cost))),
+      h('p', { class: 'sh-hint', text: TOUCH ? 'Swipe for the next slide, or press Play' : 'Press → for the next slide, or Space to play' }));
+  } else if (s.k === 'place') {
+    const n = S.nodes[s.node]; img = n && n.img; alt = nodeName(s.node);
+    const mid = pi.legs.length - 1; // the stops between where it starts and where it ends
+    const chips = [s.arrive != null ? `Arrive ${fmtDT(s.arrive)}` : null, s.leave != null ? `Leave ${showWhen(s.leave, s.arrive)}` : null]
+      .filter(Boolean).map(t => h('span', { class: 'sh-chip', text: t }));
+    if (s.wait && s.wait.ms != null && s.wait.ms > MIN) chips.push(h('span', { class: 'sh-chip wait', text: `${s.wait.label} · ${fmtDur(s.wait.ms)}` }));
+    putIn(body, h('p', { class: 'sh-eye', text: s.stop === 0 ? 'Start' : s.last ? 'Destination' : mid > 1 ? `Stop ${s.stop} of ${mid}` : 'Stop' }),
+      h('h2', { class: 'sh-h', text: nodeName(s.node) }),
+      chips.length ? h('div', { class: 'sh-chips' }, ...chips) : null,
+      n && n.note.trim() ? h('p', { class: 'sh-note', text: n.note.trim() }) : null);
+  } else if (s.k === 'leg') {
+    const l = S.legs[s.id], t = T[s.id], m = MODE[l.mode] || MODE.other, c = legCostIn(pi.p, s.id), ico = SHOW_ICO[l.mode] || 'leg';
+    sl.style.setProperty('--c', m.color);
+    putIn(body, h('p', { class: 'sh-eye', text: `Leg ${s.n} of ${pi.legs.length}` }),
+      h('div', { class: 'sh-mode', 'data-ico': ico, text: m.label }),
+      h('h2', { class: 'sh-h', text: legLabel(s.id) }),
+      h('div', { class: 'sh-path', 'aria-hidden': 'true' }, h('span', { class: 'sh-dot' }), h('span', { class: 'sh-line' }, h('span', { class: 'sh-mover', 'data-ico': ico })), h('span', { class: 'sh-dot' })),
+      h('div', { class: 'sh-ends' }, h('span', { text: t.noDep ? '—' : fmtDT(t.dep) }), h('span', { text: t.noArr ? '—' : showWhen(t.arrSched, t.dep) })),
+      h('div', { class: 'sh-facts' },
+        showFact('Takes', t.noDep || t.noArr ? null : fmtDur(t.arrSched - t.dep)),
+        t.buf ? showFact('Buffer', `+${fmtDur(t.buf)}`) : null,
+        showFact('Fare', c === '' ? null : money(c))),
+      l.info ? h('p', { class: 'sh-note', text: l.info }) : null);
+  } else {
+    const p = pi.p, end = S.nodes[S.legs[pi.legs[pi.legs.length - 1]].to]; img = end && end.img;
+    putIn(body, h('p', { class: 'sh-eye', text: 'Summary' }),
+      h('h2', { class: 'sh-h', text: pi.name }),
+      h('p', { class: 'sh-route', text: pi.route }),
+      h('div', { class: 'sh-facts' },
+        showFact('Door to door', fmtDur(pi.dur)),
+        showFact('On the move', fmtDur(pi.move)),
+        showFact('Waiting', fmtDur(pi.wait)),
+        showFact('Fares', money(pi.legCost)),
+        ...p.extras.map(x => showFact(String(x.label || '').trim() || 'Other cost', x.amount === '' ? '—' : money(x.amount))),
+        showFact('Per head', money(pi.cost), 'total'),
+        showFact('Budget', showBudget(pi.cost))),
+      String(p.remarks || '').trim() ? h('p', { class: 'sh-note', text: String(p.remarks).trim() }) : null);
+  }
+  sl.append(h('div', { class: 'sh-fill' })); // under the picture, so a picture that fails leaves the colour
+  if (img) sl.append(showMedia(img, alt));
+  sl.append(h('div', { class: 'sh-shade' }), body);
+  return sl;
+}
+// Open the slide show of a plan (from its ⋯ menu, a right-click, the play icon above the timeline, or on phones)
+function startShow(id) {
+  closeMenus();
+  if (B) { toast('Finish or cancel the plan first'); return; }
+  if (!canLeave()) return; // a new item with something in it, or unsaved changes, are saved or dropped first
+  const pi = PLBY[id]; if (!pi) return;
+  if (!pi.legs.length) { toast('This plan has no legs yet'); return; }
+  closeShow();
+  // a click with the mouse gives the focus back to the show, so Space keeps playing and pausing
+  const ctl = (ico, label, run, cls) => h('button', { type: 'button', class: 'sh-btn' + (cls ? ' ' + cls : ''), 'data-ico': ico, 'aria-label': label, title: label,
+    onclick: e => { run(); if (e.detail && SHOW) SHOW.box.focus({ preventScroll: true }); } });
+  const slides = showSlides(pi);
+  const stage = h('div', { class: 'sh-stage' },
+    ctl('prev', 'Previous (←)', () => showStep(-1), 'sh-nav prev'),
+    ctl('next', 'Next (→)', () => showStep(1), 'sh-nav next'));
+  const box = h('div', { id: 'show', class: 'show', role: 'dialog', 'aria-modal': 'true', 'aria-label': `Slide show: ${pi.name}`, tabindex: '-1', style: `--c:${pi.color}` },
+    h('div', { class: 'sh-top' },
+      h('div', { class: 'sh-title' }, h('span', { class: 'key' }), h('b', { text: pi.name }), h('small', { class: 'sh-count', 'aria-live': 'polite' })),
+      h('div', { class: 'sh-ctl' },
+        ctl('play', 'Play (Space)', () => showPlay(!SHOW.playing), 'sh-play'),
+        document.fullscreenEnabled ? ctl('fit', 'Full screen (F)', showFull, 'sh-full') : null,
+        ctl('close', 'Close (Esc)', closeShow))),
+    stage,
+    h('div', { class: 'sh-bar' }, ...slides.map((sd, i) => h('button', { type: 'button', class: 'sh-seg', 'aria-label': `Slide ${i + 1}: ${showSegTitle(sd)}`, title: showSegTitle(sd),
+      onclick: e => { showGo(i); if (e.detail && SHOW) SHOW.box.focus({ preventScroll: true }); } }, h('i')))));
+  // a swipe sideways moves on or back (the arrows at the sides do the same)
+  let sw = null;
+  stage.addEventListener('pointerdown', e => { sw = e.target.closest('button') ? null : { x: e.clientX, y: e.clientY }; });
+  stage.addEventListener('pointerup', e => {
+    if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) showStep(dx < 0 ? 1 : -1);
+  });
+  stage.addEventListener('pointercancel', () => { sw = null; });
+  SHOW = { pi, slides, i: 0, playing: false, timer: null, box, opener: document.activeElement };
+  document.body.append(box); document.body.classList.add('showing');
+  showGo(0);
+  box.focus({ preventScroll: true });
+}
+function showGo(i) {
+  const s = SHOW; if (!s) return;
+  s.i = Math.max(0, Math.min(s.slides.length - 1, i));
+  const stage = s.box.querySelector('.sh-stage');
+  stage.querySelectorAll('.sh-slide').forEach(x => x.remove());
+  stage.prepend(showSlide(s.slides[s.i], s.pi));
+  s.box.querySelector('.sh-count').textContent = `${s.i + 1} of ${s.slides.length}`;
+  s.box.querySelector('.sh-nav.prev').disabled = s.i === 0;
+  s.box.querySelector('.sh-nav.next').disabled = s.i === s.slides.length - 1;
+  showTick();
+}
+function showStep(d) { if (SHOW) showGo(SHOW.i + d); }
+// The bar under the slides: those seen are full, the one shown is full too, or fills while the show plays.
+// At the end of its time the next slide comes; it stops at the last one.
+function showTick() {
+  const s = SHOW; if (!s) return;
+  clearTimeout(s.timer);
+  const segs = s.box.querySelectorAll('.sh-seg');
+  segs.forEach((b, j) => {
+    b.classList.toggle('done', j < s.i); b.classList.toggle('on', j === s.i); b.classList.remove('run');
+    if (j === s.i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  const pb = s.box.querySelector('.sh-play'), lab = s.playing ? 'Pause (Space)' : 'Play (Space)';
+  pb.dataset.ico = s.playing ? 'pause' : 'play'; pb.setAttribute('aria-label', lab); pb.title = lab;
+  if (!s.playing) return;
+  void segs[s.i].offsetWidth; segs[s.i].classList.add('run');
+  s.timer = setTimeout(() => {
+    if (SHOW !== s) return;
+    if (s.i < s.slides.length - 1) showStep(1); else { s.playing = false; showTick(); }
+  }, SHOW_MS);
+}
+function showPlay(on) {
+  const s = SHOW; if (!s) return;
+  s.playing = on;
+  if (on && s.i === s.slides.length - 1) { showGo(0); return; } // from the last slide, it plays from the start
+  showTick();
+}
+function showFull() {
+  const s = SHOW; if (!s) return;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else if (s.box.requestFullscreen) s.box.requestFullscreen().catch(() => {});
+}
+document.addEventListener('fullscreenchange', () => { const b = SHOW && SHOW.box.querySelector('.sh-full'); if (b) b.setAttribute('aria-pressed', String(!!document.fullscreenElement)); });
+function closeShow() {
+  const s = SHOW; if (!s) return;
+  SHOW = null; clearTimeout(s.timer);
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  s.box.remove(); document.body.classList.remove('showing');
+  if (s.opener && s.opener.isConnected && s.opener.focus) s.opener.focus({ preventScroll: true });
+}
+// While the show is open, its keys are the only ones (the planner behind it does nothing)
+function showKey(e) {
+  const k = e.key, s = SHOW;
+  if (k === 'Escape') { e.preventDefault(); closeShow(); return; }
+  if (k === 'Tab') { // the focus stays in the show
+    const f = [...s.box.querySelectorAll('button:not([disabled])')]; if (!f.length) return;
+    e.preventDefault(); const i = f.indexOf(document.activeElement);
+    f[i < 0 ? (e.shiftKey ? f.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) { if ((k || '').toLowerCase() === 's') e.preventDefault(); return; }
+  // a button reached with Tab works as a button does
+  if ((k === ' ' || k === 'Enter') && document.activeElement && document.activeElement.tagName === 'BUTTON' && s.box.contains(document.activeElement)) return;
+  if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); showStep(1); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); showStep(-1); }
+  else if (k === 'Home') { e.preventDefault(); showGo(0); }
+  else if (k === 'End') { e.preventDefault(); showGo(s.slides.length - 1); }
+  else if (k === ' ') { e.preventDefault(); showPlay(!s.playing); }
+  else if ((k === 'f' || k === 'F') && document.fullscreenEnabled) { e.preventDefault(); showFull(); }
 }
 
 /* ---------- start ---------- */
