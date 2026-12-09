@@ -8900,7 +8900,7 @@ function showSlide(s, pi) {
         days > 1 ? h('span', { text: `${days} days` }) : null),
       h('h2', { class: 'sh-h', text: pi.name }),
       h('p', { class: 'sh-sub sh-tot' }, h('b', { text: `${cur(pi.cost)} per head` }),
-        b > 0 ? h('span', { class: over ? 'over' : null, text: over ? `${money(pi.cost - b)} over your ${money(b)} budget` : `${money(b - pi.cost)} under your ${money(b)} budget` }) : null,
+        b > 0 ? h('span', { class: over ? 'over' : null, text: Math.abs(pi.cost - b) < .005 ? `Right on your ${money(b)} budget` : over ? `${cur(pi.cost - b)} over your ${money(b)} budget` : `${cur(b - pi.cost)} under your ${money(b)} budget` }) : null,
         pi.dur ? h('span', { text: `${fmtDur(pi.dur)} door to door` }) : null),
       h('div', { class: 'sh-sum' }, fares, h('div', { class: 'sh-side' }, bill, showNote(p.remarks, 'remarks'))),
       h('div', { class: 'sh-acts' },
