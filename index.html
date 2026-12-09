@@ -5578,10 +5578,10 @@ function leaveEdit() {
   return false;
 }
 function canLeave() { return leaveDraft() && leaveEdit(); }
-// Delete or Backspace deletes only from the timeline: never from a menu, a picker, a message, a dialog or the details panel, and never over
+// Delete or Backspace deletes the item picked: never from a menu, a picker, a message, a dialog, the Save bar or a chip, and never over
 // unsaved changes (those are saved or discarded first)
 function delKeyOk(e) {
-  if (e.target && e.target.closest && e.target.closest('.pickpop, .menu-pop, #toast, .modal, .side')) return false; // a button in the details panel is not the item
+  if (e.target && e.target.closest && e.target.closest('.pickpop, .menu-pop, #toast, .modal, #sideFoot, .chip, .lkrow')) return false; // Save, a chip or a link is not the item
   return !editDirty() || leaveEdit();
 }
 
@@ -8470,7 +8470,7 @@ function bind() {
   let budgetRun = null;
   $('#budget').addEventListener('input', e => {
     if (!budgetRun) checkpoint(); clearTimeout(budgetRun); budgetRun = setTimeout(() => { budgetRun = null; }, 1500);
-    S.budget = Math.max(0, num(e.target.value) ?? 0); renderPlans(); renderPlanBar(); if (!sel && !draft && !B) renderInspector(); updateBuilderTotal(); syncToolbar(); save(); });
+    S.budget = Math.max(0, num(e.target.value) ?? 0); compute(); renderPlans(); renderPlanBar(); if (!sel && !draft && !B) renderInspector(); updateBuilderTotal(); syncToolbar(); save(); });
   // the budget's arrows (and the arrow keys in it) move by a step that suits the size of the number
   const stepBudget = d => {
     const i = $('#budget'); if (i.disabled) return;
@@ -8986,7 +8986,7 @@ function showSlides(pi) {
     out.push({ k: 'leg', id, n: i + 1, t: t.noDep ? (t.noArr ? null : t.arrSched) : t.dep });
   });
   const last = legs[legs.length - 1], lt = T[last], arr = lt.noArr ? null : lt.arrSched;
-  out.push({ k: 'place', node: S.legs[last].to, stop: legs.length, last: true, arrive: arr, leave: null, t: arr });
+  out.push({ k: 'place', node: S.legs[last].to, stop: legs.length, last: true, arrive: arr, latest: lt.buf && lt.arr != null ? lt.arr : null, leave: null, t: arr });
   out.push({ k: 'end', t: showEnd(pi) });
   return out;
 }
@@ -9034,9 +9034,9 @@ function showBudget(pi) {
   return d > 0 ? { over: true, b, text: `${cur(d)} over your ${cur(b)} budget`, short: `${cur(d)} over budget` }
     : { over: false, b, text: `${cur(-d)} under your ${cur(b)} budget`, short: `${cur(-d)} under budget` };
 }
-// when the plan ends, as its last slide says: the last leg's arrival (its buffer is on that leg's slide)
-function showEnd(pi) { const t = T[pi.legs[pi.legs.length - 1]]; return t && !t.noArr ? t.arrSched : pi.end; }
-function showDur(pi) { const e = showEnd(pi); return pi.start != null && e != null && e > pi.start ? e - pi.start : null; }
+// when the plan ends, as the Plans list says it: the last leg's arrival with its buffer (the Destination slide says both)
+function showEnd(pi) { return pi.end; }
+function showDur(pi) { return pi.dur; }
 // what one person pays, against the budget when there is one
 function showPerHead(pi) {
   const bud = showBudget(pi), v = showCur(pi)(pi.cost);
@@ -9086,7 +9086,8 @@ function showSlide(s, pi) {
       showKick(s, pi, s.stop === 0 ? 'Start' : s.last ? 'Destination' : null), // the route below shows which stop it is
       h('h2', { class: 'sh-h', text: name }),
       showStats(
-        s.arrive != null ? showStat('Arrive', hm(s.arrive)) : null,
+        // at the end, with the last leg's buffer: when it counts as arriving, the time the plan's own Arrives gives
+        s.arrive != null ? showStat('Arrive', hm(s.arrive), { sub: s.latest != null ? `latest ${hm(s.latest)}${dayLbl(s.latest) !== dayLbl(s.arrive) ? ', ' + dayLbl(s.latest) : ''}` : null }) : null,
         s.leave != null ? showStat('Leave', hm(s.leave), { sub: s.arrive != null && dayLbl(s.arrive) !== dayLbl(s.leave) ? dayLbl(s.leave) : null }) : null),
       showNote(n && n.note));
   } else if (s.k === 'leg') {
