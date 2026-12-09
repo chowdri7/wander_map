@@ -2026,7 +2026,6 @@ body.showing{overflow:hidden}
 .sh-stat > span:not(.sh-meter){display:block;margin-top:5px;font:500 12.5px/1.3 var(--sh-num);color:var(--sh-ink2);white-space:nowrap}
 .sh-stat.total b{color:var(--sh-acc)}
 .sh-stat.over b,.sh-stat.over > span:not(.sh-meter){color:var(--sh-bad)}
-.sh-stat.wait small{color:color-mix(in srgb,var(--c) 62%,#fff)}
 .sh-meter{display:block;height:4px;margin-top:9px;border-radius:2px;background:var(--sh-tile2);overflow:hidden}
 .sh-meter i{display:block;height:100%;border-radius:2px;background:var(--sh-acc);transform-origin:left;transform:scaleX(var(--w));animation:shGrow 1s cubic-bezier(.3,.7,.2,1) .55s both}
 @keyframes shGrow{from{transform:scaleX(0)}}
@@ -8747,15 +8746,16 @@ let SHOW = null;        // the open slide show: its plan, its slides, the one sh
 const SHOW_SPEEDS = [4000, 6000, 10000]; // how long a slide stays while the show plays; the one picked is kept
 const SHOW_ICO = { flight: 'm-flight', train: 'm-train', bus: 'm-bus', cab: 'm-cab', ferry: 'm-ferry' };
 function showMs() { return SHOW_SPEEDS.includes(UI.showMs) ? UI.showMs : 6000; }
-// Its slides: the plan, then each place and leg in order (a place with when you arrive and leave, and the wait
-// there), the place it ends at, and what it all comes to. Each has its moment (t), for its day and its light.
+// Its slides: the plan, then each place and leg in order (a place with when you arrive and leave; how long you
+// wait there is left to the plan's timeline), the place it ends at, and what it all comes to. Each has its moment
+// (t), for its day and its light.
 // Nothing here is saved or changed.
 function showSlides(pi) {
   const out = [{ k: 'start', t: pi.start }], legs = pi.legs;
   legs.forEach((id, i) => {
     const l = S.legs[id], t = T[id], pt = i ? T[legs[i - 1]] : null;
     const arrive = pt && !pt.noArr ? pt.arrSched : null, leave = t.noDep ? null : t.dep;
-    out.push({ k: 'place', node: l.from, stop: i, arrive, leave, wait: i ? waitInfo(pi.p, id) : null, t: arrive != null ? arrive : leave });
+    out.push({ k: 'place', node: l.from, stop: i, arrive, leave, t: arrive != null ? arrive : leave });
     out.push({ k: 'leg', id, n: i + 1, t: t.noDep ? (t.noArr ? null : t.arrSched) : t.dep });
   });
   const last = legs[legs.length - 1], lt = T[last], arr = lt.noArr ? null : lt.arrSched;
@@ -8842,14 +8842,12 @@ function showSlide(s, pi) {
   } else if (s.k === 'place') {
     const n = S.nodes[s.node], name = nodeName(s.node); img = n && n.img; alt = name;
     mono = h('div', { class: 'sh-mono', 'aria-hidden': 'true', text: Array.from(name.trim())[0] || '' });
-    const w = s.wait && s.wait.ms != null && s.wait.ms > MIN ? s.wait : null;
     putIn(body,
       showKick(s, pi, s.stop === 0 ? 'Start' : s.last ? 'Destination' : null), // the route below shows which stop it is
       h('h2', { class: 'sh-h', text: name }),
       showStats(
         s.arrive != null ? showStat('Arrive', hm(s.arrive)) : null,
-        s.leave != null ? showStat('Leave', hm(s.leave), { sub: s.arrive != null && dayLbl(s.arrive) !== dayLbl(s.leave) ? dayLbl(s.leave) : null }) : null,
-        w ? showStat(w.label, fmtDur(w.ms), { cls: 'wait' }) : null),
+        s.leave != null ? showStat('Leave', hm(s.leave), { sub: s.arrive != null && dayLbl(s.arrive) !== dayLbl(s.leave) ? dayLbl(s.leave) : null }) : null),
       showNote(n && n.note));
   } else if (s.k === 'leg') {
     const l = S.legs[s.id], t = T[s.id], m = MODE[l.mode] || MODE.other, c = legCostIn(pi.p, s.id), ico = SHOW_ICO[l.mode] || 'leg';
