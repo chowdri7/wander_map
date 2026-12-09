@@ -9,7 +9,7 @@ Your responsibilities:
 - Include every place, every way of travelling between them, and every route the person wants to compare.
 - Follow every rule on this page. A file that breaks a rule is rejected, or parts of it are marked incomplete.
 - Never guess a time, a fare, or a flight, train or bus number. If one is missing, ask for it. If you are told to estimate, use realistic times and fares and say so in `info` or a plan's `remarks`, but leave out any number you were not given: the operator's name alone is fine.
-- Reply with the JSON only. If you can create files, save it as a file instead. The file's name is the trip's name, so name it after the trip, such as `Goa-in-December.json`. The name is cut to 60 characters.
+- Reply with the JSON only. If you can create files, save it as a file instead. The file's name is the trip's name, so name it after the trip, such as `Goa-in-December.json`: dashes and underscores become spaces, the name is cut to 60 characters, and if the person already has a trip by that name a number is added to it.
 
 ## Example
 
@@ -70,10 +70,13 @@ Places and plans are listed in the order you write them.
 
 | Key | Required | Value |
 |---|---|---|
-| `name` | yes | Unique among the places, ignoring case. Up to 80 characters. |
+| `name` | yes | Unique among the places, ignoring case and extra spaces. Up to 80 characters. |
 | `note` | no | Short text. |
-| `links` | no | `[{ "name": "…", "url": "https://…" }]`, up to 40. |
+| `links` | no | `[{ "name": "…", "url": "https://…" }]`, up to 40, each name up to 60 characters. A link with no `url` is left out. |
 | `img` | no | A picture: an `https://` or `http://` URL, or a small `data:image/…;base64,…` URI where `…` is `png`, `jpeg`, `webp` or `gif`. |
+
+- Two places with the same name are read as one place, the first one written, so give every place its own name.
+- A place with the same name as one the person has already saved is that saved place: its note, links and picture stay as they are, and the file's are left out.
 
 ### A leg
 
@@ -100,7 +103,7 @@ One journey: one vehicle, from one place to another, at set times.
 
 | Key | Required | Value |
 |---|---|---|
-| `name` | yes | Unique among the plans, ignoring case. Up to 80 characters. A plan with no name is marked to fix. |
+| `name` | yes | Unique among the plans, ignoring case and extra spaces. Up to 80 characters. A plan with no name, or with the name of another plan, is marked to fix. |
 | `legs` | yes | Leg ids in travel order, at least one. |
 | `waits` | no | Leg id → a label of up to 60 characters for the time spent waiting before that leg, such as `"Check-in"` or `"Night in Pune"`. The leg must be in this plan, and not its first; a label for any other leg is left out. |
 | `extras` | no | Costs per person that are not fares, such as a hotel or tickets: `[{ "label": "…", "amount": 0 }]`. Each needs both a label and an amount of 0 or more. A cost that several plans share goes in each of them. |
