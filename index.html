@@ -2032,6 +2032,7 @@ body.showing{overflow:hidden}
 @keyframes shGrow{from{transform:scaleX(0)}}
 .sh-stat.over .sh-meter i{background:var(--sh-bad)}
 .sh-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(20px,3.6vh,32px)}
+.sh-hint{margin:14px 0 0;font-size:13px;color:var(--sh-mute)}
 .sh-go{height:46px;padding:0 20px 0 16px;border-radius:var(--sh-pill);border:1px solid var(--sh-line);background:var(--sh-tile);color:var(--sh-ink);display:inline-flex;align-items:center;gap:9px;font:600 14.5px var(--font);cursor:pointer;transition:background-color .15s,transform .15s}
 .sh-go::before{width:18px;height:18px}
 .sh-go:hover{background:var(--sh-tile2)}
@@ -2063,8 +2064,9 @@ body.showing{overflow:hidden}
 @keyframes shRun{from{transform:translateX(-100%)}}
 .sh-mover{position:absolute;right:-21px;top:50%;z-index:1;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--c);color:#0b0e14;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 22%,transparent),0 8px 24px rgba(0,0,0,.45)}
 .sh-mover::before{width:20px;height:20px}
-.sh-track.still :is(.sh-run,.sh-rule,.sh-pin.b,.sh-pin.b::after){animation:none}
-.sh-track.still .sh-run{transform:translateX(-50%)} /* no times: it waits halfway */
+.sh-track.still :is(.sh-run,.sh-rule,.sh-pin.b),.sh-track.still .sh-pin.b::after{animation:none}
+.sh-track.still .sh-run{transform:translateX(-50%)} /* a time missing: it waits halfway, the line filled up to it */
+.sh-track.still .sh-rule{transform:scaleX(.5)}
 /* the summary: the time on the move and waiting beside what it costs, as a bill */
 .sh-sum{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:clamp(24px,4vw,56px);align-items:start;width:100%;max-width:1060px;margin-top:clamp(18px,3.2vh,30px)}
 .sh-sum .sh-stats{margin-top:0}
@@ -2076,6 +2078,11 @@ body.showing{overflow:hidden}
 .sh-stat:is(.mv,.wt) small::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:2px;background:var(--c)}
 .sh-stat.wt small::before{background:color-mix(in srgb,var(--c) 45%,transparent)}
 .sh-note.remarks{margin-top:16px;-webkit-line-clamp:3}
+@media (max-width:960px){ /* a tablet: the two still side by side, the figures narrower, their labels wrapping */
+  .sh-sum{grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:24px}
+  .sh-sum .sh-stats{grid-auto-columns:minmax(0,auto)}
+  .sh-sum .sh-stat{padding:12px 14px}
+}
 .sh-bill{list-style:none;margin:0;padding:4px 20px;border-radius:var(--sh-r-sm);background:rgba(10,12,18,.5);border:1px solid var(--sh-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .sh-bill li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:9px 0;font:500 14.5px/1.35 var(--font);color:var(--sh-ink2);animation:shRise .6s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(.3s + var(--r,0) * .06s)}
 .sh-bill li + li{border-top:1px solid var(--sh-line)}
@@ -8807,7 +8814,8 @@ function showSlide(s, pi) {
         showPerHead(pi.cost)),
       h('div', { class: 'sh-acts' },
         showGoBtn('play', 'Play the trip', () => { if (!SHOW) return; SHOW.playing = true; showStep(1); }, 'lead'),
-        showGoBtn('next', 'Step through', () => showStep(1))));
+        showGoBtn('next', 'Step through', () => showStep(1))),
+      TOUCH ? h('p', { class: 'sh-hint', text: 'Swipe for the next slide, or tap a stop on the route below' }) : null); // a touch screen has no arrows at the sides
   } else if (s.k === 'place') {
     const n = S.nodes[s.node], name = nodeName(s.node); img = n && n.img; alt = name;
     mono = h('div', { class: 'sh-mono', 'aria-hidden': 'true', text: Array.from(name.trim())[0] || '' });
@@ -8850,7 +8858,7 @@ function showSlide(s, pi) {
     const mv = pi.move || 0, wt = pi.wait || 0, all = mv + wt, b = +S.budget || 0, over = b > 0 && pi.cost > b;
     // what it costs, as a bill: the fares, each extra cost, and what one person pays in all
     const row = (label, amount, cls) => h('li', { class: cls || null }, h('span', { text: label }), h('b', { text: amount }));
-    const cap = SHOW_BILL[innerWidth <= 700 || innerHeight <= 700 ? 1 : 0];
+    const cap = SHOW_BILL[innerWidth <= 960 || innerHeight <= 700 ? 1 : 0];
     const xs = p.extras, shown = xs.length > cap + 1 ? xs.slice(0, cap) : xs, rest = xs.slice(shown.length);
     const restSum = rest.reduce((a, x) => a + (+x.amount || 0), 0);
     const bill = h('ul', { class: 'sh-bill' },
