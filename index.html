@@ -1048,7 +1048,7 @@ table.plans tbody tr.focus{background:var(--surface2);box-shadow:inset 2px 0 0 v
   .side{position:absolute;right:0;top:0;bottom:0;width:min(380px,92vw);max-width:none;z-index:6;box-shadow:var(--shadow-lg)}
 }
 
-/* ---------- view-only on phones: just the timeline and Import ---------- */
+/* ---------- view-only on phones: each plan's itinerary and Import ---------- */
 .phone-empty,.vo-note{display:none}
 .viewonly .toolbar > *:not(#importBtn){display:none !important}
 .viewonly #importBtn{display:inline-flex !important;width:auto !important;font-size:13px !important;padding:0 14px !important;gap:7px !important}
@@ -1074,15 +1074,9 @@ table.plans tbody tr.focus{background:var(--surface2);box-shadow:inset 2px 0 0 v
 .viewonly #graph{display:none !important}
 .viewonly #now{display:none}
 .viewonly .mlist{display:block;padding:4px 12px 14px}
-.mday{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--ink);margin:18px 2px 8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
-.mleg{display:flex;gap:12px;align-items:stretch;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 13px;margin-bottom:6px}
-.mtimes{display:flex;flex-direction:column;justify-content:space-between;min-width:64px;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink2)}
-.mtimes b{color:var(--ink);font-size:15px;font-weight:600}
-.mbody{flex:1;min-width:0;border-left:3px solid var(--c);padding-left:11px}
-.mroute{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
-.mmeta{font-size:12.5px;color:var(--ink2);margin-top:2px}
-.minfo{font-size:12px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
-.mwait{font-size:12.5px;color:var(--muted);font-style:italic;margin:2px 0 6px 79px;padding-left:12px;border-left:1px dashed var(--axis)}
+.mplan{padding-top:12px} /* a phone's plan: the details panel's itinerary, only to read */
+.soft-steps .go.ro{cursor:default}
+.soft-steps .go.ro:hover .mchip{background:color-mix(in srgb,var(--c) 17%,var(--surface))}
 /* ---------- phones ---------- */
 .more-btn,.phone-only{display:none}
 @media (max-width:700px){
@@ -1596,11 +1590,6 @@ body.dock-dragging,body.dock-dragging *{cursor:ns-resize !important}
 /* css-b: In View mode the empty-screen sentence "Nothing to view yet" is left-aligned under an othe */
 /* View mode on the empty screen: the line that takes the place of the buttons is centred like the rest of the guide */
 .guide .guide-view{text-align:center;margin:0 0 10px}
-/* css-b: On phones the times column changes width from leg to leg, and the wait lines do not line u */
-/* phones: one fixed times column, so every leg's colour bar and text line up, and the wait line runs on that bar */
-.mtimes{flex:none;width:74px;min-width:0}
-.mtimes b,.mtimes span{white-space:nowrap}
-.mwait{margin-left:101px}
 /* css-b: With the details panel open between 901px and 1000px, the empty-screen guide squeezes its  */
 /* the guide's steps stack when the guide itself is narrow (for example beside the details panel), not only on narrow windows */
 .empty .guide{container-type:inline-size}
@@ -2207,7 +2196,6 @@ body.still .show,body.still .show :not(.sh-timer),body.still .show ::before,body
 .pp-play{width:100%;height:auto;min-height:40px;margin:0 0 14px;padding:8px 14px;justify-content:center;gap:8px;font-size:14px;border-radius:10px}
 .pp-play::before{width:18px;height:18px}
 .pp-play small{font-weight:500;opacity:.8;font-size:12px}
-.mshow{margin:12px 0 0}
 /* saved places to tick: for a new trip, or to add to this one */
 .pick{display:flex;flex-direction:column;gap:8px}
 .pick-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -2556,9 +2544,6 @@ html[data-look] .graph-card .zoomgrp #zoom{flex:0 1 auto;min-width:48px}
   html[data-look] .building .main:not(.side-hidden) .graph-card .ctools{flex:1 1 100%;margin-left:0}
 }
 /* the phone list, in each look: the times column keeps its fixed width so bars and wait lines still line up */
-html[data-look] .mleg{border-radius:var(--r-lg)}
-html[data-look="soft"] .mleg{border-color:transparent;background:var(--surface2)}
-html[data-look="soft"] .mday{border-bottom:0;padding-bottom:0;font-weight:var(--head-w)}
 
 /* a sideways swipe on a slide's text changes the slide; the text still scrolls up and down */
 .sh-body,.sh-sum,.sh-fares,.sh-extras{touch-action:pan-y}
@@ -2674,7 +2659,7 @@ table.plans tbody tr:focus-visible{outline:2px solid var(--accent);outline-offse
           </div>
           <div class="phone-empty">
             <h3>View your trip on the go</h3>
-            <p>On a phone, Wander Map shows your timeline. Plans are made on a computer: open <b>Settings</b> there and choose <b>Export</b> to save a file, send the file to this phone, then tap <b>Import plans</b> and pick it.</p>
+            <p>On a phone, Wander Map shows each plan's itinerary. Plans are made on a computer: open <b>Settings</b> there and choose <b>Export</b> to save a file, send the file to this phone, then tap <b>Import plans</b> and pick it.</p>
             <button class="btn primary" type="button" id="emptyImport">Import plans</button>
             <p class="guide-note">Your plans are kept only in this browser.</p>
           </div>
@@ -4054,39 +4039,23 @@ function statusAt(pi, t) {
 /* ---------- graph ---------- */
 // One row per node. Every leg in or out of a node starts or ends on that node's row, so legs
 // meet there; legs at a node within a few pixels of each other share one station capsule.
-// Phones get a plain itinerary list instead of the chart: legs in time order, grouped by day,
-// with the wait between legs when a plan is shown.
+// Phones get the plan's itinerary as the details panel draws it, instead of the chart: its cost and budget,
+// the slide show, every stop and leg day by day, its other costs and its remarks, all only to read.
 function renderMobileList() {
   const box = $('#mlist'); if (!box) return;
   box.replaceChildren();
   if (!viewOnly || !S.order.length) return;
   const vp = viewPlan && PLBY[viewPlan];
   if (!vp) { box.append(h('p', { class: 'hint', style: 'padding:16px', text: 'No plans yet. Make your plans on a computer, export them from Settings there, then import the file here.' })); return; }
-  const ids = vp.legs.slice();
-  if (!ids.length) { box.append(h('p', { class: 'hint', style: 'padding:16px', text: 'This plan has no legs yet.' })); return; }
-  box.append(h('button', { type: 'button', class: 'btn primary pp-play mshow', 'data-ico': 'play', title: 'Every stop and leg, full screen',
-    onclick: () => startShow(vp.id) }, h('span', { text: 'Play slide show' }), h('small', { text: `${showSlides(vp).length} slides` })));
-  let day = null;
-  ids.forEach((id, i) => {
-    const l = S.legs[id], t = T[id], m = MODE[l.mode] || MODE.other;
-    if (vp && i > 0) {
-      const w = waitInfo(vp.p, id);
-      if (w && w.ms != null && w.ms > MIN) box.append(h('div', { class: 'mwait' }, `${w.label} at ${nodeName(w.node)} · ${fmtDur(w.ms)}`));
-    }
-    const d = t.dep != null ? dayLbl(t.dep) : 'No time set';
-    if (d !== day) { day = d; box.append(h('div', { class: 'mday', text: d })); }
-    const nextDay = t.dep != null && t.arrSched != null && dayLbl(t.arrSched) !== dayLbl(t.dep) ? ` (${dayLbl(t.arrSched)})` : '';
-    const plans = !vp && LEGPLANS[id] && LEGPLANS[id].length ? LEGPLANS[id].map(pid => S.plans[pid].name).join(', ') : '';
-    box.append(h('div', { class: 'mleg', style: `--c:${m.color}` },
-      h('div', { class: 'mtimes' },
-        h('b', { text: t.noDep ? '—' : hm(t.dep) }),
-        h('span', { text: t.noArr ? '—' : hm(t.arrSched) })),
-      h('div', { class: 'mbody' },
-        h('div', { class: 'mroute', text: `${nodeName(l.from)} → ${nodeName(l.to)}` }),
-        h('div', { class: 'mmeta', text: [legHow(l), t.noDep || t.noArr ? null : fmtDur(t.arrSched - t.dep), t.buf ? `+${fmtDur(t.buf)} buffer` : null, UI.costs && l.cost !== '' ? money(l.cost) : null].filter(Boolean).join(' · ') + nextDay }),
-        l.info ? h('div', { class: 'minfo', text: l.info }) : null,
-        plans ? h('div', { class: 'minfo', text: `In: ${plans}` }) : null)));
-  });
+  if (!vp.legs.length) { box.append(h('p', { class: 'hint', style: 'padding:16px', text: 'This plan has no legs yet.' })); return; }
+  const steps = planSteps(vp), pan = h('div', { class: 'plan-panel mplan' });
+  if (vp.issues.length) pan.append(h('div', { class: 'warnbox' }, ...vp.issues.map(x => h('p', { text: '⚠ ' + x }))));
+  pan.append(softSummary(vp, +S.budget || 0, steps),
+    h('button', { type: 'button', class: 'btn primary pp-play', 'data-ico': 'play', title: 'Every stop and leg, full screen',
+      onclick: () => startShow(vp.id) }, h('span', { text: 'Play slide show' }), h('small', { text: `${showSlides(vp).length} slides` })),
+    softItinerary(vp, steps, false), planCosts(vp));
+  putIn(pan, planRemarks(vp));
+  box.append(pan);
 }
 // Items saved before these checks existed, or brought in from a file, that are still incomplete.
 // They stay out of route finding and new plans until fixed; this notice lists them for fixing.
@@ -6753,7 +6722,8 @@ function softSummary(p, budget, steps) {
     budget > 0 ? h('div', { class: 'left', text: !d ? `Right on your ${money(budget)} budget` : over ? `${money(d)} over your ${money(budget)} budget` : `${money(-d)} left of your ${money(budget)} budget` }) : null,
     h('p', { text: said }));
 }
-function softItinerary(p, steps) {
+// tap: a leg opens its details (on phones, which only view, the legs are only to read)
+function softItinerary(p, steps, tap = true) {
   const ol = h('ol', { class: 'soft-steps', 'aria-label': 'Itinerary' });
   if (!steps.length) return ol;
   const DOTS = 'repeating-linear-gradient(var(--muted) 0 3px,transparent 3px 7px)';
@@ -6770,8 +6740,9 @@ function softItinerary(p, steps) {
     const { id, l, t, m, d0, d1 } = x, nx = steps[i + 1], c = legColor(id);
     if (d0 && d0 !== day) { day = d0; ol.append(chip(t.dep, DOTS)); }
     const meta = [m.label, t.noDep || t.noArr ? null : fmtDur(t.arrSched - t.dep), t.buf ? `+${fmtDur(t.buf)} buffer` : null].filter(Boolean).join(' · ');
-    ol.append(legKeys(h('li', { class: 'go', tabindex: '0', style: `--c:${c}`, title: 'Show this leg', onclick: () => select({ k: 'leg', id }) }, h('span'), h('span', { class: 'nd' }),
-      h('div', { class: 'tx' }, h('span', { class: 'mchip', 'data-ico': modeIco(l.mode) }, meta), h('span', { class: 'fare', text: l.cost === '' ? '—' : money(l.cost) }), l.name ? h('span', { class: 'pp-name', text: l.name }) : null, l.info ? infoLine(l.info) : null)), id));
+    const row = h('li', tap ? { class: 'go', tabindex: '0', style: `--c:${c}`, title: 'Show this leg', onclick: () => select({ k: 'leg', id }) } : { class: 'go ro', style: `--c:${c}` }, h('span'), h('span', { class: 'nd' }),
+      h('div', { class: 'tx' }, h('span', { class: 'mchip', 'data-ico': modeIco(l.mode) }, meta), h('span', { class: 'fare', text: l.cost === '' ? '—' : money(l.cost) }), l.name ? h('span', { class: 'pp-name', text: l.name }) : null, l.info ? infoLine(l.info) : null));
+    ol.append(tap ? legKeys(row, id) : row);
     if (d1 && d1 !== day) { day = d1; ol.append(chip(t.arrSched, c, '6px')); }
     const w = nx && nx.wait;
     const sub = w ? h('small', null, h('em', { text: `${w.label} · ${fmtDur(w.ms)}` }), ` · leaves ${nx.d0 && nx.d0 !== day ? dayLbl(nx.t.dep) + ', ' : ''}${hmOr(nx.t.dep)}`)
