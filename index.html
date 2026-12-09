@@ -1946,76 +1946,220 @@ body.dragging,body.dragging *{cursor:grabbing !important;-webkit-user-select:non
 .trip-body .fld input{width:100%}
 .trip-err{min-height:18px;margin:6px 0 0 !important;font-size:12px !important;color:var(--bad) !important}
 .trip-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
-/* the slide show: a plan full screen, stop by stop and leg by leg (always dark, like a photo viewer) */
+/* the slide show: a plan full screen, stop by stop and leg by leg. It is always dark, like a photo viewer, and it
+   takes the look's type, corners and colours: Soft is round and roomy, Instrument square-cut with fixed-width figures */
 body.showing{overflow:hidden}
-.show{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;background:#07090d;color:#f4f1ea;font-family:var(--font);outline:none;animation:wmFade .2s ease both}
-.sh-top{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;gap:12px;padding:14px 18px 26px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+.show{
+  --sh-bg:#0d0f15; --sh-ink:#f4f2ec; --sh-ink2:rgba(244,242,236,.8); --sh-mute:rgba(244,242,236,.58);
+  --sh-line:rgba(255,255,255,.14); --sh-tile:rgba(255,255,255,.07); --sh-tile2:rgba(255,255,255,.12); --sh-bad:#ff8a7a;
+  --sh-acc:#a9b8ff; --sh-acc-ink:#101a55; --sh-r:22px; --sh-r-sm:16px; --sh-pill:999px;
+  --sh-head:var(--serif); --sh-head-w:600; --sh-num:var(--font); --sh-big:var(--serif); --sh-lw:6px; --sh-ms:6000ms;
+  /* the mode and plan colours as they are in the dark, whatever the theme behind the show */
+  --s1:#86a9ff; --s2:#ff9c6e; --s3:#55d6a3; --s4:#ffd65a; --s5:#ff8cc6; --s6:#a6d672; --s7:#b49cff; --s8:#ff8080; --s9:#8d93a8;
+  color-scheme:dark; --axis:rgba(255,255,255,.22); /* its scrollbars are light on dark, whatever the theme behind it */
+  position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;background:var(--sh-bg);color:var(--sh-ink);font-family:var(--font);outline:none;animation:wmFade .25s ease both}
+html[data-look="ins"] .show{
+  --sh-bg:#060607; --sh-ink:#f4f4f1; --sh-ink2:rgba(244,244,241,.78); --sh-mute:rgba(244,244,241,.55);
+  --sh-line:rgba(255,255,255,.13); --sh-tile:rgba(255,255,255,.055); --sh-bad:#ff6b5e;
+  --sh-acc:#ffb224; --sh-acc-ink:#1d1300; --sh-r:12px; --sh-r-sm:8px; --sh-pill:10px;
+  --sh-head:var(--font); --sh-head-w:700; --sh-num:var(--num); --sh-big:var(--num); --sh-lw:3px;
+  --s1:#64a9ff; --s2:#ff8d45; --s3:#46d49b; --s4:#ffd43f; --s5:#ff7ab8; --s6:#9ad15a; --s7:#b08cff; --s8:#ff6b6b; --s9:#8a8b90}
+
+/* the top: the plan's name, where you are, and the buttons */
+.sh-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:16px 20px 32px;background:linear-gradient(rgba(0,0,0,.55),transparent);transition:opacity .4s ease}
 .sh-title{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .sh-title .key{transform:none;width:16px}
-.sh-title b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-title small{font-size:12.5px;color:rgba(244,241,234,.7);white-space:nowrap}
-.sh-ctl{display:flex;gap:8px;flex:none}
-.sh-btn{width:40px;height:40px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(18,20,26,.5);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .15s,opacity .15s}
+.sh-title b{font:var(--sh-head-w) 15px var(--sh-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-title small{font:500 12.5px var(--sh-num);color:var(--sh-mute);white-space:nowrap}
+.sh-ctl{display:flex;align-items:center;gap:8px;flex:none}
+.sh-btn{height:40px;min-width:40px;padding:0;border-radius:var(--sh-pill);border:1px solid var(--sh-line);background:rgba(14,16,22,.66);color:var(--sh-ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 12.5px var(--sh-num);cursor:pointer;transition:background-color .15s,border-color .15s,opacity .4s}
 .sh-btn::before{width:18px;height:18px}
-.sh-btn:hover:not(:disabled){background:rgba(255,255,255,.18)}
-.sh-btn:focus-visible,.sh-seg:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sh-btn:hover:not(:disabled){background:rgba(255,255,255,.16)}
+.sh-btn[aria-pressed="true"]{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}
 .sh-btn:disabled{opacity:0;pointer-events:none}
-.sh-btn[aria-pressed="true"]{background:rgba(255,255,255,.22)}
+.sh-btn.sh-play{background:var(--sh-acc);border-color:transparent;color:var(--sh-acc-ink)}
+.sh-btn.sh-play:hover{background:color-mix(in srgb,var(--sh-acc) 86%,#fff)}
+.sh-btn.sh-speed{padding:0 12px 0 10px}
+.sh-btn.sh-speed::before{width:16px;height:16px}
+.show :is(.sh-btn,.sh-r,.sh-go,.sh-card):focus-visible{outline:2px solid var(--sh-acc);outline-offset:2px}
+
+/* the stage: one slide at a time, the next sliding in over the last as it fades */
 .sh-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;user-select:none}
-.sh-nav{position:absolute;top:50%;z-index:4;width:50px;height:50px;margin-top:-25px}
+.sh-nav{position:absolute;top:50%;z-index:5;width:52px;height:52px;margin-top:-26px}
 .sh-nav.prev{left:18px}.sh-nav.next{right:18px}
-.sh-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;animation:shIn .5s cubic-bezier(.2,.7,.2,1) both}
-@keyframes shIn{from{opacity:0;transform:scale(1.02)}}
-.sh-fill{position:absolute;inset:0;background:radial-gradient(110% 90% at 18% 12%,color-mix(in srgb,var(--c) 58%,#0b0e14) 0%,color-mix(in srgb,var(--c) 18%,#0b0e14) 45%,#07090d 100%)}
+.sh-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;animation:shIn .7s cubic-bezier(.2,.7,.2,1) both}
+.sh-slide.back{animation-name:shInBack}
+.sh-slide.out{animation:shOut .6s ease both;pointer-events:none}
+.sh-slide.out.back{animation-name:shOutBack}
+@keyframes shIn{from{opacity:0;transform:translateX(3%)}}
+@keyframes shInBack{from{opacity:0;transform:translateX(-3%)}}
+@keyframes shOut{to{opacity:0;transform:translateX(-2%)}}
+@keyframes shOutBack{to{opacity:0;transform:translateX(2%)}}
+/* the light behind it: the plan's or mode's colour, and the sky at that hour, drifting slowly */
+.sh-amb{position:absolute;inset:-12%;background:radial-gradient(58% 52% at 20% 18%,color-mix(in srgb,var(--c) 44%,transparent),transparent 70%),radial-gradient(56% 62% at 86% 82%,color-mix(in srgb,var(--tod,#3b4a8a) 50%,transparent),transparent 72%),var(--sh-bg);animation:shDrift 26s ease-in-out infinite alternate}
+@keyframes shDrift{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,1.5%) scale(1.06)}}
+.sh-mono{position:absolute;right:-1vw;top:2vh;font:var(--sh-head-w) min(64vh,46vw)/.82 var(--sh-head);letter-spacing:-.05em;color:color-mix(in srgb,var(--c) 20%,transparent);pointer-events:none;user-select:none;animation:shKen 16s ease-out both}
 .sh-media{position:absolute;inset:0;overflow:hidden;background:#000}
 .sh-media img{position:absolute;display:block}
-.sh-media .bk{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(30px) brightness(.5);opacity:.9}
-.sh-media .fr{inset:0;width:100%;height:100%;object-fit:contain;animation:shZoom 9s ease-out both}
-@keyframes shZoom{to{transform:scale(1.05)}}
-.sh-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,10,.94) 0%,rgba(5,7,10,.62) 36%,rgba(5,7,10,0) 72%)}
-.sh-body{position:relative;z-index:2;max-height:100%;overflow:auto;padding:90px clamp(20px,8vw,110px) clamp(86px,12vh,124px);max-width:1160px;scrollbar-width:thin}
-.sh-eye{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 65%,#fff)}
-.sh-h{margin:0;font-family:var(--serif,Georgia,serif);font-weight:600;font-size:clamp(32px,5.6vw,68px);line-height:1.04;letter-spacing:-.01em;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.sh-route{margin:14px 0 0;font-size:clamp(14px,1.6vw,18px);line-height:1.5;color:rgba(244,241,234,.84)}
-.sh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.sh-chip{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.sh-chip.wait{background:color-mix(in srgb,var(--c) 34%,transparent);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
-.sh-note{margin:18px 0 0;max-width:68ch;font-size:clamp(14px,1.5vw,17px);line-height:1.6;color:rgba(244,241,234,.88);white-space:pre-wrap;overflow-wrap:anywhere}
-.sh-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));align-items:start;gap:10px;margin-top:22px;max-width:940px}
-.sh-fact.wide{grid-column:span 2}
-.sh-fact{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.sh-fact small{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,241,234,.62)}
-.sh-fact b{display:block;margin-top:5px;font-size:clamp(15px,1.7vw,20px);font-weight:600;color:#fff;overflow-wrap:anywhere}
-.sh-fact.total{background:color-mix(in srgb,var(--c) 30%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
-.sh-hint{margin:20px 0 0;font-size:13px;color:rgba(244,241,234,.6)}
-.sh-mode{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 13px 6px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 34%,transparent);border:1px solid color-mix(in srgb,var(--c) 62%,transparent);font-size:13.5px;font-weight:600;color:#fff}
-.sh-mode::before{width:18px;height:18px}
-.sh-path{display:flex;align-items:center;max-width:760px;margin:26px 0 8px}
-.sh-dot{width:14px;height:14px;flex:none;border-radius:50%;border:3px solid var(--c);background:#0b0e14}
-.sh-line{position:relative;flex:1;height:3px;margin:0 6px;background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 18px)}
-.sh-mover{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--c);color:#0b0e14;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent);animation:shMove 5.4s cubic-bezier(.45,0,.3,1) both}
+.sh-media .bk{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(34px) brightness(.45) saturate(1.15);animation:shDrift 26s ease-in-out infinite alternate}
+.sh-media .fr{inset:0;width:100%;height:100%;object-fit:contain;animation:shKen 16s ease-out both}
+@keyframes shKen{from{transform:scale(1)}to{transform:scale(1.07) translate(1%,-1%)}}
+.sh-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,6,9,.95) 0%,rgba(5,6,9,.62) 38%,rgba(5,6,9,0) 74%),radial-gradient(130% 110% at 50% 40%,transparent 55%,rgba(0,0,0,.5) 100%)}
+.sh-body{position:relative;z-index:2;max-height:100%;overflow:auto;padding:clamp(64px,11vh,96px) clamp(20px,8vw,120px) clamp(112px,17vh,156px);max-width:1180px;scrollbar-width:thin}
+.sh-body > *{animation:shRise .8s cubic-bezier(.2,.7,.2,1) both}
+.sh-body > :nth-child(2){animation-delay:.06s}.sh-body > :nth-child(3){animation-delay:.12s}.sh-body > :nth-child(4){animation-delay:.18s}
+.sh-body > :nth-child(5){animation-delay:.24s}.sh-body > :nth-child(6){animation-delay:.3s}.sh-body > :nth-child(n+7){animation-delay:.36s}
+@keyframes shRise{from{opacity:0;transform:translateY(16px)}}
+
+/* what is on a slide */
+.sh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 clamp(10px,2vh,18px)}
+.sh-pill{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:var(--sh-pill);background:var(--sh-tile);border:1px solid var(--sh-line);font:600 12.5px var(--sh-num);color:var(--sh-ink2);white-space:nowrap}
+.sh-pill::before{width:14px;height:14px}
+.sh-pill.day{background:color-mix(in srgb,var(--sh-acc) 16%,transparent);border-color:color-mix(in srgb,var(--sh-acc) 42%,transparent);color:var(--sh-ink)}
+.sh-pill.tod::before{background:var(--tod,currentColor)}
+.sh-eye{margin:0 0 10px;font:700 12px var(--sh-num);letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 62%,#fff)}
+.sh-h{margin:0;font-family:var(--sh-head);font-weight:var(--sh-head-w);font-size:clamp(30px,min(6vw,9vh),76px);line-height:1.02;letter-spacing:-.015em;color:#fff;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+html[data-look="ins"] .sh-h{letter-spacing:-.03em}
+.sh-route{margin:clamp(8px,1.6vh,14px) 0 0;max-width:72ch;font-size:clamp(14px,1.6vw,18px);line-height:1.5;color:var(--sh-ink2)}
+.sh-note{margin:clamp(12px,2.2vh,20px) 0 0;max-width:68ch;font-size:clamp(14px,1.5vw,17px);line-height:1.6;color:var(--sh-ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+.sh-hint{margin:16px 0 0;font-size:13px;color:var(--sh-mute)}
+.sh-times{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.8vh,24px)}
+.sh-time{min-width:150px;padding:14px 18px;border-radius:var(--sh-r-sm);background:var(--sh-tile);border:1px solid var(--sh-line)}
+.sh-time.wait{background:color-mix(in srgb,var(--c) 20%,transparent);border-color:color-mix(in srgb,var(--c) 48%,transparent)}
+:is(.sh-time,.sh-fact) small{display:block;font:600 11px var(--sh-num);letter-spacing:.1em;text-transform:uppercase;color:var(--sh-mute)}
+.sh-time b{display:block;margin-top:7px;font:var(--sh-head-w) clamp(22px,min(2.8vw,5vh),34px)/1.05 var(--sh-big);color:#fff;white-space:nowrap}
+.sh-time span{display:block;margin-top:5px;font:500 12.5px var(--sh-num);color:var(--sh-ink2)}
+/* each figure as wide as what it says, on one line, the row as tall as its tallest */
+.sh-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.8vh,24px);max-width:1100px}
+.sh-fact{flex:0 1 auto;min-width:150px;padding:13px 16px;border-radius:var(--sh-r-sm);background:var(--sh-tile);border:1px solid var(--sh-line)}
+.sh-fact b{display:block;margin-top:6px;font:600 clamp(16px,1.8vw,21px)/1.25 var(--sh-num);color:#fff;white-space:nowrap}
+.sh-fact.total{background:color-mix(in srgb,var(--sh-acc) 18%,transparent);border-color:color-mix(in srgb,var(--sh-acc) 48%,transparent)}
+.sh-fact.total b{color:var(--sh-acc)}
+.sh-fact.over b{color:var(--sh-bad)}
+.sh-meter{display:block;height:6px;margin-top:10px;border-radius:3px;background:var(--sh-tile2);overflow:hidden}
+.sh-meter i{display:block;height:100%;border-radius:3px;background:var(--sh-acc)}
+.sh-fact.over .sh-meter i{background:var(--sh-bad)}
+.sh-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,3vh,26px)}
+.sh-go{height:46px;padding:0 20px 0 16px;border-radius:var(--sh-pill);border:1px solid var(--sh-line);background:var(--sh-tile);color:var(--sh-ink);display:inline-flex;align-items:center;gap:9px;font:600 14.5px var(--font);cursor:pointer;transition:background-color .15s}
+.sh-go::before{width:18px;height:18px}
+.sh-go:hover{background:var(--sh-tile2)}
+.sh-go.lead{background:var(--sh-acc);border-color:transparent;color:var(--sh-acc-ink)}
+.sh-go.lead:hover{background:color-mix(in srgb,var(--sh-acc) 86%,#fff)}
+/* a leg: where it leaves and arrives, with the way drawn between them and the mode travelling along it */
+.sh-mode{display:inline-flex;align-items:center;gap:8px;height:30px;margin:0 0 14px;padding:0 13px 0 10px;border-radius:var(--sh-pill);background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);font:600 13.5px var(--font);color:#fff}
+.sh-mode::before{width:17px;height:17px}
+/* both times sit on one line with the way between them, whatever is written under each */
+.sh-trip{--sh-tsz:clamp(24px,min(3.4vw,6.5vh),46px);display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,1.7fr) minmax(0,1fr);align-items:start;gap:22px;max-width:1040px;margin-top:clamp(16px,3.4vh,30px)}
+.sh-end{min-width:0}
+.sh-end.to{text-align:right}
+.sh-end b{display:block;font:var(--sh-head-w) var(--sh-tsz)/1 var(--sh-big);color:#fff;white-space:nowrap}
+.sh-end span{display:block;margin-top:8px;font-size:clamp(13px,1.3vw,15px);font-weight:600;color:var(--sh-ink);overflow-wrap:anywhere}
+.sh-end small{display:block;margin-top:3px;font:500 12px var(--sh-num);color:var(--sh-mute)}
+.sh-end.notime span{margin-top:0;line-height:var(--sh-tsz)} /* no time known: the place's name sits on the line instead */
+.sh-track{position:relative;height:var(--sh-tsz)}
+.sh-rule{position:absolute;left:0;right:0;top:50%;height:var(--sh-lw);margin-top:calc(var(--sh-lw) / -2);border-radius:var(--sh-lw);background:var(--c);transform-origin:left;animation:shDraw calc(var(--sh-ms) * .45) cubic-bezier(.3,.6,.2,1) both}
+html[data-look="soft"] .sh-rule{box-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
+@keyframes shDraw{from{transform:scaleX(0)}}
+.sh-tk{position:absolute;top:calc(50% + 5px);width:1px;height:6px;background:var(--sh-mute)}
+.sh-tk.big{height:11px;background:var(--sh-ink2)}
+html[data-look="soft"] .sh-tk{display:none}
+.sh-pin{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-sizing:border-box;background:var(--sh-bg);border:2.5px solid #fff}
+.sh-pin.a{left:0}.sh-pin.b{left:100%}
+html[data-look="soft"] .sh-pin{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--c);border:3.5px solid var(--sh-bg)}
+.sh-took{position:absolute;left:50%;top:calc(50% + 24px);transform:translateX(-50%);font:600 13px var(--sh-num);color:var(--sh-ink2);white-space:nowrap}
+.sh-mover{position:absolute;top:50%;left:50%;z-index:1;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--c);color:#0b0e14;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 22%,transparent),0 8px 24px rgba(0,0,0,.45);animation:shMove calc(var(--sh-ms) * .9) cubic-bezier(.45,0,.3,1) both}
+.sh-mover.still{animation:none}
+html[data-look="ins"] .sh-mover{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:9px;box-shadow:0 0 0 4px var(--sh-bg),0 8px 24px rgba(0,0,0,.45)}
 .sh-mover::before{width:19px;height:19px}
 @keyframes shMove{from{left:0}to{left:100%}}
-.sh-ends{display:flex;justify-content:space-between;gap:12px;max-width:760px;font-size:14px;color:rgba(244,241,234,.8)}
-.sh-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;gap:4px;padding:18px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-.sh-seg{position:relative;flex:1;min-width:0;height:20px;padding:0;border:0;background:none;cursor:pointer}
-.sh-seg::after,.sh-seg i{content:"";position:absolute;left:0;top:8px;height:4px;border-radius:4px}
-.sh-seg::after{right:0;background:rgba(255,255,255,.24)}
-.sh-seg i{z-index:1;width:0;background:#fff}
-.sh-seg.done i,.sh-seg.on i{width:100%}
-.sh-seg.on.run i{animation:shFill 6s linear both}
-@keyframes shFill{from{width:0}to{width:100%}}
-.sh-seg:hover::after{background:rgba(255,255,255,.42)}
-@media (max-width:700px){
-  .sh-nav{display:none}
-  .sh-top{padding:10px 12px 24px}
-  .sh-ctl{gap:6px}.sh-btn{width:38px;height:38px}
-  .sh-body{padding:72px 20px 72px}
-  .sh-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sh-bar{gap:3px;padding:14px 12px 12px}
+/* the summary: time on the move against time waiting */
+.sh-split{display:flex;max-width:960px;height:12px;margin-top:clamp(14px,3vh,26px);border-radius:6px;overflow:hidden;background:var(--sh-tile2)}
+html[data-look="ins"] .sh-split{height:8px;border-radius:2px}
+.sh-split i{display:block;height:100%;transform-origin:left;animation:shDraw 1.2s cubic-bezier(.3,.6,.2,1) .2s both}
+.sh-split .mv{background:var(--c)}
+.sh-split .wt{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 50%,transparent) 0 5px,color-mix(in srgb,var(--c) 22%,transparent) 5px 10px)}
+.sh-split-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font:500 13px var(--sh-num);color:var(--sh-ink2)}
+.sh-split-key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:3px;vertical-align:-1px;background:var(--c)}
+.sh-split-key .wt::before{background:color-mix(in srgb,var(--c) 45%,transparent)}
+
+/* the bottom: the route itself is the way through the show. Each stop and leg is a slide; the one shown is lit */
+.sh-dock{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:40px clamp(16px,4vw,44px) 20px;background:linear-gradient(transparent,rgba(0,0,0,.62) 55%);transition:opacity .4s ease}
+.sh-rail{position:relative;display:flex;align-items:center;height:28px}
+.sh-r{position:relative;flex:none;height:28px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.sh-r.leg{flex:1 1 0;min-width:4px}
+.sh-r.leg::after,.sh-r.leg i{content:"";position:absolute;left:3px;right:3px;top:50%;height:var(--sh-lw);margin-top:calc(var(--sh-lw) / -2);border-radius:var(--sh-lw)}
+.sh-r.leg::after{background:color-mix(in srgb,var(--c) 26%,rgba(255,255,255,.08))}
+.sh-r.leg i{z-index:1;background:var(--c);opacity:0;transition:opacity .3s}
+.sh-r.leg:is(.done,.on) i{opacity:1}
+.sh-r.leg.on i{box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent)}
+.sh-r.leg:hover::after{background:color-mix(in srgb,var(--c) 55%,transparent)}
+.sh-r.stop{flex:0 1 22px;min-width:10px} /* stops give up room when the route is long */
+.sh-r.stop::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;box-sizing:border-box;background:var(--sh-bg);border:2.5px solid rgba(255,255,255,.5);transition:transform .25s,background-color .25s,border-color .25s,box-shadow .25s}
+.sh-r.stop.done::after{background:#fff;border-color:#fff}
+.sh-r.stop.on::after{transform:scale(1.5);background:var(--sh-acc);border-color:var(--sh-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--sh-acc) 26%,transparent)}
+html[data-look="ins"] .sh-r.stop::after{border-radius:3px}
+.sh-r.stop:hover::after{border-color:#fff}
+.sh-r.cap{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--sh-pill);border:1px solid var(--sh-line);background:rgba(14,16,22,.6);font:600 11px var(--sh-num);letter-spacing:.08em;text-transform:uppercase;color:var(--sh-ink2)}
+.sh-r.cap::before{width:13px;height:13px}
+.sh-r.cap.done{color:var(--sh-ink)}
+.sh-r.cap.on{background:var(--sh-acc);border-color:transparent;color:var(--sh-acc-ink)}
+.sh-r.cap:first-child{margin-right:4px}.sh-r.cap:last-of-type{margin-left:4px}
+.sh-here{position:absolute;bottom:calc(100% + 8px);left:0;transform:translateX(-50%);max-width:60vw;padding:5px 11px;border-radius:var(--sh-pill);background:rgba(14,16,22,.86);border:1px solid var(--sh-line);font:600 12.5px var(--sh-num);color:var(--sh-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:left .5s cubic-bezier(.2,.7,.2,1)}
+.sh-timer{position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--sh-acc)}
+.sh-timer.run{animation:shTime var(--sh-ms) linear both}
+@keyframes shTime{from{width:0}to{width:100%}}
+/* while it plays, the buttons step aside after a moment, and come back with the mouse, a key or a tap */
+.show.idle{cursor:none}
+.show.idle :is(.sh-top,.sh-nav){opacity:0;pointer-events:none}
+.show.idle .sh-dock{opacity:.4}
+/* every slide at once, to jump to one */
+.sh-grid{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;background:rgba(6,7,10,.95);animation:wmFade .2s ease both}
+.sh-grid-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 14px}
+.sh-grid-head h3{margin:0;font:var(--sh-head-w) 19px var(--sh-head)}
+.sh-cards{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-content:start;gap:12px;padding:4px 22px 28px}
+.sh-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:136px;padding:14px 14px 14px 18px;border-radius:var(--sh-r-sm);border:1px solid var(--sh-line);background:var(--sh-tile);color:var(--sh-ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden;transition:border-color .15s,transform .15s}
+.sh-card::before{content:"";position:absolute;left:0;top:0;bottom:0;z-index:2;width:4px;background:var(--c)}
+.sh-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.sh-card.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.15))}
+.sh-card > span{position:relative;z-index:1}
+.sh-card .n{position:absolute;top:10px;right:12px;font:600 11px var(--sh-num);color:var(--sh-mute)}
+.sh-card small{display:block;font:700 10.5px var(--sh-num);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 60%,#fff)}
+.sh-card b{display:block;margin-top:5px;font:var(--sh-head-w) 16px/1.25 var(--sh-head);overflow-wrap:anywhere}
+.sh-card em{display:block;margin-top:4px;font:normal 500 12px var(--sh-num);color:var(--sh-ink2)}
+.sh-card:hover{border-color:color-mix(in srgb,var(--c) 65%,transparent);transform:translateY(-2px)}
+.sh-card[aria-current]{border-color:var(--sh-acc);box-shadow:0 0 0 1px var(--sh-acc)}
+/* a short window (a laptop, or a browser with its bars showing): tighter tiles, and the keys hint makes way */
+@media (max-height:680px){
+  .sh-hint{display:none}
+  .sh-route{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} /* the whole route is the rail along the bottom */
+  :is(.sh-fact,.sh-time){padding:10px 14px}
+  .sh-go{height:40px}
+  .sh-dock{padding-top:32px;padding-bottom:14px}
 }
-.still .show,.still .sh-slide,.still .sh-media .fr,.still .sh-mover{animation:none !important}
-@media (prefers-reduced-motion:reduce){.show,.sh-slide,.sh-media .fr,.sh-mover{animation:none !important}}
+@media (max-width:700px){
+  .sh-nav,.sh-speed{display:none}
+  .sh-top{gap:8px;padding:10px 12px 28px}
+  .sh-ctl{gap:6px}.sh-btn{height:38px;min-width:38px}
+  .sh-body{padding:76px 20px 124px}
+  .sh-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sh-fact{min-width:0}
+  .sh-fact.wide{grid-column:1 / -1}
+  .sh-fact b{white-space:normal;overflow-wrap:anywhere}
+  .sh-time{min-width:0;flex:1 1 130px;padding:12px 14px}
+  .sh-trip{--sh-tsz:26px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin-top:22px}
+  .sh-track{grid-column:1 / -1;grid-row:1;height:40px;margin:0 10px 30px}
+  .sh-dock{padding:34px 12px 14px}
+  .sh-r.cap{padding:0 6px}.sh-r.cap span{display:none}
+  .sh-r.stop{flex-basis:18px}
+  .sh-here{max-width:70vw}
+  .sh-grid-head{padding:12px 14px 10px}
+  .sh-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 12px 20px}
+  .sh-card{min-height:112px}
+}
+@media (prefers-reduced-motion:reduce){
+  .show,.sh-slide,.sh-slide.out,.sh-body > *,.sh-amb,.sh-mono,.sh-media img,.sh-rule,.sh-mover,.sh-split i,.sh-grid{animation:none !important}
+  .sh-here{transition:none}
+}
 .pp-play{width:100%;height:auto;min-height:40px;margin:0 0 14px;padding:8px 14px;justify-content:center;gap:8px;font-size:14px;border-radius:10px}
 .pp-play::before{width:18px;height:18px}
 .pp-play small{font-weight:500;opacity:.8;font-size:12px}
@@ -2484,6 +2628,18 @@ html[data-look="soft"] .pp-play{height:46px;min-height:46px;border-radius:16px}
 .pp-costs.soft .pp-total{padding:14px 16px;border-radius:16px;background:var(--surface2);font-weight:700;font-size:13.5px}
 .pp-costs.soft .pp-total b{font:600 18px var(--serif)}
 .pp-costs.soft :is(.pp-extra,.pp-sub){padding-left:16px;padding-right:16px}
+/* when the timeline's tools hardly fit beside its heading (a narrow window, or the details panel over the timeline),
+   the zoom slider gives up some width, so the heading stays on its one line */
+html[data-look] .graph-card .card-head h2{white-space:nowrap;flex:none}
+html[data-look] .graph-card .ctools{min-width:0}
+html[data-look] .graph-card .zoomgrp{min-width:0}
+html[data-look] .graph-card .zoomgrp #zoom{flex:0 1 auto;min-width:48px}
+/* making a plan between 701px and 900px: the panel takes half the width, so the timeline's tools go under its title
+   and the title row grows to hold them, rather than spilling over the plan tabs below */
+@media (max-width:900px) and (min-width:701px){
+  html[data-look] .building .main:not(.side-hidden) .graph-card > .card-head{flex-wrap:wrap !important;height:auto;min-height:58px}
+  html[data-look] .building .main:not(.side-hidden) .graph-card .ctools{flex:1 1 100%;margin-left:0}
+}
 /* the phone list, in each look: the times column keeps its fixed width so bars and wait lines still line up */
 html[data-look] .mleg{border-radius:var(--r-lg)}
 html[data-look="soft"] .mleg{border-color:transparent;background:var(--surface2)}
@@ -5560,7 +5716,7 @@ function helpPanel() {
       h('li', null, h('b', { text: 'Make a plan' }), ': choose New, then Plan. Click the leg you leave on in the timeline, then take the way on at each place (when there is more than one, they are numbered) until you get there, and choose Finish.'),
       h('li', null, 'Name the plan and add its own other costs (stay, food), then save. Travel fares belong to the legs, so a fare is the same in every plan. Compare saved plans below and star the one you pick.'),
       h('li', null, h('b', { text: 'Trips' }), ': each trip has its own legs, plans, budget and currency. Open another or add one from the trip name at the top.'),
-      h('li', null, h('b', { text: 'Slide show' }), ': pick a plan, then Play slide show under its name. It plays the plan full screen, place by place and leg by leg, with Play to move on by itself.'),
+      h('li', null, h('b', { text: 'Slide show' }), ': pick a plan, then Play slide show under its name. It plays the plan full screen, place by place and leg by leg. Play moves on by itself; click a stop or leg on the route along the bottom, or press G for every slide, to jump.'),
       h('li', null, h('b', { text: 'Saved places' }), ': every place you make is saved once, for all your trips. Add one to a trip from New › Saved places, or pick it in a leg’s From or To. Remove from this trip keeps it saved; Delete place takes it out of every trip.'),
       h('li', null, h('b', { text: 'Arrange' }), ': turn it on above the timeline, then drag a place name up or down, a leg sideways to move its times, or a leg’s end dot to another time or place. Drag from a place’s line to another place to draw a new leg. Shift-click, or drag a box over empty space or the place names, to select several, then drag any of them (or inside their dashed frame) to move them together; the arrow keys nudge them. Undo puts it back.'),
       h('li', null, h('b', { text: 'Right-click' }), ' a leg, a place, a plan or the timeline for what you can do with it. Esc cancels a new place, leg or plan, or unsaved changes (Undo brings them back), and Enter saves. Drag an empty part of the timeline to scroll it; double-click a place’s row for a new leg there.'),
@@ -8527,11 +8683,12 @@ function shortcutGroups() {
     ]],
     ['Slide show', [
       [['Play slide show'], 'Start it', 'Under the plan’s name when you pick it. Also in its ⋯ and right-click menus, and the play button above the timeline starts the plan in view.'],
-      [[['←'], ['→']], 'Previous or next slide', 'Or swipe, or use the arrows at the sides.'],
-      [[['Space']], 'Play or pause', `A new slide every ${SHOW_MS / 1000} seconds. It stops at the last one.`],
+      [[['←'], ['→']], 'Previous or next slide', 'Or swipe, use the arrows at the sides, or click a stop or leg on the route along the bottom.'],
+      [[['Space']], 'Play or pause', 'A new slide every 4, 6 or 10 seconds: the clock button at the top sets it. It stops at the last one.'],
+      [[['G']], 'Every slide', 'All the slides as cards; click one to go to it.'],
       [[['Home'], ['End']], 'First or last slide', ''],
       [[['F']], 'Full screen', 'Press it again, or Esc, to leave full screen.'],
-      [[['Esc']], 'Close', 'Back to where you were.'],
+      [[['Esc']], 'Close', 'Closes the cards first, if they are open; then back to where you were.'],
     ]],
     ['Menus, calendar and clock', [
       [[['↑'], ['↓']], 'Move', 'Through a menu, or the clock’s hours and minutes.'],
@@ -8735,92 +8892,164 @@ function endTour() {
 
 /* ---------- slide show: a plan full screen, stop by stop and leg by leg ---------- */
 let SHOW = null;        // the open slide show: its plan, its slides, the one shown, and whether it plays
-const SHOW_MS = 6000;   // how long a slide stays while the show plays (the bar under it fills in this time)
+const SHOW_SPEEDS = [4000, 6000, 10000]; // how long a slide stays while the show plays; the one picked is kept
 const SHOW_ICO = { flight: 'm-flight', train: 'm-train', bus: 'm-bus', cab: 'm-cab', ferry: 'm-ferry' };
+function showMs() { return SHOW_SPEEDS.includes(UI.showMs) ? UI.showMs : 6000; }
 // Its slides: the plan, then each place and leg in order (a place with when you arrive and leave, and the wait
-// there), the place it ends at, and what it all comes to. Nothing here is saved or changed.
+// there), the place it ends at, and what it all comes to. Each has its moment (t), for its day and its light.
+// Nothing here is saved or changed.
 function showSlides(pi) {
-  const out = [{ k: 'start' }], legs = pi.legs;
+  const out = [{ k: 'start', t: pi.start }], legs = pi.legs;
   legs.forEach((id, i) => {
     const l = S.legs[id], t = T[id], pt = i ? T[legs[i - 1]] : null;
-    out.push({ k: 'place', node: l.from, stop: i, arrive: pt && !pt.noArr ? pt.arrSched : null, leave: t.noDep ? null : t.dep, wait: i ? waitInfo(pi.p, id) : null });
-    out.push({ k: 'leg', id, n: i + 1 });
+    const arrive = pt && !pt.noArr ? pt.arrSched : null, leave = t.noDep ? null : t.dep;
+    out.push({ k: 'place', node: l.from, stop: i, arrive, leave, wait: i ? waitInfo(pi.p, id) : null, t: arrive != null ? arrive : leave });
+    out.push({ k: 'leg', id, n: i + 1, t: t.noDep ? (t.noArr ? null : t.arrSched) : t.dep });
   });
-  const last = legs[legs.length - 1], lt = T[last];
-  out.push({ k: 'place', node: S.legs[last].to, stop: legs.length, last: true, arrive: lt.noArr ? null : lt.arrSched, leave: null });
-  out.push({ k: 'end' });
+  const last = legs[legs.length - 1], lt = T[last], arr = lt.noArr ? null : lt.arrSched;
+  out.push({ k: 'place', node: S.legs[last].to, stop: legs.length, last: true, arrive: arr, leave: null, t: arr });
+  out.push({ k: 'end', t: pi.end });
   return out;
 }
-// a time, with its day only when the day differs from the time before it
-function showWhen(t, after) { return t == null ? '—' : after != null && dayLbl(after) === dayLbl(t) ? hm(t) : fmtDT(t); }
-function showBudget(cost) { const b = +S.budget || 0; return !b ? null : cost <= b ? `${money(b - cost)} under` : `${money(cost - b)} over`; }
+// the day of the trip a moment falls on, counted by the calendar where you are (the first day is day 1)
+function showDayNo(t, t0) {
+  if (t == null || t0 == null) return null;
+  const a = new Date(t0), b = new Date(t);
+  return Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5) + 1;
+}
+// the part of the day a moment falls in, by the clock where you are: it names it and tints the light behind the slide
+function showTod(t) {
+  if (t == null) return null;
+  const hr = new Date(t).getHours();
+  return hr < 5 || hr >= 20 ? { label: 'Night', ico: 'moon', c: '#4656c8' } : hr < 8 ? { label: 'Early morning', ico: 'sun', c: '#e8835a' }
+    : hr < 12 ? { label: 'Morning', ico: 'sun', c: '#4aa3d8' } : hr < 17 ? { label: 'Afternoon', ico: 'sun', c: '#3fb5a3' } : { label: 'Evening', ico: 'sun', c: '#d9634f' };
+}
+function showMeta(s, pi) {
+  if (s.t == null) return null;
+  const d = showDayNo(s.t, pi.start), all = showDayNo(pi.end, pi.start), td = showTod(s.t);
+  return h('div', { class: 'sh-meta' },
+    h('span', { class: 'sh-pill day', text: d == null ? dayLbl(s.t) : `Day ${d}${all > 1 ? ` of ${all}` : ''} · ${dayLbl(s.t)}` }),
+    td ? h('span', { class: 'sh-pill tod', 'data-ico': td.ico, text: td.label }) : null);
+}
 function showFact(label, value, cls) { return value == null || value === '' ? null : h('div', { class: 'sh-fact' + (cls ? ' ' + cls : '') }, h('small', { text: label }), h('b', { text: value })); }
+// the budget, with how much of it the plan uses
+function showBudgetFact(cost) {
+  const b = +S.budget || 0; if (!b || cost == null || !isFinite(cost)) return null;
+  const over = cost > b;
+  return h('div', { class: 'sh-fact' + (over ? ' over' : '') }, h('small', { text: 'Budget' }), h('b', { text: over ? `${money(cost - b)} over` : `${money(b - cost)} under` }),
+    h('span', { class: 'sh-meter', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.min(100, Math.round(cost / b * 100))}%` })));
+}
+function showTime(label, value, sub, cls) { return h('div', { class: 'sh-time' + (cls ? ' ' + cls : '') }, h('small', { text: label }), h('b', { text: value }), sub ? h('span', { text: sub }) : null); }
 function showSegTitle(s) { return s.k === 'start' ? 'The plan' : s.k === 'end' ? 'Summary' : s.k === 'leg' ? legLabel(s.id) : nodeName(s.node); }
-// A place's picture, whole, over a blurred copy that fills the screen. One that does not load leaves a text slide.
-function showMedia(src, alt) {
+// the button a click puts the focus back on the show from, so Space keeps playing and pausing
+function showGoBtn(ico, label, run, cls) {
+  return h('button', { type: 'button', class: 'sh-go' + (cls ? ' ' + cls : ''), 'data-ico': ico, text: label, onclick: e => { run(); if (e.detail && SHOW) SHOW.box.focus({ preventScroll: true }); } });
+}
+// A place's picture, whole, over a blurred copy that fills the screen. One that does not load leaves its first letter.
+function showMedia(src, alt, mono) {
   const fr = h('img', { class: 'fr', alt: alt || '', decoding: 'async' }), bk = h('img', { class: 'bk', alt: '', 'aria-hidden': 'true', decoding: 'async' });
   const box = h('div', { class: 'sh-media' }, bk, fr);
-  fr.addEventListener('error', () => box.remove());
+  fr.addEventListener('error', () => { if (mono) box.replaceWith(mono); else box.remove(); });
   fr.src = bk.src = src;
   return box;
 }
+// the hour marks along a leg, as on the timeline's ruler: every hour, every 6 hours on a long leg, or each midnight
+function showTicks(dep, arr) {
+  const H = 36e5, took = arr - dep, step = took <= 12 * H ? 1 : took <= 48 * H ? 6 : 24, out = [];
+  const d = new Date(dep); d.setMinutes(0, 0, 0); d.setHours(d.getHours() + 1);
+  while (d.getHours() % step) d.setHours(d.getHours() + 1);
+  for (let n = 0; d.getTime() < arr && n < 60; n++, d.setHours(d.getHours() + step)) {
+    out.push(h('span', { class: 'sh-tk' + (d.getHours() === 0 ? ' big' : ''), style: `left:${((d.getTime() - dep) / took * 100).toFixed(2)}%` }));
+  }
+  return out;
+}
 function showSlide(s, pi) {
-  const sl = h('div', { class: 'sh-slide sh-' + s.k }), body = h('div', { class: 'sh-body' });
-  let img = null, alt = '';
+  const sl = h('div', { class: 'sh-slide sh-k-' + s.k }), body = h('div', { class: 'sh-body' }), td = showTod(s.t);
+  if (td) sl.style.setProperty('--tod', td.c);
+  let img = null, alt = '', mono = null;
   if (s.k === 'start') {
     const withImg = pi.nodes.find(id => S.nodes[id] && S.nodes[id].img); img = withImg ? S.nodes[withImg].img : null;
-    putIn(body, h('p', { class: 'sh-eye', text: 'Plan' }),
-      h('h2', { class: 'sh-h', text: (S.picked === pi.id ? '★ ' : '') + pi.name }),
-      h('p', { class: 'sh-route', text: pi.route }),
-      h('div', { class: 'sh-facts' },
-        showFact('When', `${fmtDT(pi.start)} → ${showWhen(pi.end, pi.start)}`, 'wide'),
-        showFact('Door to door', fmtDur(pi.dur)),
-        showFact('Stops', `${pi.nodes.length} places · ${pi.legs.length} leg${pi.legs.length > 1 ? 's' : ''}`),
-        showFact('Per head', money(pi.cost), 'total'),
-        showFact('Budget', showBudget(pi.cost))),
-      h('p', { class: 'sh-hint', text: TOUCH ? 'Swipe for the next slide, or press Play' : 'Press → for the next slide, or Space to play' }));
-  } else if (s.k === 'place') {
-    const n = S.nodes[s.node]; img = n && n.img; alt = nodeName(s.node);
-    const mid = pi.legs.length - 1; // the stops between where it starts and where it ends
-    const chips = [s.arrive != null ? `Arrive ${fmtDT(s.arrive)}` : null, s.leave != null ? `Leave ${showWhen(s.leave, s.arrive)}` : null]
-      .filter(Boolean).map(t => h('span', { class: 'sh-chip', text: t }));
-    if (s.wait && s.wait.ms != null && s.wait.ms > MIN) chips.push(h('span', { class: 'sh-chip wait', text: `${s.wait.label} · ${fmtDur(s.wait.ms)}` }));
-    putIn(body, h('p', { class: 'sh-eye', text: s.stop === 0 ? 'Start' : s.last ? 'Destination' : mid > 1 ? `Stop ${s.stop} of ${mid}` : 'Stop' }),
-      h('h2', { class: 'sh-h', text: nodeName(s.node) }),
-      chips.length ? h('div', { class: 'sh-chips' }, ...chips) : null,
-      n && n.note.trim() ? h('p', { class: 'sh-note', text: n.note.trim() }) : null);
-  } else if (s.k === 'leg') {
-    const l = S.legs[s.id], t = T[s.id], m = MODE[l.mode] || MODE.other, c = legCostIn(pi.p, s.id), ico = SHOW_ICO[l.mode] || 'leg';
-    sl.style.setProperty('--c', m.color);
-    putIn(body, h('p', { class: 'sh-eye', text: `Leg ${s.n} of ${pi.legs.length}` }),
-      h('div', { class: 'sh-mode', 'data-ico': ico, text: m.label }),
-      h('h2', { class: 'sh-h', text: legLabel(s.id) }),
-      h('div', { class: 'sh-path', 'aria-hidden': 'true' }, h('span', { class: 'sh-dot' }), h('span', { class: 'sh-line' }, h('span', { class: 'sh-mover', 'data-ico': ico })), h('span', { class: 'sh-dot' })),
-      h('div', { class: 'sh-ends' }, h('span', { text: t.noDep ? '—' : fmtDT(t.dep) }), h('span', { text: t.noArr ? '—' : showWhen(t.arrSched, t.dep) })),
-      h('div', { class: 'sh-facts' },
-        showFact('Takes', t.noDep || t.noArr ? null : fmtDur(t.arrSched - t.dep)),
-        t.buf ? showFact('Buffer', `+${fmtDur(t.buf)}`) : null,
-        showFact('Fare', c === '' ? null : money(c))),
-      l.info ? h('p', { class: 'sh-note', text: l.info }) : null);
-  } else {
-    const p = pi.p, end = S.nodes[S.legs[pi.legs[pi.legs.length - 1]].to]; img = end && end.img;
-    putIn(body, h('p', { class: 'sh-eye', text: 'Summary' }),
+    putIn(body, showMeta(s, pi),
+      h('p', { class: 'sh-eye', text: S.picked === pi.id ? '★ Your chosen plan' : 'Plan' }),
       h('h2', { class: 'sh-h', text: pi.name }),
       h('p', { class: 'sh-route', text: pi.route }),
       h('div', { class: 'sh-facts' },
-        showFact('Door to door', fmtDur(pi.dur)),
-        showFact('On the move', fmtDur(pi.move)),
-        showFact('Waiting', fmtDur(pi.wait)),
-        showFact('Fares', money(pi.legCost)),
-        ...p.extras.map(x => showFact(String(x.label || '').trim() || 'Other cost', x.amount === '' ? '—' : money(x.amount))),
+        showFact('When', pi.start == null ? null : `${fmtDT(pi.start)} → ${pi.end != null && dayLbl(pi.end) === dayLbl(pi.start) ? hm(pi.end) : fmtDT(pi.end)}`, 'wide'),
+        showFact('Door to door', pi.dur ? fmtDur(pi.dur) : null),
+        showFact('Stops', `${pi.nodes.length} places · ${pi.legs.length} leg${pi.legs.length > 1 ? 's' : ''}`),
         showFact('Per head', money(pi.cost), 'total'),
-        showFact('Budget', showBudget(pi.cost))),
-      String(p.remarks || '').trim() ? h('p', { class: 'sh-note', text: String(p.remarks).trim() }) : null);
+        showBudgetFact(pi.cost)),
+      h('div', { class: 'sh-acts' },
+        showGoBtn('play', 'Play the trip', () => { if (!SHOW) return; SHOW.playing = true; showStep(1); }, 'lead'),
+        showGoBtn('next', 'Step through', () => showStep(1))),
+      h('p', { class: 'sh-hint', text: TOUCH ? 'Swipe for the next slide, or tap a stop on the route below' : 'Press → for the next slide, Space to play, G to see every slide' }));
+  } else if (s.k === 'place') {
+    const n = S.nodes[s.node], name = nodeName(s.node); img = n && n.img; alt = name;
+    mono = h('div', { class: 'sh-mono', 'aria-hidden': 'true', text: Array.from(name.trim())[0] || '' });
+    const mid = pi.legs.length - 1; // the stops between where it starts and where it ends
+    const times = [
+      s.arrive != null ? showTime('Arrive', hm(s.arrive)) : null,
+      s.leave != null ? showTime('Leave', hm(s.leave), s.arrive != null && dayLbl(s.arrive) !== dayLbl(s.leave) ? dayLbl(s.leave) : null) : null,
+      s.wait && s.wait.ms != null && s.wait.ms > MIN ? showTime(s.wait.label, fmtDur(s.wait.ms), null, 'wait') : null].filter(Boolean);
+    putIn(body, showMeta(s, pi),
+      h('p', { class: 'sh-eye', text: s.stop === 0 ? 'Start' : s.last ? 'Destination' : mid > 1 ? `Stop ${s.stop} of ${mid}` : 'Stop' }),
+      h('h2', { class: 'sh-h', text: name }),
+      times.length ? h('div', { class: 'sh-times' }, ...times) : null,
+      n && n.note.trim() ? h('p', { class: 'sh-note', text: n.note.trim() }) : null);
+  } else if (s.k === 'leg') {
+    const l = S.legs[s.id], t = T[s.id], m = MODE[l.mode] || MODE.other, c = legCostIn(pi.p, s.id), ico = SHOW_ICO[l.mode] || 'leg';
+    const dep = t.noDep ? null : t.dep, arr = t.noArr ? null : t.arrSched, took = dep != null && arr != null && arr > dep ? arr - dep : null;
+    sl.style.setProperty('--c', m.color);
+    const end = (cls, time, node) => h('div', { class: 'sh-end ' + cls + (time == null ? ' notime' : '') },
+      time != null ? h('b', { text: hm(time) }) : null,
+      h('span', { text: nodeName(node) }),
+      time != null && s.t != null && dayLbl(time) !== dayLbl(s.t) ? h('small', { text: dayLbl(time) }) : null);
+    const track = h('div', { class: 'sh-track', 'aria-hidden': 'true' }, h('span', { class: 'sh-rule' }), ...(took ? showTicks(dep, arr) : []),
+      h('span', { class: 'sh-pin a' }), h('span', { class: 'sh-pin b' }),
+      took ? h('span', { class: 'sh-took', text: fmtDur(took) }) : null,
+      h('span', { class: 'sh-mover' + (took ? '' : ' still'), 'data-ico': ico }));
+    const facts = [t.buf ? showFact('Buffer', `+${fmtDur(t.buf)}`) : null, showFact('Fare', c === '' || c == null ? null : money(c))].filter(Boolean);
+    putIn(body, showMeta(s, pi),
+      h('p', { class: 'sh-eye', text: `Leg ${s.n} of ${pi.legs.length}` }),
+      h('div', { class: 'sh-mode', 'data-ico': ico, text: m.label }),
+      h('h2', { class: 'sh-h', text: legLabel(s.id) }),
+      h('div', { class: 'sh-trip' }, end('from', dep, l.from), track, end('to', arr, l.to)),
+      facts.length ? h('div', { class: 'sh-facts' }, ...facts) : null,
+      l.info ? h('p', { class: 'sh-note', text: l.info }) : null);
+  } else {
+    const p = pi.p, end = S.nodes[S.legs[pi.legs[pi.legs.length - 1]].to]; img = end && end.img;
+    const mv = pi.move || 0, wt = pi.wait || 0, all = mv + wt;
+    putIn(body, showMeta(s, pi),
+      h('p', { class: 'sh-eye', text: 'Summary' }),
+      h('h2', { class: 'sh-h', text: pi.name }),
+      h('p', { class: 'sh-route', text: pi.route }),
+      all > 0 ? h('div', { class: 'sh-split', 'aria-hidden': 'true' }, h('i', { class: 'mv', style: `width:${(mv / all * 100).toFixed(2)}%` }), h('i', { class: 'wt', style: `width:${(wt / all * 100).toFixed(2)}%` })) : null,
+      all > 0 ? h('div', { class: 'sh-split-key' }, h('span', { class: 'mv', text: `On the move · ${fmtDur(mv)}` }), h('span', { class: 'wt', text: `Waiting · ${fmtDur(wt)}` })) : null,
+      h('div', { class: 'sh-facts' },
+        showFact('Door to door', pi.dur ? fmtDur(pi.dur) : null),
+        showFact('Fares', money(pi.legCost)),
+        ...p.extras.map(x => showFact(String(x.label || '').trim() || 'Other cost', x.amount === '' || x.amount == null ? '—' : money(x.amount))),
+        showFact('Per head', money(pi.cost), 'total'),
+        showBudgetFact(pi.cost)),
+      String(p.remarks || '').trim() ? h('p', { class: 'sh-note', text: String(p.remarks).trim() }) : null,
+      h('div', { class: 'sh-acts' },
+        showGoBtn('play', 'Play again', () => showPlay(true), 'lead'),
+        showGoBtn('close', 'Close', closeShow)));
   }
-  sl.append(h('div', { class: 'sh-fill' })); // under the picture, so a picture that fails leaves the colour
-  if (img) sl.append(showMedia(img, alt));
+  sl.append(h('div', { class: 'sh-amb' })); // under the picture, so a picture that fails leaves the light
+  if (img) sl.append(showMedia(img, alt, mono)); else if (mono) sl.append(mono);
   sl.append(h('div', { class: 'sh-shade' }), body);
   return sl;
+}
+// one stop, leg or end of the route along the bottom: a click goes to its slide
+function showRailItem(sd, i) {
+  const k = sd.k === 'leg' ? 'leg' : sd.k === 'place' ? 'stop' : 'cap', title = showSegTitle(sd);
+  const b = h('button', { type: 'button', class: 'sh-r ' + k, 'aria-label': `Slide ${i + 1}: ${title}`, title,
+    onclick: e => { showGo(i); if (e.detail && SHOW) SHOW.box.focus({ preventScroll: true }); } },
+  k === 'leg' ? h('i') : k === 'cap' ? h('span', { text: sd.k === 'start' ? 'Plan' : 'Summary' }) : null);
+  if (k === 'leg') b.style.setProperty('--c', (MODE[S.legs[sd.id].mode] || MODE.other).color);
+  if (k === 'cap') b.dataset.ico = sd.k === 'start' ? 'plan' : 'check';
+  return b;
 }
 // Open the slide show of a plan (Play slide show under its name, its ⋯ menu, a right-click, the play button above the timeline, or on phones)
 function startShow(id) {
@@ -8830,23 +9059,26 @@ function startShow(id) {
   const pi = PLBY[id]; if (!pi) return;
   if (!pi.legs.length) { toast('This plan has no legs yet'); return; }
   closeShow();
-  // a click with the mouse gives the focus back to the show, so Space keeps playing and pausing
   const ctl = (ico, label, run, cls) => h('button', { type: 'button', class: 'sh-btn' + (cls ? ' ' + cls : ''), 'data-ico': ico, 'aria-label': label, title: label,
-    onclick: e => { run(); if (e.detail && SHOW) SHOW.box.focus({ preventScroll: true }); } });
+    onclick: e => { run(); if (e.detail && SHOW && !SHOW.grid) SHOW.box.focus({ preventScroll: true }); } });
   const slides = showSlides(pi);
   const stage = h('div', { class: 'sh-stage' },
     ctl('prev', 'Previous (←)', () => showStep(-1), 'sh-nav prev'),
     ctl('next', 'Next (→)', () => showStep(1), 'sh-nav next'));
-  const box = h('div', { id: 'show', class: 'show', role: 'dialog', 'aria-modal': 'true', 'aria-label': `Slide show: ${pi.name}`, tabindex: '-1', style: `--c:${pi.color}` },
+  const box = h('div', { id: 'show', class: 'show', role: 'dialog', 'aria-modal': 'true', 'aria-label': `Slide show: ${pi.name}`, tabindex: '-1', style: `--c:${pi.color};--sh-ms:${showMs()}ms` },
     h('div', { class: 'sh-top' },
       h('div', { class: 'sh-title' }, h('span', { class: 'key' }), h('b', { text: pi.name }), h('small', { class: 'sh-count', 'aria-live': 'polite' })),
       h('div', { class: 'sh-ctl' },
+        ctl('list', 'Every slide (G)', showGrid, 'sh-all'),
+        ctl('clock', 'Slide time', showSpeed, 'sh-speed'),
         ctl('play', 'Play (Space)', () => showPlay(!SHOW.playing), 'sh-play'),
         document.fullscreenEnabled ? ctl('fit', 'Full screen (F)', showFull, 'sh-full') : null,
         ctl('close', 'Close (Esc)', closeShow))),
     stage,
-    h('div', { class: 'sh-bar' }, ...slides.map((sd, i) => h('button', { type: 'button', class: 'sh-seg', 'aria-label': `Slide ${i + 1}: ${showSegTitle(sd)}`, title: showSegTitle(sd),
-      onclick: e => { showGo(i); if (e.detail && SHOW) SHOW.box.focus({ preventScroll: true }); } }, h('i')))));
+    h('div', { class: 'sh-dock' },
+      h('div', { class: 'sh-rail' }, ...slides.map(showRailItem), h('span', { class: 'sh-here', 'aria-hidden': 'true' })),
+      h('span', { class: 'sh-timer', 'aria-hidden': 'true' })));
+  box.querySelector('.sh-all').setAttribute('aria-pressed', 'false');
   // a swipe sideways moves on or back (the arrows at the sides do the same)
   let sw = null;
   stage.addEventListener('pointerdown', e => { sw = e.target.closest('button') ? null : { x: e.clientX, y: e.clientY }; });
@@ -8855,47 +9087,127 @@ function startShow(id) {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) showStep(dx < 0 ? 1 : -1);
   });
   stage.addEventListener('pointercancel', () => { sw = null; });
-  SHOW = { pi, slides, i: 0, playing: false, timer: null, box, opener: document.activeElement };
+  ['pointermove', 'pointerdown', 'focusin'].forEach(ev => box.addEventListener(ev, showWake));
+  SHOW = { pi, slides, i: 0, playing: false, timer: null, idleT: null, grid: null, box, opener: document.activeElement, onResize: () => showHere() };
+  addEventListener('resize', SHOW.onResize);
   document.body.append(box); document.body.classList.add('showing');
+  showSpeedSync();
   showGo(0);
   box.focus({ preventScroll: true });
 }
 function showGo(i) {
   const s = SHOW; if (!s) return;
-  s.i = Math.max(0, Math.min(s.slides.length - 1, i));
+  const to = Math.max(0, Math.min(s.slides.length - 1, i)), back = to < s.i;
+  s.i = to;
   const stage = s.box.querySelector('.sh-stage');
-  stage.querySelectorAll('.sh-slide').forEach(x => x.remove());
-  stage.prepend(showSlide(s.slides[s.i], s.pi));
-  s.box.querySelector('.sh-count').textContent = `${s.i + 1} of ${s.slides.length}`;
-  s.box.querySelector('.sh-nav.prev').disabled = s.i === 0;
-  s.box.querySelector('.sh-nav.next').disabled = s.i === s.slides.length - 1;
+  stage.querySelectorAll('.sh-slide.out').forEach(x => x.remove()); // a quick run of steps leaves only the last one fading out
+  const was = stage.querySelector('.sh-slide'), focusIn = !!was && was.contains(document.activeElement);
+  if (was) {
+    was.classList.add('out'); was.classList.toggle('back', back); was.inert = true; was.setAttribute('aria-hidden', 'true');
+    setTimeout(() => was.remove(), 650); // by time, not by the animation's end: with reduced motion there is none
+  }
+  const sl = showSlide(s.slides[to], s.pi); if (back) sl.classList.add('back');
+  stage.insertBefore(sl, stage.querySelector('.sh-nav'));
+  if (focusIn) s.box.focus({ preventScroll: true });
+  s.box.querySelector('.sh-count').textContent = `${to + 1} of ${s.slides.length}`;
+  s.box.querySelector('.sh-nav.prev').disabled = to === 0;
+  s.box.querySelector('.sh-nav.next').disabled = to === s.slides.length - 1;
+  s.box.querySelectorAll('.sh-r').forEach((b, j) => {
+    b.classList.toggle('done', j < to); b.classList.toggle('on', j === to);
+    if (j === to) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  showHere();
   showTick();
 }
 function showStep(d) { if (SHOW) showGo(SHOW.i + d); }
-// The bar under the slides: those seen are full, the one shown is full too, or fills while the show plays.
-// At the end of its time the next slide comes; it stops at the last one.
+// the name over the route of where the show is: a place, or a leg's mode and how long it takes
+function showHere() {
+  const s = SHOW; if (!s) return;
+  const rail = s.box.querySelector('.sh-rail'), tag = rail.querySelector('.sh-here'), b = rail.querySelectorAll('.sh-r')[s.i], sd = s.slides[s.i];
+  tag.hidden = sd.k === 'start' || sd.k === 'end'; // the ends say what they are themselves
+  if (tag.hidden) return;
+  if (sd.k === 'leg') {
+    const t = T[sd.id], took = !t.noDep && !t.noArr && t.arrSched > t.dep ? t.arrSched - t.dep : null;
+    tag.textContent = (MODE[S.legs[sd.id].mode] || MODE.other).label + (took ? ` · ${fmtDur(took)}` : '');
+  } else tag.textContent = nodeName(sd.node);
+  const rw = rail.clientWidth, w = tag.offsetWidth, x = b.offsetLeft + b.offsetWidth / 2;
+  tag.style.left = Math.round(Math.max(w / 2, Math.min(rw - w / 2, x))) + 'px';
+}
+// The line under the route fills while the show plays; at the end of its time the next slide comes. It stops at the last one.
 function showTick() {
   const s = SHOW; if (!s) return;
   clearTimeout(s.timer);
-  const segs = s.box.querySelectorAll('.sh-seg');
-  segs.forEach((b, j) => {
-    b.classList.toggle('done', j < s.i); b.classList.toggle('on', j === s.i); b.classList.remove('run');
-    if (j === s.i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-  });
+  s.box.classList.toggle('playing', s.playing);
   const pb = s.box.querySelector('.sh-play'), lab = s.playing ? 'Pause (Space)' : 'Play (Space)';
   pb.dataset.ico = s.playing ? 'pause' : 'play'; pb.setAttribute('aria-label', lab); pb.title = lab;
-  if (!s.playing) return;
-  void segs[s.i].offsetWidth; segs[s.i].classList.add('run');
+  const tm = s.box.querySelector('.sh-timer'); tm.classList.remove('run');
+  if (!s.playing) { clearTimeout(s.idleT); s.idleT = null; s.box.classList.remove('idle'); return; }
+  void tm.offsetWidth; tm.classList.add('run');
+  if (!s.idleT && !s.box.classList.contains('idle')) showWake();
   s.timer = setTimeout(() => {
     if (SHOW !== s) return;
     if (s.i < s.slides.length - 1) showStep(1); else { s.playing = false; showTick(); }
-  }, SHOW_MS);
+  }, showMs());
+}
+// While the show plays, the buttons step aside after a moment without the mouse or keys; a move, a key or a tap brings them back
+function showWake() {
+  const s = SHOW; if (!s) return;
+  s.box.classList.remove('idle'); clearTimeout(s.idleT); s.idleT = null;
+  if (s.playing && !s.grid) s.idleT = setTimeout(() => { if (SHOW !== s) return; s.idleT = null; if (s.playing && !s.grid) s.box.classList.add('idle'); }, 2600);
 }
 function showPlay(on) {
   const s = SHOW; if (!s) return;
   s.playing = on;
   if (on && s.i === s.slides.length - 1) { showGo(0); return; } // from the last slide, it plays from the start
   showTick();
+}
+// how long each slide stays while it plays: 4, 6 or 10 seconds, kept for next time
+function showSpeed() {
+  const s = SHOW; if (!s) return;
+  UI.showMs = SHOW_SPEEDS[(SHOW_SPEEDS.indexOf(showMs()) + 1) % SHOW_SPEEDS.length]; saveUI();
+  showSpeedSync();
+  if (s.playing) showTick(); // the slide shown starts its time again at the new speed
+}
+function showSpeedSync() {
+  const s = SHOW; if (!s) return;
+  const sec = showMs() / 1000, b = s.box.querySelector('.sh-speed'), lab = `Each slide stays ${sec} seconds while playing`;
+  s.box.style.setProperty('--sh-ms', showMs() + 'ms');
+  b.textContent = `${sec}s`; b.setAttribute('aria-label', lab); b.title = lab;
+}
+// every slide at once, as cards: a click goes to it. The show pauses while they are open.
+function showCard(sd, pi) {
+  if (sd.k === 'start') { const w = pi.nodes.find(id => S.nodes[id] && S.nodes[id].img); return { eye: 'Plan', title: pi.name, when: sd.t != null ? fmtDT(sd.t) : null, c: pi.color, img: w ? S.nodes[w].img : null }; }
+  if (sd.k === 'end') return { eye: 'Summary', title: `${money(pi.cost)} per head`, when: pi.dur ? `${fmtDur(pi.dur)} door to door` : null, c: pi.color };
+  if (sd.k === 'leg') { const m = MODE[S.legs[sd.id].mode] || MODE.other; return { eye: `Leg ${sd.n} · ${m.label}`, title: legLabel(sd.id), when: sd.t != null ? fmtDT(sd.t) : null, c: m.color }; }
+  const n = S.nodes[sd.node];
+  return { eye: sd.stop === 0 ? 'Start' : sd.last ? 'Destination' : `Stop ${sd.stop}`, title: nodeName(sd.node), when: sd.t != null ? fmtDT(sd.t) : null, c: pi.color, img: n && n.img };
+}
+function showGrid() {
+  const s = SHOW; if (!s) return;
+  if (s.grid) { showGridClose(); return; }
+  if (s.playing) { s.playing = false; showTick(); }
+  const cards = s.slides.map((sd, i) => {
+    const c = showCard(sd, s.pi), im = c.img ? h('img', { src: c.img, alt: '', loading: 'lazy', decoding: 'async' }) : null;
+    const b = h('button', { type: 'button', class: 'sh-card' + (im ? ' img' : ''), style: `--c:${c.c}`, 'aria-current': i === s.i ? 'step' : null, onclick: () => { showGridClose(); showGo(i); } },
+      im, h('span', { class: 'n', text: String(i + 1) }),
+      h('span', null, h('small', { text: c.eye }), h('b', { text: c.title }), c.when ? h('em', { text: c.when }) : null));
+    if (im) im.addEventListener('error', () => { im.remove(); b.classList.remove('img'); });
+    return b;
+  });
+  const g = h('div', { class: 'sh-grid', role: 'dialog', 'aria-label': 'Every slide' },
+    h('div', { class: 'sh-grid-head' }, h('h3', { text: 'Every slide' }),
+      h('button', { type: 'button', class: 'sh-btn', 'data-ico': 'close', 'aria-label': 'Back to the show (G)', title: 'Back to the show (G)', onclick: showGridClose })),
+    h('div', { class: 'sh-cards' }, ...cards));
+  s.grid = g; s.box.append(g); s.box.classList.remove('idle');
+  s.box.querySelector('.sh-all').setAttribute('aria-pressed', 'true');
+  const cur = g.querySelector('.sh-card[aria-current]') || g.querySelector('.sh-card');
+  cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest' });
+}
+function showGridClose() {
+  const s = SHOW; if (!s || !s.grid) return;
+  s.grid.remove(); s.grid = null;
+  s.box.querySelector('.sh-all').setAttribute('aria-pressed', 'false');
+  s.box.focus({ preventScroll: true });
 }
 function showFull() {
   const s = SHOW; if (!s) return;
@@ -8905,7 +9217,8 @@ function showFull() {
 document.addEventListener('fullscreenchange', () => { const b = SHOW && SHOW.box.querySelector('.sh-full'); if (b) b.setAttribute('aria-pressed', String(!!document.fullscreenElement)); });
 function closeShow() {
   const s = SHOW; if (!s) return;
-  SHOW = null; clearTimeout(s.timer);
+  SHOW = null; clearTimeout(s.timer); clearTimeout(s.idleT);
+  removeEventListener('resize', s.onResize);
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   s.box.remove(); document.body.classList.remove('showing');
   if (s.opener && s.opener.isConnected && s.opener.focus) s.opener.focus({ preventScroll: true });
@@ -8913,15 +9226,19 @@ function closeShow() {
 // While the show is open, its keys are the only ones (the planner behind it does nothing)
 function showKey(e) {
   const k = e.key, s = SHOW;
-  if (k === 'Escape') { e.preventDefault(); closeShow(); return; }
-  if (k === 'Tab') { // the focus stays in the show
-    const f = [...s.box.querySelectorAll('button:not([disabled])')]; if (!f.length) return;
+  showWake();
+  if (k === 'Escape') { e.preventDefault(); if (s.grid) showGridClose(); else closeShow(); return; }
+  if (k === 'Tab') { // the focus stays in the show, or in the list of slides while it is open
+    const f = [...(s.grid || s.box).querySelectorAll('button:not([disabled])')].filter(b => !b.closest('[inert]') && b.getClientRects().length);
+    if (!f.length) return;
     e.preventDefault(); const i = f.indexOf(document.activeElement);
     f[i < 0 ? (e.shiftKey ? f.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) { if ((k || '').toLowerCase() === 's') e.preventDefault(); return; }
   // a button reached with Tab works as a button does
   if ((k === ' ' || k === 'Enter') && document.activeElement && document.activeElement.tagName === 'BUTTON' && s.box.contains(document.activeElement)) return;
+  if (k === 'g' || k === 'G') { e.preventDefault(); showGrid(); return; }
+  if (s.grid) return; // with every slide open, the keys below would move the show behind it
   if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); showStep(1); }
   else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); showStep(-1); }
   else if (k === 'Home') { e.preventDefault(); showGo(0); }
