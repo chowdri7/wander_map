@@ -268,7 +268,7 @@ html.labels .side-foot > .btn.danger{width:auto !important;padding:0 11px !impor
 /* The top bar: Undo, Redo, Theme, Settings, Shortcuts and Help (and Fit, and every More ⋯) are always symbols, with
    their tooltips; New always has its name; Edit | View take theirs with the switch (down to 901px wide, below which
    there is no room) */
-@media (min-width:901px){html.labels #modeSeg button{width:auto;min-width:0;padding:0 13px;font-size:12.5px;gap:6px}}
+@media (width > 900px){html.labels #modeSeg button{width:auto;min-width:0;padding:0 13px;font-size:12.5px;gap:6px}}
 /* an item's buttons beside its name */
 .insp-head > .head-acts{flex:none;display:flex;gap:4px;align-items:center}
 /* a long name keeps its words whole: when the buttons leave it too little room, they go on a line under it */
@@ -888,7 +888,7 @@ table.plans tbody tr.focus{background:var(--surface2);box-shadow:inset 2px 0 0 v
 :is(#graph,#axisSvg) .gflagtxt{font:700 10px var(--font);fill:var(--surface);text-anchor:middle;letter-spacing:.05em}
 .building :is(#graph,#axisSvg) .edge,.building :is(#graph,#axisSvg) .rowhead,.building :is(#graph,#axisSvg) .station{cursor:pointer}
 /* on narrow screens the panel would cover the timeline while you pick legs: share the width instead */
-@media (max-width:900px) and (min-width:701px){.building .main:not(.side-hidden) .maincol{padding-right:min(380px,92vw)}}
+@media (max-width:900px) and (width > 700px){.building .main:not(.side-hidden) .maincol{padding-right:min(380px,92vw)}}
 @media (prefers-reduced-motion:reduce){:is(#graph,#axisSvg) .gglow{animation:none;opacity:.25}.gn-dot{animation:none}}
 
 /* brighter transport and plan colours, still tuned to the paper background */
@@ -897,7 +897,7 @@ table.plans tbody tr.focus{background:var(--surface2);box-shadow:inset 2px 0 0 v
 :root[data-theme="dark"]{--frame:#0e0e0d;--s1:#62a8ff;--s2:#ff9b55;--s3:#3fd6a4;--s4:#ffcc3d;--s5:#ff7fb5;--s6:#93d95d;--s7:#ad95ff;--s8:#ff7b70;--s9:#8a857a}
 
 /* the app sits in a frame with the same small margin on all four sides: 1% of the window width */
-@media (min-width:701px){
+@media (width > 700px){
   body{padding:1vw;background:var(--frame)}
   .app{height:100%;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 32px rgba(0,0,0,.06)}
 }
@@ -1257,7 +1257,7 @@ table.itin tr.it-budget.over td{color:var(--bad)}
 .modeseg button{min-width:0;width:36px;padding:0;font-size:0;gap:0}
 .modeseg button::before{width:15px;height:15px}
 /* a much smaller frame around the page */
-@media (min-width:701px){body{padding:.35vw}}
+@media (width > 700px){body{padding:.35vw}}
 /* the budget chip on the plans bar */
 .dock-budget{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font:600 12.5px var(--font);cursor:pointer;white-space:nowrap}
 .dock-budget::before{width:14px;height:14px;color:var(--ink2)}
@@ -1544,7 +1544,7 @@ body.dock-dragging,body.dock-dragging *{cursor:ns-resize !important}
 /* css-a: New floating button is drawn on top of the Details panel at window widths 701-900px */
 /* when the details panel lies over the timeline (narrow windows), it covers the New button too,
    except while the tour is pointing at New */
-@media (max-width:900px) and (min-width:701px){.main:not(.side-hidden) .side{z-index:9}body:has(#tour) .main .side{z-index:6}}
+@media (max-width:900px) and (width > 700px){.main:not(.side-hidden) .side{z-index:9}body:has(#tour) .main .side{z-index:6}}
 /* css-a: Toast Undo button text disappears on hover (light and dark) */
 /* the Undo button on a message keeps its light text when pointed at */
 .toast .btn:hover:not(:disabled){background:color-mix(in srgb,var(--surface) 16%,transparent);border-color:color-mix(in srgb,var(--surface) 60%,transparent);color:var(--surface)}
@@ -1571,7 +1571,7 @@ body.dock-dragging,body.dock-dragging *{cursor:ns-resize !important}
 /* css-b: From 701px to 900px, making a plan cuts off the timeline tools and pushes the plans bar's  */
 /* making a plan on a narrow screen: the timeline and plans bars share the width beside the panel, so
    the timeline tools wrap under the title instead of being cut off, and Sort steps aside until the plan is saved */
-@media (max-width:900px) and (min-width:701px){
+@media (max-width:900px) and (width > 700px){
   .building .main:not(.side-hidden) .graph-card .card-head{flex-wrap:wrap}
   .building .main:not(.side-hidden) .ctools{flex-wrap:wrap;justify-content:flex-end}
   .building .main:not(.side-hidden) .zoomgrp #zoom{width:80px}
@@ -1607,7 +1607,7 @@ body.dock-dragging,body.dock-dragging *{cursor:ns-resize !important}
 @container (max-width:620px){.gsteps{grid-template-columns:1fr}}
 /* css-b: On a computer, the timeline notices and the status bar are inset 18px while the title, tab */
 /* on a computer the notices and the status line share the timeline card's 20px side margin */
-@media (min-width:701px){.graph-card .notice{margin-left:20px;margin-right:20px}.graph-card .now{padding-left:20px;padding-right:20px}}
+@media (width > 700px){.graph-card .notice{margin-left:20px;margin-right:20px}.graph-card .now{padding-left:20px;padding-right:20px}}
 /* css-b: On phones the empty-screen "Import plans" button is 32px tall, with padding meant for a ta */
 /* phones: the empty screen's Import button is as tall as the guide's buttons on a computer */
 .viewonly .phone-empty .btn{height:40px;padding:0 20px}
@@ -1627,9 +1627,9 @@ body.dock-dragging,body.dock-dragging *{cursor:ns-resize !important}
 /* ---------- audit fixes ---------- */
 /* js-ui: Tour step 'Add, and make plans' points at a New button hidden under the Details panel at 7 */
 /* during the tour New stays above the open details panel at 701-900px, so the ring on the 'Add, and make plans' step shows it */
-@media (max-width:900px) and (min-width:701px){body:has(#tour) .main:not(.side-hidden) .fabdock{z-index:8}}
+@media (max-width:900px) and (width > 700px){body:has(#tour) .main:not(.side-hidden) .fabdock{z-index:8}}
 /* text: At 701-900px the details panel now covers New during the tour step that points at New */
-@media (max-width:900px) and (min-width:701px){body:has(#tour) .main:not(.side-hidden) .fabdock{z-index:7}}
+@media (max-width:900px) and (width > 700px){body:has(#tour) .main:not(.side-hidden) .fabdock{z-index:7}}
 /* ================= motion: one smooth feel everywhere (both looks) ================= */
 :root{--ease:cubic-bezier(.22,.8,.24,1);--ease-out:cubic-bezier(.16,1,.3,1)}
 .btn,.icon-btn,.linkbtn,.vtab,.chip,.seg button,.modeseg button,.dock-toggle,.legbtn,.opt,.jn-go,.pp-leg,.stp,table.plans tbody tr,input,select,textarea,.switch span,.switch span::after,.tour-ring,.tour-card,.modeseg::before,.dock-split::after{transition-timing-function:var(--ease) !important}
@@ -1643,7 +1643,7 @@ body.dock-dragging,body.dock-dragging *{cursor:ns-resize !important}
 .modal:not([hidden]) .modal-card{animation:wmRise .26s var(--ease-out)}
 .toast:not([hidden]){animation:wmToast .24s var(--ease-out)}
 .notice:not([hidden]),.planbar:not([hidden]){animation:wmFade .22s ease}
-@media (min-width:701px){.side{animation:wmSide .26s var(--ease-out)}}
+@media (width > 700px){.side{animation:wmSide .26s var(--ease-out)}}
 .app{animation:wmFade .32s ease}
 @keyframes wmFade{from{opacity:0}}
 @keyframes wmPop{from{opacity:0;transform:translateY(-5px) scale(.985)}}
@@ -1685,7 +1685,7 @@ body.dock-dragging,body.dock-dragging *{cursor:ns-resize !important}
 .gwrap.swap{animation:wmFade .3s ease}
 /* the details panel floats over the right of the timeline and slides in and out: opening, closing or resizing it
    never changes the timeline's size, so the timeline is never redrawn for it and never left half drawn */
-@media (min-width:901px){
+@media (width > 900px){
   .main{position:relative;--side-wd:clamp(15vw,var(--side-w,min(25vw,460px)),25vw)}
   .side{position:absolute !important;top:0 !important;right:0;bottom:0;z-index:12;flex:none !important;
     width:var(--side-wd);min-width:0 !important;max-width:25vw !important;max-height:none !important;container:side / inline-size;animation:none !important;
@@ -1710,13 +1710,13 @@ body.dock-dragging,body.dock-dragging *{cursor:ns-resize !important}
 body.side-dragging{user-select:none;-webkit-user-select:none}
 body.side-dragging,body.side-dragging *{cursor:ew-resize !important}
 /* between 701px and 900px the panel slides in over the timeline, and out again */
-@media (min-width:701px) and (max-width:900px){
+@media (width > 700px) and (max-width:900px){
   .side{animation:none !important;transition:transform .32s var(--ease-out),opacity .24s ease,visibility 0s}
   .main.side-hidden .side{display:flex !important;transform:translateX(104%);opacity:0;visibility:hidden;transition:transform .32s var(--ease-out),opacity .2s ease,visibility 0s linear .32s}
 }
 /* the closed details panel waits just past the right edge: it is clipped there, so it never makes the page wider
    (a touch screen would zoom the whole app out to show it). Only sideways, and with a little room for focus rings. */
-@media (min-width:701px){.main{overflow-x:clip;overflow-clip-margin:8px}}
+@media (width > 700px){.main{overflow-x:clip;overflow-clip-margin:8px}}
 /* the plans panel fades as it opens and closes */
 .dock-body{opacity:0;transition:height .22s var(--ease-out),opacity .22s ease}
 .dock.open .dock-body{opacity:1}
@@ -1734,7 +1734,7 @@ body.side-dragging,body.side-dragging *{cursor:ew-resize !important}
 /* the place picture tile */
 /* rounder floating things */
 /* the closed details panel leaves no line behind */
-@media (min-width:901px){.main.side-hidden .side{border-width:0 !important}}
+@media (width > 900px){.main.side-hidden .side{border-width:0 !important}}
 /* the sky drawn below the chart shows in space that opens up while a panel moves (it adds no scrolling) */
 #graph,#pinSvg{overflow:visible}
 /* ================= the plans panel: a sheet that slides up over the timeline =================
@@ -1924,7 +1924,7 @@ body.dragging,body.dragging *{cursor:grabbing !important;-webkit-user-select:non
 .graph-ghost{animation:none !important}
 .pin-ghost{position:absolute;z-index:4;pointer-events:none}
 /* the timeline's title row keeps one height whatever the hint says (one line or two), so the timeline below never moves */
-@media (min-width:701px){.graph-card > .card-head{flex-wrap:nowrap !important;height:58px;min-height:58px;box-sizing:border-box;align-items:center !important;padding-top:8px !important;padding-bottom:8px !important}}
+@media (width > 700px){.graph-card > .card-head{flex-wrap:nowrap !important;height:58px;min-height:58px;box-sizing:border-box;align-items:center !important;padding-top:8px !important;padding-bottom:8px !important}}
 /* View mode: the plan being followed */
 .jn-follow{margin:2px 0 6px;font-size:12px;font-weight:600;color:var(--accent)}
 /* the trip menu beside the app's name */
@@ -2302,7 +2302,7 @@ html[data-look] body{background:var(--page);font-family:var(--font);letter-spaci
 html[data-look] .topbar::before{display:none}
 html[data-look] :is(.topbar h1,.card-head h2,.insp-head h2,.modal-head h2,.dock-title,.trip-btn b,.ac-month,.cal-title,.pp-day){font-family:var(--serif);font-weight:var(--head-w)}
 html[data-look] .brand-mark{border-radius:calc(var(--r-ctl) - 4px)}
-@media (min-width:701px){
+@media (width > 700px){
   html[data-look] body{padding:var(--gap)}
   html[data-look] .app{height:calc(100dvh - 2 * var(--gap));background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;gap:var(--gap)}
   html[data-look] .main{gap:var(--gap)}
@@ -2315,11 +2315,11 @@ html[data-look] :is(.topbar,.graph-card,.side,.maincol .card){background:var(--s
 html[data-look] .topbar{margin:0;border-bottom:0}
 /* when the header's buttons do not all fit beside the name, trip and New (a narrow window, or a long trip name),
    they move together to a row of their own on the right, instead of the last one dropping under the others */
-@media (min-width:701px){html[data-look] .topbar .toolbar{flex-wrap:nowrap;flex:1 0 auto}}
+@media (width > 700px){html[data-look] .topbar .toolbar{flex-wrap:nowrap;flex:1 0 auto}}
 html[data-look] .graph-scroll{background:var(--surface);border-top:0}
 html[data-look] .tb-sep{background:var(--axis)}
 /* the plans panel: one sheet anchored to the bottom that grows up over the timeline */
-@media (min-width:701px){
+@media (width > 700px){
   html[data-look] section.dock{height:46px;flex:none;overflow:visible !important;z-index:9;border:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important}
   html[data-look] .dock-sheet{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;border-radius:var(--r-panel);background:var(--surface);
     transition:right .32s var(--ease-out),box-shadow .28s var(--ease-out)}
@@ -2330,7 +2330,7 @@ html[data-look] .tb-sep{background:var(--axis)}
   html[data-look] .dock.resizing .dock-body{transition:none}
   html[data-look] .dock .dock-split{top:-5px}
 }
-@media (min-width:901px){
+@media (width > 900px){
   html[data-look] .main:not(.side-hidden) .dock-sheet{right:calc(var(--side-wd) + var(--gap)) !important}
   html[data-look] .main:not(.side-hidden) .graph-card :is(.vtabs-wrap,> .notice){margin-right:calc(var(--side-wd) + var(--gap))}
   html[data-look] .side-dragging .dock-sheet{transition:none !important}
@@ -2551,7 +2551,7 @@ html[data-look] .graph-card .zoomgrp{min-width:0}
 html[data-look] .graph-card .zoomgrp #zoom{flex:0 1 auto;min-width:48px}
 /* making a plan between 701px and 900px: the panel takes half the width, so the timeline's tools go under its title
    and the title row grows to hold them, rather than spilling over the plan tabs below */
-@media (max-width:900px) and (min-width:701px){
+@media (max-width:900px) and (width > 700px){
   html[data-look] .building .main:not(.side-hidden) .graph-card > .card-head{flex-wrap:wrap !important;height:auto;min-height:58px}
   html[data-look] .building .main:not(.side-hidden) .graph-card .ctools{flex:1 1 100%;margin-left:0}
 }
@@ -2559,6 +2559,20 @@ html[data-look] .graph-card .zoomgrp #zoom{flex:0 1 auto;min-width:48px}
 html[data-look] .mleg{border-radius:var(--r-lg)}
 html[data-look="soft"] .mleg{border-color:transparent;background:var(--surface2)}
 html[data-look="soft"] .mday{border-bottom:0;padding-bottom:0;font-weight:var(--head-w)}
+
+/* a sideways swipe on a slide's text changes the slide; the text still scrolls up and down */
+.sh-body,.sh-sum,.sh-fares,.sh-extras{touch-action:pan-y}
+/* the plans list over the tabs opens over the Plans sheet, and menus open over the tour's card */
+.vtabs-wrap:has(.menu.open){z-index:10}
+body:has(#tour) .menu.open > .menu-pop{z-index:65}
+/* keyboard focus shows as a ring in the accent colour, not only as a change of fill like hover */
+:is(#graph,#axisSvg,#pinSvg) .rowhead:focus-visible .rowhit{stroke:var(--accent);stroke-width:2}
+:is(#graph,#axisSvg) .badge:focus-visible rect,html[data-look="soft"] :is(#graph,#axisSvg) .badge:focus-visible rect{stroke:var(--accent);stroke-width:2.5}
+.menu-pop [role=menuitem]:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+/* the Arrange bar is centred on the part of the timeline the details panel leaves free */
+@media (width > 900px){.main:not(.side-hidden) .pickbar{left:calc((100% - var(--side-wd) - 8px) / 2);max-width:calc(100% - var(--side-wd) - 32px)}}
+/* a plan's row in the Plans panel, reached with Tab */
+table.plans tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -2673,7 +2687,7 @@ html[data-look="soft"] .mday{border-bottom:0;padding-bottom:0;font-weight:var(--
       <div class="dock-bar">
         <button class="dock-toggle" id="drawerTab" type="button" aria-expanded="false" aria-controls="drawerBody" title="Show or hide plans"><span class="chev" id="drawerArrow" aria-hidden="true"></span><span class="dock-title">Plans</span><span class="cnt" id="planCount"></span></button>
         <span class="spacer"></span>
-        <button class="dock-budget" id="budgetChip" type="button" data-ico="coin" title="Change the budget and currency in Settings">Set a budget</button>
+        <button class="dock-budget" id="budgetChip" type="button" data-ico="coin" data-keeptip title="Change the budget and currency in Settings">Set a budget</button>
         <span class="dock-sep"></span>
         <label class="dock-field"><span>Sort</span>
           <select id="sort">
@@ -2853,11 +2867,19 @@ let sideOpen = true;
 const VIEWQ = window.matchMedia ? matchMedia('(max-width: 700px)') : null;
 let viewOnly = !!(VIEWQ && VIEWQ.matches);
 let phoneKept = null; // work left open on a computer when its window became phone size: it comes back when the window widens
+// Work set aside when the window became phone size, with changes in it that are not saved
+function phoneKeptDirty() {
+  const pk = phoneKept;
+  return !!pk && !!((pk.draft && JSON.stringify(Object.assign({}, pk.draft.obj)) !== pk.draft.init) || (pk.edit && JSON.stringify(pk.edit.obj) !== pk.edit.init) || (pk.B && (pk.B.chosen.length || (pk.B.name || '').trim())));
+}
+function phoneKeptBlocks() { if (!phoneKeptDirty()) return false; toast('Widen the window to save or discard your unsaved changes first'); return true; }
 function applyViewOnly() {
   const was = viewOnly;
   viewOnly = !!(VIEWQ && VIEWQ.matches);
   document.body.classList.toggle('viewonly', viewOnly);
   if (viewOnly) {
+    // remarks being typed are kept, as leaving the box would keep them (phones only view)
+    const rm = $('#planRemarks'); if (rm && !was) rm.dispatchEvent(new Event('change'));
     if (!was && !TOUR) phoneKept = { sel, B, draft, edit, focusPlan, viewPlan };
     if (TOUR) endTour(); // phones have no tour: the sample is put away and your own plans come back
     closeSettings(); closeMenus(); // Settings and menus change things, and phones only view
@@ -2904,7 +2926,12 @@ function tw(s, font) { mctx.font = font; return mctx.measureText(s).width; }
 const TOUCH = window.matchMedia && matchMedia('(hover: none)').matches;
 // Scrolls jump instead of gliding when the system asks for reduced motion.
 function scrollMode() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
-function clip(s, font, w) { if (tw(s, font) <= w) return s; while (s.length > 1 && tw(s + '…', font) > w) s = s.slice(0, -1); return s + '…'; }
+function clip(s, font, w) {
+  if (tw(s, font) <= w) return s;
+  let lo = 1, hi = s.length - 1; // the longest start of it that fits with the dots, found by halves
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (tw(s.slice(0, m) + '…', font) <= w) lo = m; else hi = m - 1; }
+  return s.slice(0, lo) + '…';
+}
 function el(tag, attrs, parent) {
   const e = document.createElementNS(SVGNS, tag);
   if (attrs) for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
@@ -2978,7 +3005,10 @@ function fmtDur(ms) {
 const CURRENCIES = ['INR', 'USD', 'EUR', 'GBP', 'JPY', 'CNY', 'AUD', 'CAD', 'CHF', 'SGD', 'AED', 'HKD', 'NZD', 'SEK', 'NOK', 'DKK', 'ZAR', 'BRL', 'MXN', 'KRW', 'THB', 'MYR', 'IDR', 'PHP', 'SAR', 'TRY', 'PLN'];
 const DEFAULT_CURRENCY = 'INR';
 const moneyFmt = {};
+// Amounts are to the cent everywhere when any fare, extra cost or the budget has cents (CENTS, set by compute),
+// so the fares add up to the total by eye and a plan a few cents over its budget never says "₹0 over".
 function money(n) {
+  if (CENTS) return moneyCents(n);
   const c = (S && CURRENCIES.includes(S.currency)) ? S.currency : DEFAULT_CURRENCY;
   const f = moneyFmt[c] || (moneyFmt[c] = new Intl.NumberFormat(undefined, { style: 'currency', currency: c, maximumFractionDigits: 0, minimumFractionDigits: 0 }));
   return f.format(Math.round(+n || 0));
@@ -2991,7 +3021,8 @@ function moneyCents(n) {
 }
 function curSym() { try { const p = new Intl.NumberFormat(undefined, { style: 'currency', currency: CURRENCIES.includes(S.currency) ? S.currency : DEFAULT_CURRENCY }).formatToParts(0).find(x => x.type === 'currency'); return p ? p.value : S.currency; } catch (e) { return S.currency; } }
 function floorHour(t) { const d = new Date(t); d.setMinutes(0, 0, 0); return d.getTime(); }
-function roundTo(t, step) { return Math.round(t / step) * step; }
+// rounded on the local clock, so in a time zone such as India's (+5:30) an hour step still lands on the hour
+function roundTo(t, step) { const o = new Date(t).getTimezoneOffset() * MIN; return Math.round((t - o) / step) * step + o; }
 function normName(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
 function nodeName(id) { const n = S.nodes[id]; return n ? (n.name.trim() || 'Unnamed place') : '?'; }
 function planColor(p) { return p && Number.isInteger(p.cslot) && p.cslot >= 0 && p.cslot < 8 ? `var(--s${p.cslot + 1})` : 'var(--s9)'; }
@@ -3061,12 +3092,13 @@ function legProblems(l, self) {
   if (d == null) out.push({ f: 'dep', msg: 'Add when it leaves.', need: 'when it leaves' });
   if (a == null) out.push({ f: 'arr', msg: 'Add when it arrives.', need: 'when it arrives' });
   else if (d != null && a <= d) out.push({ f: 'arr', msg: 'It has to arrive after it leaves.', need: 'an arrival after it leaves' });
+  else if (d != null && a - d > LEG_MAX) out.push({ f: 'arr', msg: 'It takes more than a month. Check the dates.', need: 'an arrival within a month of leaving' });
   if (l.cost === '' || l.cost == null || !(+l.cost >= 0)) out.push({ f: 'cost', msg: 'Add the fare (0 if it is free).', need: 'the fare (0 if free)' });
   if (l.buf !== '' && l.buf != null && !(+l.buf >= 0)) out.push({ f: 'buf', msg: 'Use 0 or more minutes.', need: 'a buffer of 0 or more minutes' });
   // one journey, one leg: the same two places at the same times is the leg that already exists, shared by every plan
   if (self !== undefined && d != null && a != null && l.from && l.to) {
     const twin = Object.keys(S.legs).find(id => id !== self && S.legs[id].from === l.from && S.legs[id].to === l.to && ts(S.legs[id].dep) === d && ts(S.legs[id].arr) === a);
-    if (twin) out.push({ f: 'dep', msg: `This journey already exists: ${legLabel(twin)} at the same times. Change the times, or edit that leg instead.`, need: 'times no other leg between these places has' });
+    if (twin) out.push({ f: 'dep', msg: `This journey already exists: ${legLabel(twin)} at the same times. Change the times, or delete one of them.`, need: 'times no other leg between these places has', twin });
   }
   return out;
 }
@@ -3262,10 +3294,29 @@ function sortRows() {
   const idx = new Map(S.order.map((id, i) => [id, i]));
   S.order.sort((a, b) => ((first[a] ?? Infinity) - (first[b] ?? Infinity)) || (idx.get(a) - idx.get(b)));
 }
-function normalize(d) {
+// An id such as "constructor" or "__proto__" would read as part of every object, so in a file it gets a plain id instead.
+function safeId(x) { x = String(x); return x in Object.prototype ? 'x_' + x : x; }
+function safeIds(d) {
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return d;
+  const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o), list = a => Array.isArray(a) ? a.map(x => typeof x === 'string' ? safeId(x) : x) : a;
+  const rekey = (o, f) => { if (!isObj(o)) return o; const r = {}; for (const k of Object.keys(o)) r[safeId(k)] = f ? f(o[k]) : o[k]; return r; };
+  const ref = x => typeof x === 'string' ? safeId(x) : x;
+  return Object.assign({}, d, {
+    nodes: rekey(d.nodes), order: list(d.order),
+    legs: rekey(d.legs, l => isObj(l) ? Object.assign({}, l, { from: ref(l.from), to: ref(l.to) }) : l),
+    plans: rekey(d.plans, p => isObj(p) ? Object.assign({}, p, { legs: list(p.legs), pending: list(p.pending), waits: rekey(p.waits), start: ref(p.start), end: ref(p.end) }) : p),
+    planOrder: list(d.planOrder), picked: ref(d.picked), dropped: list(d.dropped),
+  });
+}
+// A time as a trip file writes it: the day and the time on one clock, with no time zone or offset (see TRIP_JSON.md)
+const LOCAL_DT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?$/;
+// cuts: when given, counts the texts that were too long and were cut to fit
+function normalize(d, cuts) {
   if (!d || typeof d !== 'object') return null;
   if (Array.isArray(d.roots)) return migrateTree(d);
   if (!d.nodes || !d.legs || typeof d.nodes !== 'object' || typeof d.legs !== 'object') return null;
+  d = safeIds(d);
+  const cut = (v, n) => { if (v.length > n) { if (cuts) cuts.n++; return v.slice(0, n); } return v; };
   const out = blank();
   out.budget = Math.max(0, num(d.budget) ?? 0);
   out.currency = CURRENCIES.includes(d.currency) ? d.currency : DEFAULT_CURRENCY;
@@ -3278,7 +3329,7 @@ function normalize(d) {
   out.seq = Math.max(1, num(d.seq) || 1);
   for (const id in d.nodes) {
     const n = d.nodes[id]; if (!n || typeof n !== 'object') continue;
-    out.nodes[id] = { id, name: String(n.name ?? ''), note: String(n.note ?? '') };
+    out.nodes[id] = { id, name: cut(String(n.name ?? ''), 80), note: String(n.note ?? '') }; // a name as long as the form allows
     const ls = cleanLinks(n.links, n.link); if (ls.length) out.nodes[id].links = ls;
     if (typeof n.img === 'string' && (/^data:image\/(png|jpeg|webp|gif);base64,/.test(n.img) || /^https?:\/\/\S+$/i.test(n.img))) out.nodes[id].img = n.img;
   }
@@ -3290,12 +3341,15 @@ function normalize(d) {
     for (const f in LEGF) {
       let v = l[f];
       if (f === 'cost' || f === 'buf') v = num(v) ?? '';
-      else if (f === 'dep' || f === 'arr') v = toLocal(ts(v)); // in the form's own date format, so an opened leg shows its times
-      else if (f === 'name') v = String(v ?? '').trim().slice(0, LEG_NAME_MAX);
+      // in the form's own date format, so an opened leg shows its times; a time with a zone or an offset, or a day
+      // with no time, is left out (the leg then asks for it) rather than moved to another hour
+      else if (f === 'dep' || f === 'arr') v = typeof v === 'string' && LOCAL_DT.test(v.trim()) ? toLocal(ts(v.trim())) : '';
+      else if (f === 'name') v = cut(String(v ?? '').trim(), LEG_NAME_MAX);
+      else if (f === 'mode') v = v == null ? '' : String(v); // a leg with no way of travelling, or one the planner does not know, asks for it
       else v = v == null ? LEGF[f] : String(v);
       o[f] = v;
     }
-    if (!MODE[o.mode]) o.mode = 'other';
+    if (!MODE[o.mode]) o.mode = '';
     const ls = cleanLinks(l.links, l.link); if (ls.length) o.links = ls;
     if (o.from && !out.nodes[o.from]) o.from = '';
     if (o.to && !out.nodes[o.to]) o.to = '';
@@ -3305,21 +3359,26 @@ function normalize(d) {
   for (const id in plans) {
     const p = plans[id]; if (!p || typeof p !== 'object') continue;
     const o = {
-      id, name: String(p.name ?? 'Plan'),
+      id, name: cut(String(p.name ?? ''), 80), // a plan with no name is listed to fix
       legs: (Array.isArray(p.legs) ? p.legs : []).map(String),
       extras: (Array.isArray(p.extras) ? p.extras : []).filter(x => x && typeof x === 'object').map(x => ({ label: String(x.label ?? ''), amount: num(x.amount) ?? '' })),
       waits: {}, pending: [], start: String(p.start ?? ''), end: String(p.end ?? ''), startT: String(p.startT ?? ''), endT: String(p.endT ?? ''),
     };
     if (Array.isArray(p.pending)) o.pending = p.pending.map(String);
-    if (p.waits && typeof p.waits === 'object') for (const k in p.waits) { const v = String(p.waits[k] ?? '').trim(); if (v) o.waits[k] = v.slice(0, 60); }
+    // a wait label belongs to a leg of this plan that is not its first (the wait before it)
+    if (p.waits && typeof p.waits === 'object') for (const k in p.waits) { const v = String(p.waits[k] ?? '').trim(); if (v && o.legs.indexOf(k) > 0) o.waits[k] = cut(v, 60); }
     if (Number.isInteger(p.cslot)) o.cslot = p.cslot;
-    if (typeof p.remarks === 'string' && p.remarks.trim()) o.remarks = p.remarks.trim().slice(0, 4000);
+    if (typeof p.remarks === 'string' && p.remarks.trim()) o.remarks = cut(p.remarks.trim(), 4000);
     out.plans[id] = o;
   }
   out.planOrder = (Array.isArray(d.planOrder) ? d.planOrder : []).map(String).filter((id, i, a) => out.plans[id] && a.indexOf(id) === i);
   for (const id in out.plans) if (!out.planOrder.includes(id)) out.planOrder.push(id);
   out.picked = typeof d.picked === 'string' && out.plans[d.picked] ? d.picked : null;
   if (Array.isArray(d.dropped)) out.dropped = d.dropped.map(String).filter((id, i, a) => !out.nodes[id] && a.indexOf(id) === i);
+  // every plan has its own colour from the start, as one made here does (a file's plans have none)
+  const taken = new Set();
+  out.planOrder.forEach(id => { const p = out.plans[id]; if (Number.isInteger(p.cslot) && p.cslot >= 0 && p.cslot < 8 && !taken.has(p.cslot)) taken.add(p.cslot); else delete p.cslot; });
+  out.planOrder.forEach(id => { const p = out.plans[id]; if (Number.isInteger(p.cslot)) return; for (let i = 0; i < 8; i++) if (!taken.has(i)) { p.cslot = i; taken.add(i); return; } });
   return out;
 }
 // Older saves were a tree of stops. Each place becomes one node, each stop-to-stop step a leg
@@ -3382,9 +3441,10 @@ function save() {
   if (!ok) {
     // The copies kept from before trips (and the planner's old name) are only read when there is no library yet.
     // There is one (the last save that worked), so they can go to make room.
-    try {
-      if (localStorage.getItem(LIBKEY)) { [STORE, OLD_STORE].forEach(k => localStorage.removeItem(k)); localStorage.setItem(LIBKEY, text); ok = true; }
-    } catch (e) { /* still full */ }
+    // With no library saved yet they are the only copy, so they are held here and put back if the library still does not fit.
+    const held = [STORE, OLD_STORE].map(k => [k, localStorage.getItem(k)]).filter(x => x[1] != null), first = !localStorage.getItem(LIBKEY);
+    try { held.forEach(([k]) => localStorage.removeItem(k)); localStorage.setItem(LIBKEY, text); ok = true; }
+    catch (e) { if (first) held.forEach(([k, v]) => { try { localStorage.setItem(k, v); } catch (e2) { /* the library in memory is still there */ } }); }
   }
   const was = saveWarned;
   saveWarned = !ok;
@@ -3400,7 +3460,7 @@ function loadSaved() {
 /* ---------- trips: each has its own legs, plans, budget and currency, and the saved places it uses ---------- */
 function tripId() { let id; do { id = 't' + Math.random().toString(36).slice(2, 9); } while (LIB && LIB.trips[id]); return id; }
 function cleanPlace(id, n) {
-  const o = { id, name: String(n.name ?? ''), note: String(n.note ?? '') };
+  const o = { id, name: String(n.name ?? '').slice(0, 80), note: String(n.note ?? '') }; // a name as long as the form allows
   const ls = cleanLinks(n.links, n.link); if (ls.length) o.links = ls;
   if (typeof n.img === 'string' && (/^data:image\/(png|jpeg|webp|gif);base64,/.test(n.img) || /^https?:\/\/\S+$/i.test(n.img))) o.img = n.img;
   return o;
@@ -3409,12 +3469,13 @@ function cleanPlace(id, n) {
 function readLib(d) {
   if (!d || typeof d !== 'object' || !d.trips || typeof d.trips !== 'object') return null;
   const lib = { v: 5, trips: {}, tripOrder: [], places: {} };
-  if (d.places && typeof d.places === 'object') for (const id in d.places) { const n = d.places[id]; if (n && typeof n === 'object') lib.places[id] = cleanPlace(id, n); }
-  for (const id in d.trips) {
-    const t = d.trips[id]; if (!t || typeof t !== 'object' || !t.data || typeof t.data !== 'object') continue;
-    lib.trips[id] = { id, name: String(t.name ?? '').trim().slice(0, 60) || 'Trip', data: t.data };
+  // ids such as "constructor" get plain ones, in the trips' own data too (safeIds)
+  if (d.places && typeof d.places === 'object') for (const k of Object.keys(d.places)) { const n = d.places[k], id = safeId(k); if (n && typeof n === 'object') lib.places[id] = cleanPlace(id, n); }
+  for (const k of Object.keys(d.trips)) {
+    const t = d.trips[k], id = safeId(k); if (!t || typeof t !== 'object' || !t.data || typeof t.data !== 'object' || Array.isArray(t.data)) continue;
+    lib.trips[id] = { id, name: String(t.name ?? '').trim().slice(0, 60) || 'Trip', data: safeIds(t.data) };
   }
-  lib.tripOrder = (Array.isArray(d.tripOrder) ? d.tripOrder : []).map(String).filter((id, i, a) => lib.trips[id] && a.indexOf(id) === i);
+  lib.tripOrder = (Array.isArray(d.tripOrder) ? d.tripOrder : []).map(safeId).filter((id, i, a) => hasKey(lib.trips, id) && a.indexOf(id) === i);
   for (const id in lib.trips) if (!lib.tripOrder.includes(id)) lib.tripOrder.push(id);
   if (!lib.tripOrder.length) return null;
   poolLib(lib, !(+d.v >= 5));
@@ -3425,6 +3486,12 @@ function readLib(d) {
 // saved place has gets the trip's name after it); a place that was in every trip stays in the trips whose legs or
 // plans use it, or, when no trip uses it yet, in each trip that showed it. A place a trip's legs or plans use is
 // always in that trip, and a place no longer saved leaves its list.
+// A plan's own first and last places count as used only while none of its legs are left: its legs say where it goes.
+function hasKey(o, k) { return !!o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k); }
+function planEnds(p, legs) {
+  if (!p || typeof p !== 'object' || (Array.isArray(p.legs) ? p.legs : []).some(x => hasKey(legs, String(x)))) return [];
+  return [String(p.start || ''), String(p.end || '')].filter(Boolean);
+}
 function poolLib(lib, old) {
   const shared = new Set(Object.keys(lib.places)), names = new Map();
   for (const id in lib.places) { const k = normName(lib.places[id].name); if (k && !names.has(k)) names.set(k, id); }
@@ -3432,7 +3499,7 @@ function poolLib(lib, old) {
   const ends = d => {
     const s = new Set();
     vals(d.legs).forEach(l => { if (l.from) s.add(String(l.from)); if (l.to) s.add(String(l.to)); });
-    vals(d.plans).forEach(p => { if (p.start) s.add(String(p.start)); if (p.end) s.add(String(p.end)); });
+    vals(d.plans).forEach(p => planEnds(p, d.legs).forEach(x => s.add(x)));
     return s;
   };
   const own = {}, uses = {}, anyUse = new Set();
@@ -3484,7 +3551,7 @@ function tripView(tid) {
   const d = Object.assign({}, t.data), nodes = {}, want = (Array.isArray(d.order) ? d.order : []).map(String);
   // a place its legs or plans use is always in it
   Object.values(d.legs && typeof d.legs === 'object' ? d.legs : {}).forEach(l => { if (l && typeof l === 'object') want.push(String(l.from || ''), String(l.to || '')); });
-  Object.values(d.plans && typeof d.plans === 'object' ? d.plans : {}).forEach(p => { if (p && typeof p === 'object') want.push(String(p.start || ''), String(p.end || '')); });
+  Object.values(d.plans && typeof d.plans === 'object' ? d.plans : {}).forEach(p => want.push(...planEnds(p, d.legs)));
   for (const id of want) if (LIB.places[id] && !nodes[id]) nodes[id] = Object.assign({}, LIB.places[id]);
   d.nodes = nodes; if (!d.legs || typeof d.legs !== 'object') d.legs = {};
   return normalize(JSON.parse(JSON.stringify(d))) || blank();
@@ -3493,6 +3560,12 @@ function tripView(tid) {
 // A place deleted here leaves your saved places (and so every trip); a place only taken out of this trip stays saved.
 function commitTrip() {
   if (!LIB || !LIB.trips[TRIP] || TOUR) return;
+  // a plan's first and last places follow its legs, so a place taken out of the trip does not come back with it
+  for (const pid in S.plans) {
+    const p = S.plans[pid], live = p.legs.filter(id => S.legs[id]);
+    if (live.length) { p.start = S.legs[live[0]].from; p.end = S.legs[live[live.length - 1]].to; }
+    else { if (p.start && !S.nodes[p.start]) p.start = ''; if (p.end && !S.nodes[p.end]) p.end = ''; }
+  }
   for (const id of S.dropped || []) if (!S.nodes[id]) delete LIB.places[id];
   for (const id in S.nodes) LIB.places[id] = cleanPlace(id, S.nodes[id]);
   const data = Object.assign({}, S, { nodes: {} }); delete data.dropped;
@@ -3508,7 +3581,7 @@ function tripsUsing(id) {
   for (const tid of LIB.tripOrder) {
     if (tid === TRIP) continue;
     const d = LIB.trips[tid].data, legs = d.legs || {}, plans = d.plans || {};
-    if (Object.values(legs).some(l => l && (l.from === id || l.to === id)) || Object.values(plans).some(q => q && (q.start === id || q.end === id))) out.push(LIB.trips[tid].name);
+    if (Object.values(legs).some(l => l && (l.from === id || l.to === id)) || Object.values(plans).some(q => planEnds(q, legs).includes(id))) out.push(LIB.trips[tid].name);
   }
   return out;
 }
@@ -3525,6 +3598,8 @@ function openTrip(id, quiet) {
   undoStack.length = 0; redoStack.length = 0;
   for (const k in navBack) delete navBack[k]; for (const k in navFwd) delete navFwd[k]; navOpen.clear();
   sel = null; edit = null; draft = null; B = null; viewPlan = null; focusPlan = null; hoverPlan = null; hoverLeg = null; renaming = null; scrubT = null; pinned = false; phoneKept = null;
+  pickLegs.clear(); pickNodes.clear(); if (arranging) setArrange(false, true); // nothing picked in one trip carries into another
+  if (SHOW) closeShow(); // a show of the trip that was open ends with it
   syncTripName(); renderAll(); syncSettings();
   $('#graphScroll').scrollTo({ left: 0, top: 0 });
   if (!quiet) toast(`Opened ${tripName(id)}`);
@@ -3534,7 +3609,7 @@ function switchTrip(id) {
   if (!LIB.trips[id] || id === TRIP) return;
   if (TOUR) { toast('Go back to your own plans first'); return; }
   if (B) { toast('Finish or cancel the plan first'); return; }
-  if (!canLeave()) return;
+  if (!canLeave() || phoneKeptBlocks()) return;
   save();
   openTrip(id);
 }
@@ -3599,6 +3674,7 @@ function tripDialog(mode) {
         h('div', { class: 'trip-btns' }, btn('Cancel', close), btn(mode === 'new' ? 'Create trip' : 'Save', go, 'primary'))));
     setTimeout(() => { i.focus(); i.select(); }, 20);
   }
+  dlg._opener = document.activeElement; // where the focus goes back to when Esc closes it
   document.body.append(dlg); document.body.classList.add('modal-open');
   if (mode === 'delete') setTimeout(() => { const b = dlg.querySelector('.trip-btns .btn'); if (b) b.focus(); }, 20);
 }
@@ -3616,11 +3692,14 @@ function mergeOrder(first, mine) {
 function mergeLib(cur, inc) {
   const lib = JSON.parse(JSON.stringify(cur)), n = { trips: 0, added: 0, updated: 0, kept: 0 };
   // a saved place in the file takes the file's version; one with the name of another of yours is that place
+  // first the places both have, so a name the file changed is the name looked up (its old name is free again)
   const byName = {}, map = {}, places = JSON.parse(JSON.stringify(inc.places || {}));
+  for (const id in places) if (lib.places[id]) lib.places[id] = places[id];
   for (const id in lib.places) { const k = normName(lib.places[id].name); if (k) byName[k] = id; }
   for (const id in places) {
+    if (lib.places[id] === places[id]) continue;
     const k = normName(places[id].name), g = k && byName[k];
-    if (!lib.places[id] && g && g !== id) { map[id] = g; continue; }
+    if (g && g !== id) { map[id] = g; continue; }
     lib.places[id] = places[id]; if (k) byName[k] = id;
   }
   const re = x => map[x] || x;
@@ -3661,10 +3740,26 @@ function importChoice(inc, file, pick) {
       opt('Add to mine', 'Everything you have stays, plan copies you made since included. What the file has is added, and anything in both takes the file’s version.', 'primary', 'add'),
       opt('Replace mine', 'Everything here becomes what is in the file. What you made after exporting it is gone, until you choose Undo.', 'danger', 'replace'),
       h('div', { class: 'trip-btns' }, btn('Cancel', () => closeTripDlg()))));
+  dlg._opener = document.activeElement; // where the focus goes back to when Esc closes it
   document.body.append(dlg); document.body.classList.add('modal-open');
   setTimeout(() => { const b = dlg.querySelector('.imp-opt'); if (b) b.focus(); }, 20);
 }
-function closeTripDlg() { const d = $('#tripDlg'); if (d) d.remove(); if ($('#settings').hidden) document.body.classList.remove('modal-open'); }
+// refocus: closing with Esc puts the focus back where it was when the dialog opened
+function closeTripDlg(refocus) {
+  const d = $('#tripDlg'); if (d) d.remove();
+  if ($('#settings').hidden) document.body.classList.remove('modal-open');
+  if (refocus && d && d._opener && d._opener.isConnected && d._opener.focus) d._opener.focus({ preventScroll: true });
+}
+// Tab and Shift+Tab go round inside an open dialog and never reach the page behind it
+function trapTab(box, e) {
+  const f = [...box.querySelectorAll('button, input, select, textarea, a[href], [tabindex]')].filter(x => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length);
+  const a = document.activeElement;
+  if (!f.length) { e.preventDefault(); return; }
+  const first = f[0], last = f[f.length - 1];
+  if (!box.contains(a)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+  else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+}
 function newTrip(name, places) {
   save();
   const id = tripId(), d = blank();
@@ -3684,8 +3779,10 @@ function duplicateTrip() {
   if (!canLeave()) return;
   save();
   const src = LIB.trips[TRIP], d = JSON.parse(JSON.stringify(src.data));
-  let name = `${src.name} (copy)`, k = 2;
-  while (tripNameError(name)) name = `${src.name} (copy ${k++})`;
+  // the whole name fits the 60 characters every trip name has, so it is still its own name after a reload
+  const fit = sfx => `${src.name.slice(0, 60 - sfx.length).trim()}${sfx}`;
+  let name = fit(' (copy)'), k = 2;
+  while (tripNameError(name)) name = fit(` (copy ${k++})`);
   const id = tripId();
   LIB.trips[id] = { id, name, data: d };
   LIB.tripOrder.splice(LIB.tripOrder.indexOf(TRIP) + 1, 0, id);
@@ -3757,34 +3854,55 @@ function savedDialog() {
     h('button', { class: 'icon-btn', type: 'button', title: 'Close', 'aria-label': 'Close', text: '×', onclick: close })),
     h('div', { class: 'modal-body trip-body' }, pick.el, err,
       h('div', { class: 'trip-btns' }, btn('Cancel', close), btn('Add to trip', go, 'primary'))));
+  dlg._opener = document.activeElement; // where the focus goes back to when Esc closes it
   document.body.append(dlg); document.body.classList.add('modal-open');
   setTimeout(() => { const f = dlg.querySelector('.pick-find, .pick-row input'); if (f) f.focus(); }, 20);
 }
 // Undo and redo keep whole copies of the plans. Any new change clears what could be redone.
 function pushUndo(snap) { undoStack.push(snap); if (undoStack.length > 80) undoStack.shift(); redoStack.length = 0; }
+// A copy for Undo and Redo also lists the saved places there were then (_lib), so undoing a new place takes it out
+// of your saved places too, not only out of this trip.
+function snapshot() { return JSON.stringify(Object.assign({}, S, { _lib: LIB && !TOUR ? Object.keys(LIB.places) : null })); }
 // A new change also takes the Undo off any message still showing, since it would now undo this change instead.
-function checkpoint() { pushUndo(JSON.stringify(S)); const ub = $('#toast button'); if (ub) ub.remove(); }
+function checkpoint() { pushUndo(snapshot()); const ub = $('#toast button'); if (ub) ub.remove(); }
+// What Undo and Redo leave as it is: how the timeline and the list are shown (the day, the zoom, the order of the
+// plans), and the example's notice once it is put away. The budget has Undo steps of its own.
+function fromSnapshot(text, undoing) {
+  const raw = JSON.parse(text), next = normalize(raw) || blank();
+  next.day = S.day; next.pph = S.pph; next.sort = S.sort; next.example = !!(S.example && next.example);
+  // a place made since that copy (not one of your saved places then) leaves your saved places with it
+  if (undoing && Array.isArray(raw._lib)) {
+    const had = new Set(raw._lib);
+    for (const id in S.nodes) if (!next.nodes[id] && !had.has(id) && !next.dropped.includes(id)) next.dropped.push(id);
+  }
+  return next;
+}
 function undo() {
   const s = undoStack.pop(); if (!s) return;
   const ub = $('#toast button'); if (ub) ub.remove(); // the message's Undo would now undo a different change
-  redoStack.push(JSON.stringify(S));
-  S = normalize(JSON.parse(s)) || blank();
+  redoStack.push(snapshot());
+  S = fromSnapshot(s, true);
   if (edit && !editDirty()) edit = null; else rebaseEdit();
   renderAll();
 }
 function redo() {
   const s = redoStack.pop(); if (!s) return;
   const ub = $('#toast button'); if (ub) ub.remove(); // the message's Undo would now undo a different change
-  undoStack.push(JSON.stringify(S));
-  S = normalize(JSON.parse(s)) || blank();
+  undoStack.push(snapshot());
+  S = fromSnapshot(s, false);
   if (edit && !editDirty()) edit = null; else rebaseEdit();
   renderAll();
 }
 
 /* ---------- example ---------- */
 /* ---------- compute ---------- */
+const LEG_MAX = 31 * 24 * H, FAR = 366 * 24 * H; // the longest a leg may take; how far from the rest of the trip a leg may be
+let CENTS = false;
+// how far a cost is over the budget, to the cent (0 is right on it, below 0 is under it)
+function budgetDiff(cost, budget) { return Math.round((cost - budget) * 100) / 100; }
 function compute() {
   T = {}; hasTime = false; LEGPLANS = {};
+  CENTS = hasCents(S.budget) || Object.values(S.legs).some(l => hasCents(l.cost)) || Object.values(S.plans).some(p => p.extras.some(x => hasCents(x.amount)));
   for (const id in S.legs) {
     const l = S.legs[id];
     const d = ts(l.dep), a = ts(l.arr);
@@ -3797,6 +3915,26 @@ function compute() {
     const problems = legProblems(l), timed = d != null && a != null && a > d;
     T[id] = { dep: d, arrSched: a, buf, arr: a != null ? a + buf : null, noDep, noArr, timed, ok, warn, problems, complete: !problems.length };
     if (ok && timed) hasTime = true;
+  }
+  // the same journey twice (as a file can have it): both are listed to fix, as saving one never allows
+  const seen = Object.create(null);
+  for (const id in S.legs) {
+    const l = S.legs[id], t = T[id]; if (t.dep == null || t.arr == null || !l.from || !l.to) continue;
+    const k = `${l.from}|${l.to}|${t.dep}|${t.arrSched}`;
+    if (k in seen) [seen[k], id].forEach((x, i) => { const tw = i ? seen[k] : id; if (!T[x].problems.some(q => q.twin)) { T[x].problems.push({ f: 'dep', msg: `This journey already exists: ${legLabel(tw)} at the same times. Change the times, or delete one of them.`, need: 'times no other leg between these places has', twin: tw }); T[x].complete = false; } });
+    else seen[k] = id;
+  }
+  // a leg dated far from the rest of the trip (a year typed wrong, say) is listed to fix and left off the timeline,
+  // which would otherwise run for years
+  const deps = Object.keys(T).filter(id => T[id].ok && T[id].timed).map(id => T[id].dep).sort((a, b) => a - b);
+  if (deps.length) {
+    const mid = deps[(deps.length - 1) >> 1];
+    for (const id in T) {
+      const t = T[id]; if (!t.timed || (Math.abs(t.dep - mid) <= FAR && Math.abs(t.arr - mid) <= FAR)) continue;
+      t.timed = false; t.far = true; t.complete = false;
+      t.problems.push({ f: 'dep', msg: 'It is more than a year from the rest of the trip. Check the dates.', need: 'dates near the rest of the trip' });
+    }
+    hasTime = Object.keys(T).some(id => T[id].ok && T[id].timed);
   }
   S.planOrder.forEach(pid => S.plans[pid].legs.forEach(l => {
     if (!S.legs[l]) return;
@@ -4010,13 +4148,17 @@ function renderGraph() {
   const rowY = {};
   let y = LAY.top + 14 + (timeOn ? LAY.sky : 0);
   const rows = order.map(id => { const r = { id, top: y, y: y + 50, bot: y + LAY.rowH }; y = r.bot; rowY[id] = r.y; return r; });
-  let X = null, tmin = 0, tmax = 0, pph = 0, width = left + 420;
+  let X = null, tmin = 0, tmax = 0, pph = 0, width = left + 420, spanEnd = null;
   if (timeOn) {
-    let lo = Infinity, hi = -Infinity;
+    let lo = Infinity, hi = -Infinity, endAt = -Infinity; // endAt: the last moment shown, for the corner's count of days
     for (const id of legIds) { const t = T[id]; if (!t.timed) continue; /* only legs that are drawn set the span */ for (const v of [t.dep, t.arr]) if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }
-    const pd = dayMs(S.day); if (pd != null) { lo = Math.min(lo, pd); hi = Math.max(hi, pd + 24 * H); }
-    if (draft && draft.k === 'leg') { const da = ts(draft.obj.arr); for (const v of [ts(draft.obj.dep), da, da != null ? da + Math.max(0, +draft.obj.buf || 0) * MIN : null]) if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
-    if (lo === Infinity) { lo = todayMs(); hi = lo + 24 * H; } // nothing timed yet: today
+    endAt = hi;
+    // the chosen day and a new leg's times widen it, but never by years (a year typed wrong, say)
+    const near = v => lo === Infinity || (v >= lo - FAR && v <= hi + FAR);
+    const pd = dayMs(S.day); if (pd != null && near(pd)) { lo = Math.min(lo, pd); hi = Math.max(hi, pd + 24 * H); endAt = Math.max(endAt, pd + 24 * H - 1); }
+    if (draft && draft.k === 'leg') { const da = ts(draft.obj.arr); for (const v of [ts(draft.obj.dep), da, da != null ? da + Math.max(0, +draft.obj.buf || 0) * MIN : null]) if (v != null && near(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); endAt = Math.max(endAt, v); } }
+    if (lo === Infinity) { lo = todayMs(); hi = lo + 24 * H; endAt = hi - 1; } // nothing timed yet: today
+    spanEnd = endAt;
     tmin = floorHour(lo) - H; tmax = floorHour(hi) + 2 * H;
     // auto-fit keeps a smaller margin after the last hour, just room for the end labels, so the timeline fills the frame
     // after the last hour there is room for the widest plan tag that can end there
@@ -4056,7 +4198,7 @@ function renderGraph() {
   Object.assign(corner.style, { width: `${pw}px`, height: `${hh}px`, marginBottom: `-${hh}px`, display: hh ? '' : 'none' });
   // the corner over the place names says when the timeline is: its month and year, and the days it spans
   if (hh) {
-    const a = new Date(tmin + H), b = new Date(tEnd - 2 * H), d0 = new Date(a), d1 = new Date(b); // the legs' days, not the sky drawn after them
+    const a = new Date(tmin + H), b = new Date(spanEnd != null ? Math.max(tmin + H, spanEnd) : tEnd - 2 * H), d0 = new Date(a), d1 = new Date(b); // the legs' days, not the sky drawn after them
     d0.setHours(0, 0, 0, 0); d1.setHours(0, 0, 0, 0);
     const days = Math.round((d1 - d0) / (24 * H)) + 1, ya = a.getFullYear(), yb = b.getFullYear();
     // the month in full when it fits beside the names, else short
@@ -4563,26 +4705,27 @@ function jnRow(x, mark, sub, onGo) {
 }
 // The ways on from a point, as a tree you can unfold branch by branch. `next` gives a leg's ways on,
 // `go` is called with the leg and the chain of legs that leads to it (the first item is the root).
-function branchTree(ids, parentArr, depth, path, next, go) {
+// chain: the legs that lead here, as a list (an id may have any character in it, even the ">" in the key)
+function branchTree(ids, parentArr, depth, path, next, go, chain) {
   const box = h('div', { class: 'jn-branches' + (depth ? ' sub' : '') }), cap = depth ? 5 : 9; // nine numbered ways on, matching keys 1-9 and the numbers on the timeline
   ids.slice(0, cap).forEach((x, k) => {
-    const kids = depth < 5 ? next(x) : [], key = `${path}>${x}`;
+    const kids = depth < 5 ? next(x) : [], key = `${path}>${x}`, ch = (chain || [path]).concat(x);
     const mark = depth ? h('span', { class: 'jn-dot', 'aria-hidden': 'true' }) : ids.length > 1 ? h('span', { class: 'jn-num', text: String(k + 1) }) : h('span', { class: 'jn-dot next', 'aria-hidden': 'true' });
     const sub = `${shortDT(T[x].dep)} → ${shortDT(T[x].arrSched)}${parentArr != null ? ` · after ${fmtDur(T[x].dep - parentArr)}` : ''}`;
-    const r = h('div', { class: 'jn-row' }, jnRow(x, mark, sub, () => go(x, key.split('>'))));
+    const r = h('div', { class: 'jn-row' }, jnRow(x, mark, sub, () => go(x, ch)));
     let subBox = null;
     if (kids.length) {
       const tg = h('button', { type: 'button', class: 'jn-unfold', 'aria-expanded': String(navOpen.has(key)), title: `${kids.length} way${kids.length > 1 ? 's go' : ' goes'} on from ${nodeName(S.legs[x].to)}` }, h('span', { class: 'chev', 'aria-hidden': 'true' }), String(kids.length));
       tg.addEventListener('click', () => {
         const open = tg.getAttribute('aria-expanded') !== 'true';
         tg.setAttribute('aria-expanded', String(open));
-        if (open) { navOpen.add(key); subBox = branchTree(kids, T[x].arr, depth + 1, key, next, go); r.after(subBox); } else { navOpen.delete(key); if (subBox) subBox.remove(); subBox = null; }
+        if (open) { navOpen.add(key); subBox = branchTree(kids, T[x].arr, depth + 1, key, next, go, ch); r.after(subBox); } else { navOpen.delete(key); if (subBox) subBox.remove(); subBox = null; }
       });
       r.append(tg);
     } else if (depth >= 5 && next(x).length) r.append(h('span', { class: 'jn-end', title: `More legs go on from ${nodeName(S.legs[x].to)}`, text: 'more' })); // the tree stops unfolding here, but the journey goes on
     else r.append(h('span', { class: 'jn-end', title: `Nothing goes on from ${nodeName(S.legs[x].to)}`, text: 'end' }));
     box.append(r);
-    if (kids.length && navOpen.has(key)) { subBox = branchTree(kids, T[x].arr, depth + 1, key, next, go); box.append(subBox); }
+    if (kids.length && navOpen.has(key)) { subBox = branchTree(kids, T[x].arr, depth + 1, key, next, go, ch); box.append(subBox); }
   });
   if (ids.length > cap) box.append(h('p', { class: 'jn-more-note', text: `and ${ids.length - cap} more` }));
   return box;
@@ -4595,7 +4738,7 @@ function journeyCard(l) {
   card.append(h('div', { class: 'jn-head' }, h('h4', { text: 'Journey' }),
     icoBtn('Previous', navPrev, 'small', 'prev', pv.length ? 'The leg before this one (←)' : 'No leg comes before this one', !pv.length),
     icoBtn('Next', navNext, 'small ico-after', 'next', nx.length ? 'The leg after this one (→)' : 'No leg goes on from here', !nx.length)));
-  if (!t || !t.timed) { card.append(h('p', { class: 'hint', text: 'Add both times to see which legs connect to this one.' })); return card; }
+  if (!t || !t.timed) { card.append(h('p', { class: 'hint', text: t && t.far ? 'Its dates are far from the rest of the trip, so it is not on the timeline.' : 'Add both times to see which legs connect to this one.' })); return card; }
   if (!canEdit()) { const fp = (viewPlan && PLBY[viewPlan]) || followPlan(id); card.append(h('p', { class: 'jn-follow', text: fp ? `Following ${fp.name}` : 'This leg is in no saved plan, so there is nothing to follow.' })); }
   const prev = h('div', { class: 'jn-sect jn-prev' }, h('p', { class: 'jn-lab', text: pv.length > 1 ? `Can come from · ${pv.length} legs` : pv.length ? 'Comes from' : 'Starts here: no leg arrives before it' }));
   pv.slice(0, 6).forEach(x => prev.append(h('div', { class: 'jn-row' }, jnRow(x, h('span', { class: 'jn-dot' + (navBack[id] === x ? ' came' : ''), 'aria-hidden': 'true' }),
@@ -4706,7 +4849,9 @@ function renderTip() {
   if (left + w > sc.scrollLeft + vw - 10) left = x - 16 - w;
   left = Math.max(sc.scrollLeft + pinW() + 10, Math.min(sc.scrollLeft + vw - w - 10, left));
   let top = (scrubY != null ? scrubY : sc.scrollTop + LAY.top + 40) + 16;
-  top = Math.max(sc.scrollTop + LAY.top + 14, Math.min(sc.scrollTop + sc.clientHeight - hh - 10, top));
+  const vh = frameVisibleH(sc); // the plans sheet floats over the bottom of the timeline
+  if (top + hh > sc.scrollTop + vh - 10 && scrubY != null) top = scrubY - 16 - hh; // no room below the pointer: above it
+  top = Math.max(sc.scrollTop + LAY.top + 14, Math.min(sc.scrollTop + vh - hh - 10, top));
   tip.style.left = Math.round(left) + 'px';
   tip.style.top = Math.round(top) + 'px';
 }
@@ -4786,10 +4931,10 @@ function setFoot(primary, more, danger) {
 // How a cost sits against the budget per head: a short bar and what is left, or how far over.
 function budgetMeter(cost, budget) {
   if (!(budget > 0)) return null;
-  const over = cost > budget, pct = Math.min(100, Math.max(0, cost / budget * 100));
+  const d = budgetDiff(cost, budget), over = d > 0, pct = Math.min(100, Math.max(0, cost / budget * 100));
   return h('span', { class: 'bmeter' + (over ? ' over' : ''), title: `${money(cost)} of ${money(budget)} (${Math.round(cost / budget * 100)}%)` },
     h('span', { class: 'bm-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${pct.toFixed(1)}%` })),
-    h('span', { class: 'bm-txt', text: over ? `${money(cost - budget)} over budget` : `${money(budget - cost)} left` }));
+    h('span', { class: 'bm-txt', text: !d ? 'Right on budget' : over ? `${money(d)} over budget` : `${money(-d)} left` }));
 }
 // the buttons beside an item's name: its main action as an icon, then More for everything else (Delete last, set apart)
 function headActs(primary, items) {
@@ -4853,7 +4998,7 @@ function legList(title, ids, side) {
       onmouseleave: () => { hoverLeg = null; applyHighlight(); },
     }, h('span', { class: 'key', style: `--c:${legColor(id)}` }),
       h('span', null, h('b', { text: `${side === 'to' ? '→ ' : '← '}${l[side] ? nodeName(l[side]) : 'not set'}` }), ` · ${(MODE[l.mode] || MODE.other).tag}`, h('br'),
-        h('span', { class: 'muted', text: (t.timed ? `${shortDT(t.dep)} → ${shortDT(t.arrSched)}` : 'no times yet') + (l.cost !== '' ? ' · ' + money(l.cost) : '') })))));
+        h('span', { class: 'muted', text: (t.timed || t.far ? `${shortDT(t.dep)} → ${shortDT(t.arrSched)}` : 'no times yet') + (l.cost !== '' ? ' · ' + money(l.cost) : '') })))));
   });
   s.append(ul);
   return s;
@@ -4868,8 +5013,8 @@ function nodeInspector(box, n) {
     { label: 'Make a plan from here', sub: 'Start a plan at this place', ico: 'plan', run: () => startBuilder(null, n.id) },
     { label: pinOn() ? 'Unpin the place names' : 'Pin the place names', sub: pinOn() ? 'Let them scroll with the timeline' : 'Keep them in view when you scroll sideways', ico: 'pin', run: togglePin },
     S.order.length > 1 ? '-' : null,
-    S.order.length > 1 ? { label: 'Move row up', ico: 'up', disabled: i === 0, run: () => moveRow(n.id, -1) } : null,
-    S.order.length > 1 ? { label: 'Move row down', ico: 'down', disabled: i === S.order.length - 1, run: () => moveRow(n.id, 1) } : null,
+    S.order.length > 1 ? { label: 'Move row up', ico: 'up', disabled: !rowStep(n.id, -1), run: () => moveRow(n.id, -1) } : null,
+    S.order.length > 1 ? { label: 'Move row down', ico: 'down', disabled: !rowStep(n.id, 1), run: () => moveRow(n.id, 1) } : null,
     '-',
     { label: 'Remove from this trip', sub: `It stays saved${cnt ? `; ${cnt > 1 ? `its ${cnt} legs here go` : 'its leg here goes'}` : ''} (Del)`, ico: 'minus', run: () => removeFromTrip(n.id) },
     { label: 'Delete place', sub: `From every trip${cnt ? `, with its ${cnt} leg${cnt > 1 ? 's' : ''} here` : ''}. You can undo it`, ico: 'trash', danger: true, run: () => delNode(n.id) },
@@ -4891,7 +5036,7 @@ function placeFields(box, o) {
 }
 function waitInspector(box, p, legId) {
   const w = waitInfo(p, legId), pi = PLBY[p.id], ed = editFor('wait', legId, p.id);
-  box.append(inspHead('Waiting time', pi ? pi.color : 'var(--ink)', null, headActs(headBtn('Show plan', () => { sel = null; edit = null; setView(p.id); }, 'eye', `Show “${p.name}” on the timeline`), [
+  box.append(inspHead('Waiting time', pi ? pi.color : 'var(--ink)', null, headActs(headBtn('Show plan', () => { if (!canLeave()) return; sel = null; setView(p.id); }, 'eye', `Show “${p.name}” on the timeline`), [
     { id: 'waitReset', label: 'Use the default label', sub: `Back to “${w.auto}”`, ico: 'undo', disabled: !w.custom, run: () => { const f = $('#fWait'); if (f) { f.value = ''; ed.obj.label = ''; syncEditFoot(); f.focus(); } } },
   ])));
   const i = h('input', { type: 'text', id: 'fWait', 'data-wait-label': legId, maxlength: '60', placeholder: w.auto, autocomplete: 'off' });
@@ -5034,8 +5179,9 @@ function legFields(box, o, isDraft) {
         row.hidden = true; if (sl) { sl.value = sl.dataset.prev || ''; sl.focus(); }
       }, 'small')));
   const sel_ = h('select', { 'data-f': 'mode' });
+  if (!MODE[o.mode]) sel_.append(h('option', { value: '', text: 'Choose…', disabled: true })); // a file's leg with no known way of travelling
   MODES.forEach(([k, label]) => sel_.append(h('option', { value: k, text: label })));
-  sel_.value = o.mode;
+  sel_.value = MODE[o.mode] ? o.mode : '';
   const nameIn = input(o, 'name', 'text', { placeholder: LEG_NAME_EG[o.mode] || LEG_NAME_EG.other, maxlength: String(LEG_NAME_MAX), autocomplete: 'off' });
   sel_.addEventListener('change', () => { nameIn.placeholder = LEG_NAME_EG[sel_.value] || LEG_NAME_EG.other; }); // the example follows the way you travel
   const how = fgroup('Transport',
@@ -5090,7 +5236,8 @@ function placePick() {
 }
 function openPick(pop, anchor, btn) {
   closePick();
-  pop.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePick(true); } });
+  // keys pressed in the picker stay with it, so Backspace or an arrow never deletes or moves what is open behind it
+  pop.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePick(true); } else if (!e.ctrlKey && !e.metaKey) e.stopPropagation(); });
   document.body.append(pop);
   PICK = { pop, anchor, btn };
   if (btn) btn.setAttribute('aria-expanded', 'true');
@@ -5099,8 +5246,8 @@ function openPick(pop, anchor, btn) {
 // A month of days: the one in the field is filled, today is ringed. Arrows move a day or a week, Page Up and
 // Page Down a month, Enter picks, Esc closes.
 function calendarPop(cur, start, onPick) {
-  const today = isoDay(new Date(todayMs()));
-  let focus = cur || start || today, view = focus.slice(0, 7);
+  const today = isoDay(new Date(todayMs())), isDay = x => /^\d{4}-\d{2}-\d{2}$/.test(x || '');
+  let focus = [cur, start, today].find(isDay), view = focus.slice(0, 7);
   const pop = h('div', { class: 'pickpop calpop', role: 'dialog', 'aria-label': 'Choose a day' });
   const title = h('b', { class: 'cal-title', 'aria-live': 'polite' });
   const grid = h('div', { class: 'cal-grid', role: 'grid' });
@@ -5125,7 +5272,11 @@ function calendarPop(cur, start, onPick) {
     if (!step && e.key !== 'PageUp' && e.key !== 'PageDown') return;
     e.preventDefault();
     const d = new Date(b.dataset.iso + 'T00:00');
-    if (step) d.setDate(d.getDate() + step); else d.setMonth(d.getMonth() + (e.key === 'PageUp' ? -1 : 1));
+    if (step) d.setDate(d.getDate() + step);
+    else { // a month on, the same day or the month's last (31 January goes to 28 or 29 February, not into March)
+      const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + (e.key === 'PageUp' ? -1 : 1));
+      d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+    }
     focus = isoDay(d); view = focus.slice(0, 7); draw(true);
   });
   pop.append(
@@ -5203,10 +5354,12 @@ function dateBox(iso, attrs, onPick) {
 }
 // a leg's leave or arrive time: the day as dd/mm/yyyy, then the time
 function dtField(o, f, id) {
-  const v = String(o[f] || '');
-  const db = dateBox(v.slice(0, 10), { 'data-f': f, 'data-dt': '1', id, required: true, 'aria-label': f === 'dep' ? 'Leaves on, dd/mm/yyyy' : 'Arrives on, dd/mm/yyyy' });
+  // half filled in, the form holds "?" + what the day box says + " " + the time: both come back as they were typed
+  const v = String(o[f] || ''), half = /^\?(.*) (.*)$/.exec(v), iso = half ? dmyToIso(half[1]) || '' : v.slice(0, 10);
+  const db = dateBox(iso, { 'data-f': f, 'data-dt': '1', id, required: true, 'aria-label': f === 'dep' ? 'Leaves on, dd/mm/yyyy' : 'Arrives on, dd/mm/yyyy' });
+  if (half && !iso) db.input.value = half[1];
   const tm = h('input', { type: 'time', class: 'dttime', 'data-dtpart': f, 'aria-label': f === 'dep' ? 'Leaves at' : 'Arrives at' });
-  tm.value = v.slice(11, 16);
+  tm.value = half ? half[2] : v.slice(11, 16);
   const clock = h('button', { type: 'button', class: 'dtclock', 'data-ico': 'clock', title: 'Pick a time', 'aria-label': 'Pick a time', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' });
   const tbox = h('span', { class: 'timebox' }, tm, clock);
   clock.addEventListener('click', e => {
@@ -5291,7 +5444,8 @@ function renderDup(probs) {
 }
 // A saved item that is already incomplete (from before these checks, or from a file) says so when it opens.
 function showSaved(kind, obj) {
-  const probs = kind === 'node' ? placeProblems(obj, obj.id) : legProblems(obj);
+  // a leg's own list includes what only the whole trip shows: the same journey twice, or dates a year from the rest
+  const probs = kind === 'node' ? placeProblems(obj, obj.id) : T[obj.id] ? T[obj.id].problems : legProblems(obj);
   const top = $('#liveHeld');
   if (top) { top.hidden = !probs.length; top.textContent = `This ${kind === 'node' ? 'place' : 'leg'} is incomplete, so it is kept out of new plans. Fill in the marked fields, then save.`; }
   if (edit && editDirty()) refreshEditUI(); else { markFields(probs); renderDup(probs); }
@@ -5396,7 +5550,10 @@ function saveEdit() {
   if (!linksOk()) return;
   if ('links' in edit.obj) edit.obj.links = finishLinks(edit.obj.links);
   const base = k === 'node' ? S.nodes[id] : S.legs[id]; if (!base) { edit = null; renderInspector(); return; }
-  const cand = Object.assign({}, base, edit.obj), probs = k === 'node' ? placeProblems(cand, id) : legProblems(cand, id);
+  const cand = Object.assign({}, base, edit.obj);
+  let probs = k === 'node' ? placeProblems(cand, id) : legProblems(cand, id);
+  // a leg that already shares its journey with another (as a file can have it) may still change its other details
+  if (k === 'leg') { const had = new Set(legProblems(base, id).filter(q => q.twin).map(q => q.msg)); probs = probs.filter(q => !(q.twin && had.has(q.msg))); }
   if (probs.length) {
     markFields(probs); renderDup(probs);
     const f = $(`#inspector [data-f="${probs[0].f}"], #inspector select[data-end="${probs[0].f}"]`); if (f) f.focus();
@@ -5421,6 +5578,12 @@ function leaveEdit() {
   return false;
 }
 function canLeave() { return leaveDraft() && leaveEdit(); }
+// Delete or Backspace deletes only from the timeline: never from a menu, a picker, a message, a dialog or the details panel, and never over
+// unsaved changes (those are saved or discarded first)
+function delKeyOk(e) {
+  if (e.target && e.target.closest && e.target.closest('.pickpop, .menu-pop, #toast, .modal, .side')) return false; // a button in the details panel is not the item
+  return !editDirty() || leaveEdit();
+}
 
 /* ---------- new places and legs: drafts until they are complete ---------- */
 function openDraft(k, obj, focusSel) {
@@ -5575,7 +5738,7 @@ function legView(box, l) {
     ...(l.info ? row('Details', l.info) : []),
     ...row('Leaves', t.dep != null ? `${fmtDT(t.dep)} from ${nodeName(l.from)}` : '—'),
     ...row('Arrives', t.arrSched != null ? `${fmtDT(t.arrSched)} at ${nodeName(l.to)}` : '—'),
-    ...row('Travel time', t.timed ? fmtDur(t.arrSched - t.dep) : '—'),
+    ...row('Travel time', t.timed || t.far ? fmtDur(t.arrSched - t.dep) : '—'),
     ...(t.buf ? row('Buffer', `+${fmtDur(t.buf)}, latest arrival ${fmtDT(t.arr)}`) : []),
     ...row('Fare per head', l.cost === '' ? '—' : money(l.cost))));
   const lk = linksView(l.links); if (lk) box.append(lk);
@@ -5586,7 +5749,7 @@ function legView(box, l) {
 }
 function waitView(box, p, legId) {
   const w = waitInfo(p, legId), pi = PLBY[p.id];
-  box.append(inspHead('Waiting time', pi ? pi.color : 'var(--ink)', null, headActs(headBtn('Show plan', () => { sel = null; setView(p.id); }, 'eye', `Show “${p.name}” on the timeline`))));
+  box.append(inspHead('Waiting time', pi ? pi.color : 'var(--ink)', null, headActs(headBtn('Show plan', () => { if (!canLeave()) return; sel = null; setView(p.id); }, 'eye', `Show “${p.name}” on the timeline`))));
   box.append(h('div', { class: 'sect' }, h('h3', { text: 'Details' }),
     h('p', { class: 'live', text: `At ${nodeName(w.node)} · ${fmtDur(w.ms)}` }),
     h('p', { class: 'live', text: `From ${fmtDT(w.from)} to ${fmtDT(w.to)}` }),
@@ -6087,10 +6250,10 @@ function renderPlans() {
     const star = canEdit() ? h('button', { class: 'star', type: 'button', 'aria-pressed': String(isPicked), title: isPicked ? 'Unpick' : 'Pick this plan', 'aria-label': isPicked ? 'Unpick plan' : 'Pick plan', text: isPicked ? '★' : '☆' })
       : h('span', { class: 'star ro', title: isPicked ? 'The plan you picked' : null, 'aria-label': isPicked ? 'Picked' : null, text: isPicked ? '★' : '' });
     if (canEdit()) star.addEventListener('click', e => { e.stopPropagation(); pick(p.id); });
-    const over = budget > 0 ? p.cost - budget : null;
+    const over = budget > 0 ? budgetDiff(p.cost, budget) : null;
     const status = over == null ? null : over > 0
       ? h('span', { class: 'st bad', text: `${money(over)} over` })
-      : h('span', { class: 'st good', text: `${money(-over)} left` });
+      : h('span', { class: 'st good', text: over ? `${money(-over)} left` : 'on budget' });
     tr.append(
       h('td', null, star),
       h('td', null, h('span', { class: 'pname' }, h('span', { class: 'key', style: `--c:${p.color}` }), p.name), p.warn ? h('div', { class: 'st bad', text: '⚠ check this plan' }) : null),
@@ -6106,6 +6269,9 @@ function renderPlans() {
     tr.addEventListener('mouseenter', () => { hoverPlan = p.id; applyHighlight(); });
     tr.addEventListener('mouseleave', () => { hoverPlan = null; applyHighlight(); });
     tr.addEventListener('click', () => togglePlan(p.id));
+    // from the keyboard too: Tab to the row, then Enter or Space opens it, as a click does
+    tr.tabIndex = 0; tr.setAttribute('aria-label', `${p.name}: open this plan`);
+    tr.addEventListener('keydown', e => { if (e.target === tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); togglePlan(p.id); } });
     tb.append(tr);
   }
   renderDetail();
@@ -6214,7 +6380,8 @@ function newLeg(props) {
   if (B) { toast('Finish or cancel the plan first'); return; }
   if (!S.order.length) { toast('Add a place first'); newNode(); return; }
   const p = Object.assign({}, props);
-  if (!p.from && !p.to) p.from = sel ? (sel.k === 'node' ? sel.id : S.legs[sel.id] ? S.legs[sel.id].to : '') || '' : '';
+  // from the place picked, the end of the leg picked, or the place of the wait picked (a wait is before its leg, where it leaves)
+  if (!p.from && !p.to) p.from = sel ? (sel.k === 'node' ? sel.id : !S.legs[sel.id] ? '' : sel.k === 'wait' ? S.legs[sel.id].from : S.legs[sel.id].to) || '' : '';
   if (!p.dep && p.from) {
     let base = p.after != null ? p.after : null;
     // in a plan's view, follow that plan's own arrival at this place
@@ -6301,6 +6468,13 @@ function applyBufRoad(raw) {
   if (!(mins >= 0)) { toast('Use 0 or more minutes for the buffer'); return; }
   const legs = Object.values(S.legs).filter(l => l.mode === 'bus' || l.mode === 'cab');
   if (!legs.length) { toast('There are no bus or cab legs yet'); return; }
+  // as for one leg's own buffer, a change that would stop a saved plan from working is not made
+  const was = legs.map(l => l.buf), before = new Set(BROKEN.plans), ids = new Set(legs.map(l => l.id));
+  let hurt = null;
+  legs.forEach(l => { l.buf = mins || ''; });
+  try { compute(); hurt = PL.find(p => p.warn && !before.has(p.id) && p.legs.some(id => ids.has(id))) || null; }
+  finally { legs.forEach((l, i) => { l.buf = was[i]; }); compute(); }
+  if (hurt) { toast(`Not set: it would break “${hurt.name}”`); return; }
   checkpoint();
   legs.forEach(l => { l.buf = mins || ''; });
   // The open leg now has this buffer saved, so it no longer counts as an unsaved change.
@@ -6308,9 +6482,14 @@ function applyBufRoad(raw) {
   renderAll();
   toast(mins ? `Set a ${fmtDur(mins * MIN)} buffer on ${legs.length} bus and cab legs` : `Removed the buffer from ${legs.length} bus and cab legs`, true);
 }
+// Up and down go by the rows the timeline shows: a plan's view has only its own places, so a hidden one is passed over.
+function rowStep(id, dir) {
+  const rows = S.order.filter(x => !geo || !geo.rowY || geo.rowY[x] != null), i = rows.indexOf(id);
+  return i < 0 ? null : rows[i + dir] || null;
+}
 function moveRow(id, dir) {
-  const i = S.order.indexOf(id), j = i + dir;
-  if (j < 0 || j >= S.order.length) return;
+  const other = rowStep(id, dir); if (!other) return;
+  const i = S.order.indexOf(id), j = S.order.indexOf(other);
   checkpoint();
   [S.order[i], S.order[j]] = [S.order[j], S.order[i]];
   renderAll();
@@ -6327,6 +6506,8 @@ function delNode(id) {
 // Remove from this trip: it stays in your saved places, for this trip later or any other
 function removeFromTrip(id) { if (S.nodes[id]) takeOut(id, false); }
 function takeOut(id, forGood) {
+  // unsaved work on something else stays until it is saved or discarded
+  if (!(edit && edit.id === id) && !canLeave()) return;
   if (edit && edit.id === id) edit = null;
   checkpoint();
   const name = nodeName(id);
@@ -6343,6 +6524,7 @@ function takeOut(id, forGood) {
 }
 function delLeg(id) {
   if (!S.legs[id]) return;
+  if (!(edit && edit.id === id) && !canLeave()) return; // unsaved work on something else stays until saved or discarded
   if (edit && edit.id === id) edit = null;
   checkpoint();
   const n = (LEGPLANS[id] || []).length, from = S.legs[id].from;
@@ -6399,16 +6581,22 @@ function nameEditor(id) {
   });
   i.addEventListener('blur', () => {
     if (done || quietSave) return; // redrawn for another tab's copy: the name being typed is put back below
-    const why = planNameError(i.value, id);
-    if (!finish(true)) { finish(false); if (why) toast(`Name not changed. ${why}`); }
+    const go = () => { if (done) return; const why = planNameError(i.value, id); if (!finish(true)) { finish(false); if (why) toast(`Name not changed. ${why}`); } };
+    // a press on a button blurs the box before the button's click: the name is kept once that click has done its work,
+    // so redrawing for the new name never takes the button away from under the pointer
+    if (pressing) addEventListener('pointerup', () => setTimeout(go, 0), { once: true, capture: true }); else go();
   });
   return h('div', { class: 'rename' }, i, err);
 }
+let pressing = false; // a mouse button or a finger is down
+addEventListener('pointerdown', () => { pressing = true; }, true);
+['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { pressing = false; }, true));
 function setView(id) {
   if (B) { toast('Finish or cancel the plan first'); return; }
   if (id && (sel || draft) && !canLeave()) return; // an untouched draft is dropped; one with something filled in stays and blocks
   viewPlan = id && S.plans[id] ? id : null;
   focusPlan = viewPlan; hoverPlan = null; hoverLeg = null; renaming = null;
+  if (pickLegs.size || pickNodes.size) { pickLegs.clear(); pickNodes.clear(); } // what was picked in another view is let go
   if (viewPlan) sel = null;
   scrubT = null; pinned = false;
   $('#graphScroll').scrollLeft = 0;
@@ -6556,13 +6744,13 @@ function legKeys(row, id) {
 function waitRename(p, id) { return canEdit() ? h('button', { type: 'button', class: 'linkbtn it-ren', text: 'Rename', title: 'Name this wait', onclick: () => select({ k: 'wait', id, plan: p.id }, '#fWait') }) : null; }
 // the cost large on a tinted card, the budget as a bar, and the times said as one sentence
 function softSummary(p, budget, steps) {
-  const stops = steps.filter(x => x.wait).length, over = p.cost > budget;
+  const stops = steps.filter(x => x.wait).length, d = budgetDiff(p.cost, budget), over = d > 0;
   const said = !p.legs.length ? 'No legs yet.'
     : `${fmtDur(p.dur)} door to door: ${stops ? `${fmtDur(p.move)} on the move, and ${fmtDur(p.wait)} waiting at ${stops} stop${stops > 1 ? 's' : ''}.` : 'all of it on the move.'}`;
   return h('div', { class: 'soft-sum' + (budget > 0 && over ? ' over' : '') },
     h('div', { class: 'big' }, h('b', { text: money(p.cost) }), h('span', { text: 'per head' })),
     budget > 0 ? h('div', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.min(100, Math.max(0, p.cost / budget * 100)).toFixed(1)}%` })) : null,
-    budget > 0 ? h('div', { class: 'left', text: over ? `${money(p.cost - budget)} over your ${money(budget)} budget` : `${money(budget - p.cost)} left of your ${money(budget)} budget` }) : null,
+    budget > 0 ? h('div', { class: 'left', text: !d ? `Right on your ${money(budget)} budget` : over ? `${money(d)} over your ${money(budget)} budget` : `${money(-d)} left of your ${money(budget)} budget` }) : null,
     h('p', { text: said }));
 }
 function softItinerary(p, steps) {
@@ -6606,7 +6794,7 @@ function planCosts(p) {
 function planRemarks(p) {
   const cur = String(S.plans[p.id].remarks || '');
   if (!canEdit()) return cur.trim() ? h('section', { class: 'pp-remarks' }, h('h3', { text: 'Remarks' }), h('p', { class: 'ro-text', text: cur.trim() })) : null;
-  const ta = h('textarea', { class: 'pp-rem-in', id: 'planRemarks', rows: '3', maxlength: '4000', 'aria-label': `Remarks on ${p.name}`,
+  const ta = h('textarea', { class: 'pp-rem-in', id: 'planRemarks', rows: '3', maxlength: '4000', 'aria-label': `Remarks on ${p.name}`, 'data-plan': p.id,
     placeholder: 'Anything to remember about this plan: what to book first, what to pack, who to call…' });
   ta.value = cur;
   const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.min(320, ta.scrollHeight + 2) + 'px'; };
@@ -6846,10 +7034,13 @@ function applyMotion() { document.body.classList.toggle('still', UI.motion === f
    again: tooltips are put aside (and come back when names are off). Buttons that stay icons, such as Close, the
    calendar in a date box or the links' Open and Remove, keep theirs, and so does the timeline's hover text. */
 function labelsOn() { return UI.labels !== false; }
-const KEEP_TIP = '.icon-btn, .dtcal, .dtclock, .pickpop, .lkrow, svg, .side-split, input, select, textarea';
+// The slide show, the plan tabs and the budget chip say more in their tooltips than their names do, so they keep them.
+const KEEP_TIP = '.icon-btn, .dtcal, .dtclock, .pickpop, .lkrow, svg, .side-split, input, select, textarea, .show, [role=tab], [data-keeptip]';
+// Only a button's own name can say what its tooltip would; text that is cut short, a row and a mark such as ☆ keep theirs.
+const TIP_NAMED = 'button, [role=button], [role=menuitem], [role=menuitemradio], [role=menuitemcheckbox]';
 // is the element's name on screen? (a narrow window turns some buttons back into icons)
 function nameShown(e) {
-  if (!(e.textContent || '').trim() || (e.closest && e.closest(KEEP_TIP))) return false;
+  if (!e.matches || !e.matches(TIP_NAMED) || !/\p{L}/u.test(e.textContent || '') || e.closest(KEEP_TIP)) return false;
   if (parseFloat(getComputedStyle(e).fontSize) === 0) return false;
   const l = e.querySelector(':scope > .lbl'); return !(l && getComputedStyle(l).display === 'none');
 }
@@ -6924,7 +7115,9 @@ function joinPending() {
       compute();
     }
   }
-  if (notes.length) toast(notes.join('. ') + '.', true);
+  // said with the message of the change that caused it (saving a leg, a move), which would otherwise cover it;
+  // with no such message it shows on its own
+  if (notes.length) { joinNote = notes.join('. ') + '.'; setTimeout(() => { if (joinNote) { const n = joinNote; joinNote = null; toast(n, true); } }, 0); }
 }
 
 /* ---------- render orchestration ---------- */
@@ -6953,7 +7146,9 @@ function renderAll() { compute(); joinPending(); renderViewTabs(); renderPlanBar
 function refreshAfterEdit() { compute(); joinPending(); renderViewTabs(); renderPlanBar(); renderGraph(); renderPlans(); renderNow(); updateLive(); syncToolbar(); save(); }
 
 let toastTimer = null;
+let joinNote = null; // what joinPending just did to a plan, still to be said
 function toast(msg, undoable) {
+  if (joinNote) { const n = joinNote; joinNote = null; msg = `${msg} · ${n}`; }
   const t = $('#toast'); t.replaceChildren(h('span', { text: msg }));
   if (undoable) t.append(h('button', { class: 'btn small', type: 'button', text: 'Undo', onclick: () => { if (typeof undoable === 'function') undoable(); else undo(); t.hidden = true; } }));
   t.hidden = false;
@@ -6995,8 +7190,10 @@ function setArrange(on, quiet) {
 
 /* the selection */
 function applyPick() {
-  for (const id of [...pickLegs]) if (!S.legs[id]) pickLegs.delete(id);
-  for (const id of [...pickNodes]) if (!S.nodes[id]) pickNodes.delete(id);
+  // only what the timeline shows stays picked: a leg or place another plan's view hides is let go
+  const shown = geo && geo.legs, rows = geo && geo.rowY;
+  for (const id of [...pickLegs]) if (!S.legs[id] || (shown && !shown[id])) pickLegs.delete(id);
+  for (const id of [...pickNodes]) if (!S.nodes[id] || (rows && rows[id] == null)) pickNodes.delete(id);
   const svg = $('#graph'), pin = $('#pinSvg');
   if (svg) {
     svg.querySelectorAll('.picked').forEach(e => e.classList.remove('picked'));
@@ -7289,9 +7486,11 @@ function dragAuto() {
   const d = drag; if (!d || !d.started) return;
   const sc = $('#graphScroll'), r = sc.getBoundingClientRect(), e = d.last, edge = 40;
   const sp = dist => Math.min(24, Math.ceil((edge - dist) / edge * 14));
+  // the edges you can see: the details panel and the plans sheet float over the timeline's own right and bottom
+  const rx = r.left + frameVisibleW(sc), by = r.top + frameVisibleH(sc);
   let vx = 0, vy = 0;
-  if (d.kind !== 'row') { const lx = r.left + pinW(); if (e.clientX < lx + edge) vx = -sp(e.clientX - lx); else if (e.clientX > r.right - edge) vx = sp(r.right - e.clientX); }
-  if (e.clientY < r.top + edge) vy = -sp(e.clientY - r.top); else if (e.clientY > r.bottom - edge) vy = sp(r.bottom - e.clientY);
+  if (d.kind !== 'row') { const lx = r.left + pinW(); if (e.clientX < lx + edge) vx = -sp(e.clientX - lx); else if (e.clientX > rx - edge) vx = sp(rx - e.clientX); }
+  if (e.clientY < r.top + edge) vy = -sp(e.clientY - r.top); else if (e.clientY > by - edge) vy = sp(by - e.clientY);
   if (vx || vy) {
     const l0 = sc.scrollLeft, t0 = sc.scrollTop;
     sc.scrollLeft += vx; sc.scrollTop += vy;
@@ -7377,6 +7576,8 @@ function applyLegsChange(chs, label) {
   if (hurt) { toast(`Not moved: it would break “${hurt.name}”`); return false; }
   checkpoint();
   ids.forEach(id => { const cand = Object.assign({}, S.legs[id], chs[id]); applyEdit('leg', id, cand, diffKeys(S.legs[id], chs[id])); });
+  // a moved leg that is open in the panel: its form takes the new times and places, so Save never puts the old ones back
+  if (edit && edit.k === 'leg' && ids.includes(edit.id)) { if (editDirty()) rebaseEdit(); else edit = null; }
   renderAllGlide();
   const one = S.legs[ids[0]];
   toast(label || `Moved ${legLabel(ids[0])}: ${shortDT(ts(one.dep))} → ${shortDT(ts(one.arr))}`, true);
@@ -7405,6 +7606,7 @@ function nudgePick(key, big) {
 function delLegs(ids) {
   ids = (ids || []).filter(id => S.legs[id]); if (!ids.length || !canEdit()) return;
   if (ids.length === 1) { delLeg(ids[0]); return; }
+  if (!(edit && ids.includes(edit.id)) && !canLeave()) return;
   if (edit && ids.includes(edit.id)) edit = null;
   checkpoint();
   const plans = new Set(ids.flatMap(id => LEGPLANS[id] || []));
@@ -7664,8 +7866,8 @@ function placeCtx(id) {
     { label: `New leg to ${n}`, ico: 'leg', run: () => newLeg({ to: id }) },
     { label: `Start a plan from ${n}`, ico: 'plan', run: () => startBuilder(null, id) },
     '-',
-    { label: 'Move up', ico: 'up', disabled: i <= 0, run: () => moveRow(id, -1) },
-    { label: 'Move down', ico: 'down', disabled: i < 0 || i >= S.order.length - 1, run: () => moveRow(id, 1) },
+    { label: 'Move up', ico: 'up', disabled: !rowStep(id, -1), run: () => moveRow(id, -1) },
+    { label: 'Move down', ico: 'down', disabled: !rowStep(id, 1), run: () => moveRow(id, 1) },
     { label: arranging && pickNodes.has(id) ? 'Remove from the selection' : 'Add to the selection', ico: 'select', key: 'Shift+Click', run: () => { if (!arranging) setArrange(true, true); togglePick(pickNodes, id); } },
     '-',
     { label: 'Remove from this trip', ico: 'minus', key: 'Del', run: () => removeFromTrip(id) },
@@ -8188,38 +8390,45 @@ function bind() {
       const gone = !LIB.trips[TRIP]; // the trip open here was deleted in the other tab
       if (gone) { TRIP = LIB.tripOrder[0]; UI.trip = TRIP; }
       const next = tripView(TRIP);
-      if (TOUR) { TOUR.saved = JSON.stringify(next); TOUR.undo = []; TOUR.redo = []; return; }
-      if (gone) { sel = null; edit = null; draft = null; B = null; viewPlan = null; focusPlan = null; renaming = null; }
+      if (TOUR) { TOUR.saved = JSON.stringify(next); TOUR.trip = TRIP; TOUR.undo = []; TOUR.redo = []; saveWarned = false; return; }
+      if (gone) { sel = null; edit = null; draft = null; B = null; viewPlan = null; focusPlan = null; renaming = null; phoneKept = null; } // work set aside on a phone went with its trip
       syncTripName();
       const a = document.activeElement, fid = a && a.id && a.matches('input, textarea') ? a.id : null;
       // a plan name being typed has no id: keep its text too
       const rn = a && a.matches && a.matches('input[data-rename]') ? { id: a.dataset.rename, v: a.value } : null;
       let s0 = null, s1 = null; try { if (fid || rn) { s0 = a.selectionStart; s1 = a.selectionEnd; } } catch (err) { /* no selection here */ }
+      // remarks being typed (not saved yet) are put back too
+      const rmEl = $('#planRemarks'), rmPlan = rmEl && S.plans[rmEl.dataset.plan];
+      const rmKeep = rmPlan && rmEl.value.trim() !== String(rmPlan.remarks || '').trim() ? { plan: rmEl.dataset.plan, v: rmEl.value } : null;
       // the other tab's copy is saved, so nothing here is waiting to be saved any more
       S = next; undoStack.length = 0; redoStack.length = 0; saveWarned = false;
       if (edit && !editDirty()) edit = null; else rebaseEdit();
       closeMenus();
       quietSave = true;
       try { renderAll(); } finally { quietSave = false; }
+      if (SHOW) showRefresh(); // an open slide show goes on with the plan as it is now
+      if (rmKeep) { const r = $('#planRemarks'); if (r && r.dataset.plan === rmKeep.plan) { r.value = rmKeep.v; r.dispatchEvent(new Event('input')); } }
       if (fid) { const f = document.getElementById(fid); if (f && f !== document.activeElement) { f.focus({ preventScroll: true }); try { if (s0 != null) f.setSelectionRange(s0, s1); } catch (err) { /* not a text field */ } } }
       if (rn) { const r = document.querySelector(`input[data-rename="${rn.id}"]`); if (r && r !== document.activeElement) { r.value = rn.v; r.dispatchEvent(new Event('input')); r.focus({ preventScroll: true }); try { if (s0 != null) r.setSelectionRange(s0, s1); } catch (err) { /* not a text field */ } } }
       toast('Updated from another tab');
     } else if (e.key === UIKEY && e.newValue) {
       let u = null; try { u = JSON.parse(e.newValue); } catch (err) { return; }
-      const pinWas = pinOn(), costsWas = !!UI.costs, keys = ['theme', 'costs', 'pinPlaces', 'motion', 'autoFit'], fitWas = autoFitOn();
+      const pinWas = pinOn(), costsWas = !!UI.costs, keys = ['theme', 'costs', 'pinPlaces', 'motion', 'autoFit', 'labels', 'showMs'], fitWas = autoFitOn();
       for (const k of keys) if (k in u) UI[k] = u[k];
       // during the tour, keep them for when your own plans come back too, so ending it does not write older ones back
       if (TOUR) { try { const t = JSON.parse(TOUR.ui); for (const k of keys) if (k in u) t[k] = u[k]; TOUR.ui = JSON.stringify(t); } catch (err) { /* keep what is there */ } }
-      applyTheme(); applyMotion(); applyLabels(); syncCostBtn(); syncSettings();
+      applyTheme(); applyMotion(); applyLabels(); syncCostBtn(); syncSettings(); showSpeedSync();
       if (pinWas !== pinOn() || costsWas !== !!UI.costs || fitWas !== autoFitOn()) { renderGraph(); syncToolbar(); }
     }
   });
   // reloading or closing the page with unsaved work (or after the browser could not save) asks first
   addEventListener('beforeunload', e => {
-    if (TOUR) return;
+    if (TOUR) { if (saveWarned) { e.preventDefault(); e.returnValue = ''; } return; } // your own trip could not be saved before the tour
     // work set aside while the window is phone size counts too
-    const pk = phoneKept, pkDirty = !!pk && !!((pk.draft && JSON.stringify(Object.assign({}, pk.draft.obj)) !== pk.draft.init) || (pk.edit && JSON.stringify(pk.edit.obj) !== pk.edit.init) || (pk.B && (pk.B.chosen.length || (pk.B.name || '').trim())));
-    const unsaved = saveWarned || pkDirty || (draft && draftDirty()) || editDirty() || (B && (B.chosen.length || (B.name || '').trim()));
+    const pkDirty = phoneKeptDirty();
+    // remarks typed into a plan and not saved yet count too
+    const rm = $('#planRemarks'), rp = rm && S.plans[rm.dataset.plan], rmDirty = !!rp && rm.value.trim() !== String(rp.remarks || '').trim();
+    const unsaved = saveWarned || pkDirty || rmDirty || (draft && draftDirty()) || editDirty() || (B && (B.chosen.length || (B.name || '').trim()));
     if (unsaved) { e.preventDefault(); e.returnValue = ''; }
   });
   $('#modeEdit').addEventListener('click', () => setMode(false));
@@ -8257,7 +8466,11 @@ function bind() {
   });
   $('#currency').replaceChildren(...CURRENCIES.map(c => h('option', { value: c, text: c })));
   $('#currency').addEventListener('change', e => { checkpoint(); S.currency = e.target.value; renderAll(); syncSettings(); }); // the budget's currency sign in Settings follows too
-  $('#budget').addEventListener('input', e => { S.budget = num(e.target.value) ?? 0; renderPlans(); renderPlanBar(); if (!sel && !draft && !B) renderInspector(); updateBuilderTotal(); syncToolbar(); save(); });
+  // one Undo step for each run of typing or stepping the budget (a pause of a second and a half ends it)
+  let budgetRun = null;
+  $('#budget').addEventListener('input', e => {
+    if (!budgetRun) checkpoint(); clearTimeout(budgetRun); budgetRun = setTimeout(() => { budgetRun = null; }, 1500);
+    S.budget = Math.max(0, num(e.target.value) ?? 0); renderPlans(); renderPlanBar(); if (!sel && !draft && !B) renderInspector(); updateBuilderTotal(); syncToolbar(); save(); });
   // the budget's arrows (and the arrow keys in it) move by a step that suits the size of the number
   const stepBudget = d => {
     const i = $('#budget'); if (i.disabled) return;
@@ -8294,7 +8507,7 @@ function bind() {
   };
   $('#export').addEventListener('click', doExport);
   $('#saveNoteExport').addEventListener('click', doExport);
-  const pickFile = () => { if (TOUR) { toast('Go back to your own plans first'); return; } closeSettings(); if (B) { toast('Finish or cancel the plan first'); return; } if (!canLeave()) return; $('#importFile').click(); };
+  const pickFile = () => { if (TOUR) { toast('Go back to your own plans first'); return; } closeSettings(); if (B) { toast('Finish or cancel the plan first'); return; } if (!canLeave() || phoneKeptBlocks()) return; $('#importFile').click(); };
   $('#importBtn').addEventListener('click', pickFile);
   $('#menuImport').addEventListener('click', pickFile);
   $('#emptyImport').addEventListener('click', pickFile);
@@ -8310,39 +8523,45 @@ function bind() {
   $('#importFile').addEventListener('change', async e => {
     const file = e.target.files && e.target.files[0]; e.target.value = '';
     if (!file) return;
+    let back = null; // once the file starts going in: puts everything back as it was, if the file fails partway
+    const fail = () => { const b = back; back = null; if (b) { try { b(true); } catch (e2) { /* as far as it goes */ } } toast('That file is not a planner export'); };
     try {
       const raw = JSON.parse(await file.text()), lib = readLib(raw);
+      // a file from a newer planner, in a format this one cannot read
+      if (raw && typeof raw === 'object' && 'format' in raw && raw.format !== 1) { toast('That file is in a newer format than this planner reads'); return; }
       // what is here now, for Undo
       const begin = () => {
         save();
         const before = JSON.stringify(LIB), wasTrip = TRIP;
-        return () => { LIB = readLib(JSON.parse(before)); openTrip(LIB.trips[wasTrip] ? wasTrip : LIB.tripOrder[0], true); save(); toast('Back as before the file'); };
+        return quiet => { LIB = readLib(JSON.parse(before)); openTrip(hasKey(LIB.trips, wasTrip) ? wasTrip : LIB.tripOrder[0], true); save(); if (!quiet) toast('Back as before the file'); };
       };
-      const done = (msg, back) => {
+      const done = (msg, back, cuts) => {
         const nb = BROKEN.nodes.length + BROKEN.legs.length + BROKEN.plans.length;
-        toast(nb && canEdit() ? `${msg} · ${nb} to fix` : msg, back);
+        const cutNote = cuts ? ` · ${cuts} text${cuts > 1 ? 's' : ''} cut to fit` : '';
+        toast(nb && canEdit() ? `${msg}${cutNote} · ${nb} to fix` : msg + cutNote, back);
       };
       if (lib) {
         // a whole library (an export of every trip): added to yours, or in place of it, as you choose
-        importChoice(lib, file.name, how => {
-          const back = begin(), wasTrip = TRIP;
+        importChoice(lib, file.name, how => { try {
+          back = begin(); const undo = back, wasTrip = TRIP;
           if (how === 'replace') {
-            LIB = lib; openTrip(LIB.trips[UI.trip] ? UI.trip : LIB.tripOrder[0], true); save();
-            done(`Loaded ${file.name}`, back);
+            LIB = lib; openTrip(hasKey(LIB.trips, UI.trip) ? UI.trip : LIB.tripOrder[0], true); save();
+            back = null; done(`Loaded ${file.name}`, undo);
           } else {
             const r = mergeLib(LIB, lib);
-            LIB = r.lib; openTrip(LIB.trips[wasTrip] ? wasTrip : LIB.tripOrder[0], true); save();
+            LIB = r.lib; openTrip(hasKey(LIB.trips, wasTrip) ? wasTrip : LIB.tripOrder[0], true); save();
             const bits = [r.n.trips ? `${r.n.trips} new trip${r.n.trips > 1 ? 's' : ''}` : null, r.n.added ? `${r.n.added} new plan${r.n.added > 1 ? 's' : ''}` : null, r.n.updated ? `${r.n.updated} updated` : null,
               r.n.kept ? `${r.n.kept} of yours kept` : null].filter(Boolean);
-            done(`Added ${file.name}${bits.length ? ': ' + listJoin(bits) : ': nothing new'}`, back);
+            back = null; done(`Added ${file.name}${bits.length ? ': ' + listJoin(bits) : ': nothing new'}`, undo);
           }
-        });
+        } catch (err) { fail(); } });
         return;
       }
-      const back = begin();
+      const cuts = { n: 0 };
+      // one trip (a file from before trips, or one written as TRIP_JSON.md says): added beside your trips
+      const d = normalize(raw, cuts); if (!d) throw new Error('bad');
+      back = begin(); const undo = back;
       {
-        // one trip (a file from before trips): added beside your trips
-        const d = normalize(raw); if (!d) throw new Error('bad');
         // its places: one with the name of a place you saved is that place; the others join your saved places,
         // with fresh ids so they never clash with places you already have
         const byName = {}, map = {}, own = d.nodes, add = {};
@@ -8359,13 +8578,14 @@ function bind() {
         for (const pid in d.plans) { d.plans[pid].start = re(d.plans[pid].start); d.plans[pid].end = re(d.plans[pid].end); }
         d.nodes = {}; delete d.dropped;
         Object.assign(LIB.places, add);
-        let name = file.name.replace(/\.json$/i, '').replace(/[-_]+/g, ' ').trim(); if (!name || /^wander map/i.test(name)) name = 'Imported trip';
-        let nm = name, k = 2; while (tripNameError(nm)) nm = `${name} ${k++}`;
+        // the trip is named after the file, up to 60 characters as every trip name is, with room for a number after it
+        let name = file.name.replace(/\.json$/i, '').replace(/[-_]+/g, ' ').trim().slice(0, 60).trim(); if (!name || /^wander map/i.test(name)) name = 'Imported trip';
+        let nm = name, k = 2; while (tripNameError(nm)) { const n = ` ${k++}`; nm = name.slice(0, 60 - n.length).trim() + n; }
         const id = tripId(); LIB.trips[id] = { id, name: nm, data: d }; LIB.tripOrder.push(id);
         openTrip(id, true); save();
       }
-      done(`Loaded ${file.name}`, back);
-    } catch (err) { toast('That file is not a planner export'); }
+      back = null; done(`Loaded ${file.name}`, undo, cuts.n);
+    } catch (err) { fail(); }
   });
   const clearAll = () => {
     if (TOUR) { toast('Go back to your own plans first'); return; }
@@ -8387,8 +8607,8 @@ function bind() {
   document.addEventListener('keydown', e => {
     if (drag && e.key === 'Escape') { e.preventDefault(); dropDrag(false); return; } // Esc puts a drag back
     if (SHOW) { showKey(e); return; } // the slide show takes every key while it is open
-    if ($('#tripDlg')) { if (e.key === 'Escape') { e.preventDefault(); closeTripDlg(); } return; } // while the trip dialog is open, keys stay with it
-    if (!$('#keysDlg').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeKeys(); } return; } // and the shortcuts
+    if ($('#tripDlg')) { if (e.key === 'Escape') { e.preventDefault(); closeTripDlg(true); } else if (e.key === 'Tab') trapTab($('#tripDlg'), e); return; } // while the trip dialog is open, keys stay with it
+    if (!$('#keysDlg').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeKeys(); } else if (e.key === 'Tab') trapTab($('#keysDlg'), e); return; } // and the shortcuts
     if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && $('#settings').hidden) { e.preventDefault(); openKeys(); return; }
     if (!$('#settings').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSettings(); } else if ((e.ctrlKey || e.metaKey) && (e.key || '').toLowerCase() === 's') e.preventDefault(); return; } // while Settings is open, keys stay with it
     if (TOUR && !TOUR.explore && $('#tour')) {
@@ -8456,7 +8676,7 @@ function bind() {
     else if (e.key === 'Escape' && !inField && sel) { if (canLeave()) { sel = null; renderInspector(); renderGraph(); } }
     else if (e.key === 'Escape' && !inField && arranging && (pickLegs.size || pickNodes.size)) clearPick();
     else if (e.key === 'Escape' && !inField && arranging) setArrange(false);
-    else if ((e.key === 'Delete' || e.key === 'Backspace') && !inField && arranging && pickLegs.size > 1 && canEdit()) { e.preventDefault(); delLegs([...pickLegs]); }
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && !inField && arranging && pickLegs.size && canEdit()) { e.preventDefault(); if (delKeyOk(e)) delLegs([...pickLegs]); }
     else if (e.key === 'F2' && !inField && canEdit() && !B) {
       e.preventDefault();
       const pid = viewPlan || focusPlan;
@@ -8467,8 +8687,8 @@ function bind() {
     else if ((e.key === 'Home' || e.key === 'End') && !inField && !mod && overGraph && geo && geo.time) { e.preventDefault(); const sc = $('#graphScroll'); sc.scrollTo({ left: e.key === 'Home' ? 0 : sc.scrollWidth, behavior: scrollMode() }); }
     else if (e.key === 'Escape' && !inField && focusPlan && !B) { focusPlan = null; renderPlans(); applyHighlight(); renderInspector(); }
     else if (e.key === 'Escape' && !inField && UI.drawer) setDrawer(false);
-    else if ((e.key === 'Delete' || e.key === 'Backspace') && !inField && sel && sel.k !== 'wait' && canEdit() && !B) { e.preventDefault(); if (sel.k === 'node') removeFromTrip(sel.id); else delLeg(sel.id); }
-    else if ((e.key === 'Delete' || e.key === 'Backspace') && !inField && !sel && !draft && !B && canEdit() && S.plans[focusPlan || viewPlan]) { e.preventDefault(); delPlan(focusPlan || viewPlan); }
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && !inField && sel && sel.k !== 'wait' && canEdit() && !B) { e.preventDefault(); if (delKeyOk(e)) { if (sel.k === 'node') removeFromTrip(sel.id); else delLeg(sel.id); } }
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && !inField && !sel && !draft && !B && canEdit() && !(arranging && pickNodes.size) && S.plans[focusPlan || viewPlan]) { e.preventDefault(); if (delKeyOk(e)) delPlan(focusPlan || viewPlan); }
   });
   $('#keysBtn').addEventListener('click', openKeys);
   $('#keysClose').addEventListener('click', closeKeys);
@@ -8652,7 +8872,8 @@ function startTour() {
   if (B) { toast('Finish or cancel the plan first'); return; }
   if (!canLeave()) return;
   closeMenus();
-  TOUR = { saved: JSON.stringify(S), ui: JSON.stringify(UI), undo: undoStack.splice(0), redo: redoStack.splice(0), step: 0, explore: false,
+  { const ub = $('#toast button'); if (ub) ub.remove(); } // a message's Undo from before the tour would undo into the sample
+  TOUR = { saved: JSON.stringify(S), trip: TRIP, ui: JSON.stringify(UI), undo: undoStack.splice(0), redo: redoStack.splice(0), step: 0, explore: false,
     // the plan tab you were on and where the timeline was scrolled, so both come back after the tour
     view: viewPlan, sl: $('#graphScroll').scrollLeft, st: $('#graphScroll').scrollTop };
   S = sampleTrip();
@@ -8721,7 +8942,10 @@ function exploreSample() {
 }
 function endTour() {
   if (!TOUR) return;
+  if (SHOW) closeShow(); // a show of a sample plan ends with the sample
   const t = TOUR; TOUR = null;
+  { const ub = $('#toast button'); if (ub) ub.remove(); }
+  if (t.trip && LIB && LIB.trips[t.trip]) { TRIP = t.trip; UI.trip = TRIP; } // the trip that was open before the tour
   ['#tour', '#sampleBar'].forEach(q => { const e = $(q); if (e) e.remove(); });
   document.body.classList.remove('touring'); syncTripName();
   S = normalize(JSON.parse(t.saved)) || blank();
@@ -8763,7 +8987,7 @@ function showSlides(pi) {
   });
   const last = legs[legs.length - 1], lt = T[last], arr = lt.noArr ? null : lt.arrSched;
   out.push({ k: 'place', node: S.legs[last].to, stop: legs.length, last: true, arrive: arr, leave: null, t: arr });
-  out.push({ k: 'end', t: pi.end });
+  out.push({ k: 'end', t: showEnd(pi) });
   return out;
 }
 // the day of the trip a moment falls on, counted by the calendar where you are (the first day is day 1)
@@ -8783,7 +9007,7 @@ function showTod(t) {
 function showKick(s, pi, what) {
   const bits = what ? [h('b', { text: what })] : [];
   if (s.t != null) {
-    const d = showDayNo(s.t, pi.start), all = showDayNo(pi.end, pi.start), td = showTod(s.t);
+    const d = showDayNo(s.t, pi.start), all = showDayNo(showEnd(pi), pi.start), td = showTod(s.t);
     if (d != null && all > 1) bits.push(h('span', { text: `Day ${d} of ${all}` }));
     bits.push(h('span', { text: dayLbl(s.t) }));
     if (td) bits.push(h('span', { class: 'tod', text: td.label }));
@@ -8799,12 +9023,25 @@ function showStat(label, value, o) {
     o.meter != null ? h('span', { class: 'sh-meter', 'aria-hidden': 'true' }, h('i', { style: `--w:${o.meter.toFixed(3)}` })) : null);
 }
 function showStats(...cells) { const c = cells.filter(Boolean); return c.length ? h('div', { class: 'sh-stats' }, ...c) : null; }
+// The show's amounts are to the cent when any of the plan's amounts or the budget has cents, so they add up by eye;
+// and every slide says the same thing about the budget.
+function hasCents(v) { return v !== '' && v != null && isFinite(+v) && Math.round(+v * 100) % 100 !== 0; }
+function showCur(pi) { return [...pi.legs.map(id => legCostIn(pi.p, id)), ...pi.p.extras.map(x => x.amount), S.budget, pi.cost].some(hasCents) ? moneyCents : money; }
+function showBudget(pi) {
+  const b = +S.budget || 0; if (!(b > 0) || pi.cost == null || !isFinite(pi.cost)) return null;
+  const cur = showCur(pi), d = Math.round((pi.cost - b) * 100) / 100;
+  if (Math.abs(d) < .005) return { over: false, b, text: `Right on your ${cur(b)} budget`, short: 'Right on budget' };
+  return d > 0 ? { over: true, b, text: `${cur(d)} over your ${cur(b)} budget`, short: `${cur(d)} over budget` }
+    : { over: false, b, text: `${cur(-d)} under your ${cur(b)} budget`, short: `${cur(-d)} under budget` };
+}
+// when the plan ends, as its last slide says: the last leg's arrival (its buffer is on that leg's slide)
+function showEnd(pi) { const t = T[pi.legs[pi.legs.length - 1]]; return t && !t.noArr ? t.arrSched : pi.end; }
+function showDur(pi) { const e = showEnd(pi); return pi.start != null && e != null && e > pi.start ? e - pi.start : null; }
 // what one person pays, against the budget when there is one
-function showPerHead(cost) {
-  const b = +S.budget || 0;
-  if (!b || cost == null || !isFinite(cost)) return showStat('Per head', money(cost), { cls: 'total' });
-  const over = cost > b;
-  return showStat('Per head', money(cost), { cls: 'total' + (over ? ' over' : ''), sub: over ? `${money(cost - b)} over budget` : `${money(b - cost)} under budget`, meter: Math.min(1, cost / b) });
+function showPerHead(pi) {
+  const bud = showBudget(pi), v = showCur(pi)(pi.cost);
+  if (!bud) return showStat('Per head', v, { cls: 'total' });
+  return showStat('Per head', v, { cls: 'total' + (bud.over ? ' over' : ''), sub: bud.short, meter: Math.min(1, pi.cost / bud.b) });
 }
 function showNote(text, cls) { const t = String(text || '').trim(); return t ? h('p', { class: 'sh-note' + (cls ? ' ' + cls : ''), text: t, title: t }) : null; }
 function showSegTitle(s) { return s.k === 'start' ? 'The plan' : s.k === 'end' ? 'Summary' : s.k === 'leg' ? legLabel(s.id) : nodeName(s.node); }
@@ -8835,9 +9072,9 @@ function showSlide(s, pi) {
       h('p', { class: 'sh-sub', text: `${ends} · ${nl} leg${nl > 1 ? 's' : ''}${nl > 1 ? ` · ${nl - 1} stop${nl > 2 ? 's' : ''} on the way` : ''}` }),
       showStats(
         pi.start == null ? null : showStat('Leaves', hm(pi.start), { sub: dayLbl(pi.start) }),
-        pi.end == null ? null : showStat('Arrives', hm(pi.end), { sub: dayLbl(pi.end) }),
-        showStat('Door to door', pi.dur ? fmtDur(pi.dur) : null),
-        showPerHead(pi.cost)),
+        showEnd(pi) == null ? null : showStat('Arrives', hm(showEnd(pi)), { sub: dayLbl(showEnd(pi)) }),
+        showStat('Door to door', showDur(pi) ? fmtDur(showDur(pi)) : null),
+        showPerHead(pi)),
       h('div', { class: 'sh-acts' },
         showGoBtn('play', 'Play the trip', () => { if (!SHOW) return; SHOW.playing = true; showStep(1); }, 'lead'),
         showGoBtn('next', 'Step through', () => showStep(1))),
@@ -8879,10 +9116,9 @@ function showSlide(s, pi) {
       showNote(l.info));
   } else {
     const p = pi.p, endN = S.nodes[last]; img = endN && endN.img;
-    const b = +S.budget || 0, over = b > 0 && pi.cost > b, days = showDayNo(pi.end, pi.start);
+    const bud = showBudget(pi), end = showEnd(pi), dur = showDur(pi), days = showDayNo(end, pi.start);
     // to the cent when any amount has cents, so the rows add up to the total by eye
-    const cents = [...pi.legs.map(id => legCostIn(p, id)), ...p.extras.map(x => x.amount)].some(v => v !== '' && v != null && Math.round(+v * 100) % 100 !== 0);
-    const cur = cents ? moneyCents : money, amt = v => v === '' || v == null ? '—' : cur(v);
+    const cur = showCur(pi), amt = v => v === '' || v == null ? '—' : cur(v);
     // every leg's fare, in the order you travel them
     const fares = h('ol', { class: 'sh-fares', 'aria-label': 'The fare for each leg' }, ...pi.legs.map((id, i) => {
       const l = S.legs[id], m = MODE[l.mode] || MODE.other, rt = `${nodeName(l.from)} → ${nodeName(l.to)}`;
@@ -8898,12 +9134,12 @@ function showSlide(s, pi) {
     const rem = showNote(p.remarks, 'remarks');
     putIn(body,
       h('p', { class: 'sh-kick' }, h('b', { text: 'Summary' }),
-        pi.start != null && pi.end != null ? h('span', { text: dayLbl(pi.start) === dayLbl(pi.end) ? dayLbl(pi.start) : `${dayLbl(pi.start)} – ${dayLbl(pi.end)}` }) : null,
+        pi.start != null && end != null ? h('span', { text: dayLbl(pi.start) === dayLbl(end) ? dayLbl(pi.start) : `${dayLbl(pi.start)} – ${dayLbl(end)}` }) : null,
         days > 1 ? h('span', { text: `${days} days` }) : null),
       h('h2', { class: 'sh-h', text: pi.name }),
       h('p', { class: 'sh-sub sh-tot' }, h('b', { text: `${cur(pi.cost)} per head` }),
-        b > 0 ? h('span', { class: over ? 'over' : null, text: Math.abs(pi.cost - b) < .005 ? `Right on your ${money(b)} budget` : over ? `${cur(pi.cost - b)} over your ${money(b)} budget` : `${cur(b - pi.cost)} under your ${money(b)} budget` }) : null,
-        pi.dur ? h('span', { text: `${fmtDur(pi.dur)} door to door` }) : null),
+        bud ? h('span', { class: bud.over ? 'over' : null, text: bud.text }) : null,
+        dur ? h('span', { text: `${fmtDur(dur)} door to door` }) : null),
       // with no other costs the fares stand alone, and any remarks go under them
       h('div', { class: 'sh-sum' + (extras ? '' : ' solo') }, fares, extras || rem ? h('div', { class: 'sh-side' }, extras, rem) : null),
       h('div', { class: 'sh-acts' },
@@ -8998,6 +9234,19 @@ function showGo(i) {
   showTick();
 }
 function showStep(d) { if (SHOW) showGo(SHOW.i + d); }
+// The trip changed under an open show (in another tab): it goes on with the plan as it is now, on the same slide,
+// or ends when the plan's route is no longer the one it was showing.
+function showRefresh() {
+  const s = SHOW; if (!s) return;
+  const pi = PLBY[s.pi.id];
+  if (!pi || !pi.legs.length || pi.legs.join('|') !== s.pi.legs.join('|')) { closeShow(); toast('The slide show closed: its plan changed in another tab'); return; }
+  s.pi = pi; s.slides = showSlides(pi);
+  const rail = s.box.querySelector('.sh-rail'), here = rail.querySelector('.sh-here');
+  rail.replaceChildren(...s.slides.map(showRailItem), here);
+  s.box.style.setProperty('--c', pi.color);
+  s.box.querySelector('.sh-title b').textContent = pi.name;
+  showGo(s.i); // the slide comes in again with what it says now
+}
 // the name over the route of where the show is: a place, or a leg's mode and how long it takes
 function showHere() {
   const s = SHOW; if (!s) return;
@@ -9055,7 +9304,7 @@ function showSpeedSync() {
 // every slide at once, as cards: a click goes to it. The show pauses while they are open.
 function showCard(sd, pi) {
   if (sd.k === 'start') { const w = pi.nodes.find(id => S.nodes[id] && S.nodes[id].img); return { eye: 'Plan', title: pi.name, when: sd.t != null ? fmtDT(sd.t) : null, c: pi.color, img: w ? S.nodes[w].img : null }; }
-  if (sd.k === 'end') return { eye: 'Summary', title: `${money(pi.cost)} per head`, when: pi.dur ? `${fmtDur(pi.dur)} door to door` : null, c: pi.color };
+  if (sd.k === 'end') return { eye: 'Summary', title: `${showCur(pi)(pi.cost)} per head`, when: showDur(pi) ? `${fmtDur(showDur(pi))} door to door` : null, c: pi.color };
   if (sd.k === 'leg') { const l = S.legs[sd.id], m = MODE[l.mode] || MODE.other; return { eye: `Leg ${sd.n} · ${m.label}`, title: legLabel(sd.id), when: [l.name, sd.t != null ? fmtDT(sd.t) : null].filter(Boolean).join(' · ') || null, c: m.color }; }
   const n = S.nodes[sd.node];
   return { eye: sd.stop === 0 ? 'Start' : sd.last ? 'Destination' : `Stop ${sd.stop}`, title: nodeName(sd.node), when: sd.t != null ? fmtDT(sd.t) : null, c: pi.color, img: n && n.img };
@@ -9127,7 +9376,7 @@ function showKey(e) {
 
 /* ---------- start ---------- */
 LIB = loadLib();
-TRIP = LIB.trips[UI.trip] ? UI.trip : LIB.tripOrder[0];
+TRIP = hasKey(LIB.trips, UI.trip) ? UI.trip : LIB.tripOrder[0];
 UI.trip = TRIP;
 S = tripView(TRIP);
 { const bm = document.querySelector('.brand-mark'), fav = document.querySelector('link[rel=icon]'); if (bm && fav) bm.src = fav.href; }
