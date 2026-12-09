@@ -8,7 +8,7 @@ Your responsibilities:
 
 - Include every place, every way of travelling between them, and every route the person wants to compare.
 - Follow every rule on this page. A file that breaks a rule is rejected, or parts of it are marked incomplete.
-- Never guess a time or a fare. If one is missing, ask for it. If you are told to estimate, use realistic values and say so in `info` or a plan's `remarks`.
+- Never guess a time, a fare, or a flight, train or bus number. If one is missing, ask for it. If you are told to estimate, use realistic times and fares and say so in `info` or a plan's `remarks`, but leave out any number you were not given: the operator's name alone is fine.
 - Reply with the JSON only. If you can create files, save it as a file instead. The file's name is the trip's name, so name it after the trip, such as `Goa-in-December.json`.
 
 ## Example
@@ -30,10 +30,10 @@ Two ways from home to Calangute: fly, or take the overnight train.
   },
   "legs": {
     "l1": { "from": "home", "to": "maa", "mode": "cab", "dep": "2026-12-19T05:00", "arr": "2026-12-19T06:00", "cost": 600 },
-    "l2": { "from": "maa", "to": "goi", "mode": "flight", "dep": "2026-12-19T08:30", "arr": "2026-12-19T10:00", "cost": 5200, "buf": 30, "info": "Morning flight, 15 kg bag" },
+    "l2": { "from": "maa", "to": "goi", "mode": "flight", "dep": "2026-12-19T08:30", "arr": "2026-12-19T10:00", "cost": 5200, "buf": 30, "name": "IndiGo 6E 2134", "info": "15 kg bag" },
     "l3": { "from": "goi", "to": "cal", "mode": "cab", "dep": "2026-12-19T11:00", "arr": "2026-12-19T12:15", "cost": 1500 },
     "l4": { "from": "home", "to": "mas", "mode": "cab", "dep": "2026-12-18T19:00", "arr": "2026-12-18T19:45", "cost": 350 },
-    "l5": { "from": "mas", "to": "mao", "mode": "train", "dep": "2026-12-18T21:00", "arr": "2026-12-19T16:30", "cost": 1800, "info": "Sleeper class" },
+    "l5": { "from": "mas", "to": "mao", "mode": "train", "dep": "2026-12-18T21:00", "arr": "2026-12-19T16:30", "cost": 1800, "name": "Chennai Express", "info": "Sleeper class" },
     "l6": { "from": "mao", "to": "cal", "mode": "cab", "dep": "2026-12-19T17:00", "arr": "2026-12-19T18:15", "cost": 1400 }
   },
   "plans": {
@@ -83,12 +83,13 @@ One journey: one vehicle, from one place to another, at set times.
 |---|---|---|
 | `from` | yes | A place id. |
 | `to` | yes | A place id, not the same as `from`. |
-| `mode` | yes | `flight`, `train`, `bus`, `cab`, `ferry` or `other`. For anything else (a walk, the metro, an auto rickshaw) use `other` and say what it is in `info`. |
+| `mode` | yes | `flight`, `train`, `bus`, `cab`, `ferry` or `other`. For anything else (a walk, the metro, an auto rickshaw) use `other` and say what it is in `name`. |
+| `name` | no | The flight, train, bus or boat by its name or number, such as `IndiGo 6E 2134` or `Shatabdi Express`; for `other`, what it is, such as `Walk`. Up to 60 characters. |
 | `dep` | yes | When it leaves, written as `YYYY-MM-DDTHH:MM`. |
 | `arr` | yes | When it arrives, in the same form, and later than `dep`. |
 | `cost` | yes | The fare for one person, 0 or more. Use `0` if it is free, or if another leg's fare covers it (say which in `info`). |
 | `buf` | no | Minutes to allow after arrival for delays, baggage or a walk. 0 or more. |
-| `info` | no | Short text, such as a flight number or seat class. |
+| `info` | no | Short text, such as a seat class, a terminal or a booking reference. |
 | `links` | no | As for a place. |
 
 - No two legs may share the same `from`, `to`, `dep` and `arr`.

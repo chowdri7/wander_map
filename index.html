@@ -1984,94 +1984,107 @@ body.showing{overflow:hidden}
 .sh-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;user-select:none}
 .sh-nav{position:absolute;top:50%;z-index:5;width:52px;height:52px;margin-top:-26px}
 .sh-nav.prev{left:18px}.sh-nav.next{right:18px}
-.sh-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;animation:shIn .7s cubic-bezier(.2,.7,.2,1) both}
-.sh-slide.back{animation-name:shInBack}
-.sh-slide.out{animation:shOut .6s ease both;pointer-events:none}
-.sh-slide.out.back{animation-name:shOutBack}
-@keyframes shIn{from{opacity:0;transform:translateX(3%)}}
-@keyframes shInBack{from{opacity:0;transform:translateX(-3%)}}
-@keyframes shOut{to{opacity:0;transform:translateX(-2%)}}
-@keyframes shOutBack{to{opacity:0;transform:translateX(2%)}}
+.sh-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;--dx:34px;animation:wmFade .6s ease-out both}
+.sh-slide.back{--dx:-34px}
+.sh-slide.out{animation:none;pointer-events:none} /* the last slide stays under the new one as it fades in; only its words leave */
 /* the light behind it: the plan's or mode's colour, and the sky at that hour, drifting slowly */
 .sh-amb{position:absolute;inset:-12%;background:radial-gradient(58% 52% at 20% 18%,color-mix(in srgb,var(--c) 44%,transparent),transparent 70%),radial-gradient(56% 62% at 86% 82%,color-mix(in srgb,var(--tod,#3b4a8a) 50%,transparent),transparent 72%),var(--sh-bg);animation:shDrift 26s ease-in-out infinite alternate}
 @keyframes shDrift{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,1.5%) scale(1.06)}}
 .sh-mono{position:absolute;right:-1vw;top:2vh;font:var(--sh-head-w) min(64vh,46vw)/.82 var(--sh-head);letter-spacing:-.05em;color:color-mix(in srgb,var(--c) 20%,transparent);pointer-events:none;user-select:none;animation:shKen 16s ease-out both}
-.sh-media{position:absolute;inset:0;overflow:hidden;background:#000}
+.sh-media{position:absolute;inset:0;overflow:hidden;background:#000;animation:shSettle 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes shSettle{from{transform:scale(1.06)}}
 .sh-media img{position:absolute;display:block}
 .sh-media .bk{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(34px) brightness(.45) saturate(1.15);animation:shDrift 26s ease-in-out infinite alternate}
 .sh-media .fr{inset:0;width:100%;height:100%;object-fit:contain;animation:shKen 16s ease-out both}
 @keyframes shKen{from{transform:scale(1)}to{transform:scale(1.07) translate(1%,-1%)}}
-.sh-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,6,9,.95) 0%,rgba(5,6,9,.62) 38%,rgba(5,6,9,0) 74%),radial-gradient(130% 110% at 50% 40%,transparent 55%,rgba(0,0,0,.5) 100%)}
-.sh-body{position:relative;z-index:2;max-height:100%;overflow:auto;padding:clamp(64px,11vh,96px) clamp(20px,8vw,120px) clamp(112px,17vh,156px);max-width:1180px;scrollbar-width:thin}
-.sh-body > *{animation:shRise .8s cubic-bezier(.2,.7,.2,1) both}
-.sh-body > :nth-child(2){animation-delay:.06s}.sh-body > :nth-child(3){animation-delay:.12s}.sh-body > :nth-child(4){animation-delay:.18s}
-.sh-body > :nth-child(5){animation-delay:.24s}.sh-body > :nth-child(6){animation-delay:.3s}.sh-body > :nth-child(n+7){animation-delay:.36s}
-@keyframes shRise{from{opacity:0;transform:translateY(16px)}}
+.sh-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,6,9,.95) 0%,rgba(5,6,9,.66) 40%,rgba(5,6,9,0) 76%),radial-gradient(130% 110% at 50% 40%,transparent 55%,rgba(0,0,0,.5) 100%)}
+/* the words: one column, always starting at the same place, each part coming in a beat after the one before */
+.sh-body{position:relative;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;width:100%;max-width:1240px;max-height:100%;overflow:auto;padding:clamp(72px,12vh,110px) clamp(24px,7vw,112px) clamp(108px,16vh,148px);scrollbar-width:thin}
+.sh-body > *{animation:shRise .7s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(.1s + var(--i,0) * .07s)}
+@keyframes shRise{from{opacity:0;transform:translate3d(var(--dx),0,0);filter:blur(8px)}}
+.sh-slide.out .sh-body > *{animation:shLeave .32s ease-in both}
+@keyframes shLeave{to{opacity:0;transform:translate3d(calc(var(--dx) * -.6),0,0);filter:blur(6px)}}
 
-/* what is on a slide */
-.sh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 clamp(10px,2vh,18px)}
-.sh-pill{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:var(--sh-pill);background:var(--sh-tile);border:1px solid var(--sh-line);font:600 12.5px var(--sh-num);color:var(--sh-ink2);white-space:nowrap}
-.sh-pill::before{width:14px;height:14px}
-.sh-pill.day{background:color-mix(in srgb,var(--sh-acc) 16%,transparent);border-color:color-mix(in srgb,var(--sh-acc) 42%,transparent);color:var(--sh-ink)}
-.sh-pill.tod::before{background:var(--tod,currentColor)}
-.sh-eye{margin:0 0 10px;font:700 12px var(--sh-num);letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 62%,#fff)}
-.sh-h{margin:0;font-family:var(--sh-head);font-weight:var(--sh-head-w);font-size:clamp(30px,min(6vw,9vh),76px);line-height:1.02;letter-spacing:-.015em;color:#fff;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.sh-route{margin:clamp(8px,1.6vh,14px) 0 0;max-width:72ch;font-size:clamp(14px,1.6vw,18px);line-height:1.5;color:var(--sh-ink2)}
-.sh-note{margin:clamp(12px,2.2vh,20px) 0 0;max-width:68ch;font-size:clamp(14px,1.5vw,17px);line-height:1.6;color:var(--sh-ink2);white-space:pre-wrap;overflow-wrap:anywhere}
-.sh-hint{margin:16px 0 0;font-size:13px;color:var(--sh-mute)}
-.sh-times{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.8vh,24px)}
-.sh-time{min-width:150px;padding:14px 18px;border-radius:var(--sh-r-sm);background:var(--sh-tile);border:1px solid var(--sh-line)}
-.sh-time.wait{background:color-mix(in srgb,var(--c) 20%,transparent);border-color:color-mix(in srgb,var(--c) 48%,transparent)}
-:is(.sh-time,.sh-fact) small{display:block;font:600 11px var(--sh-num);letter-spacing:.1em;text-transform:uppercase;color:var(--sh-mute)}
-.sh-time b{display:block;margin-top:7px;font:var(--sh-head-w) clamp(22px,min(2.8vw,5vh),34px)/1.05 var(--sh-big);color:#fff;white-space:nowrap}
-.sh-time span{display:block;margin-top:5px;font:500 12.5px var(--sh-num);color:var(--sh-ink2)}
-/* each figure as wide as what it says, on one line, the row as tall as its tallest */
-.sh-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.8vh,24px);max-width:1100px}
-.sh-fact{flex:0 1 auto;min-width:150px;padding:13px 16px;border-radius:var(--sh-r-sm);background:var(--sh-tile);border:1px solid var(--sh-line)}
-.sh-fact b{display:block;margin-top:6px;font:600 clamp(16px,1.8vw,21px)/1.25 var(--sh-num);color:#fff;white-space:nowrap}
-.sh-fact.total{background:color-mix(in srgb,var(--sh-acc) 18%,transparent);border-color:color-mix(in srgb,var(--sh-acc) 48%,transparent)}
-.sh-fact.total b{color:var(--sh-acc)}
-.sh-fact.over b{color:var(--sh-bad)}
-.sh-meter{display:block;height:6px;margin-top:10px;border-radius:3px;background:var(--sh-tile2);overflow:hidden}
-.sh-meter i{display:block;height:100%;border-radius:3px;background:var(--sh-acc)}
-.sh-fact.over .sh-meter i{background:var(--sh-bad)}
-.sh-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,3vh,26px)}
-.sh-go{height:46px;padding:0 20px 0 16px;border-radius:var(--sh-pill);border:1px solid var(--sh-line);background:var(--sh-tile);color:var(--sh-ink);display:inline-flex;align-items:center;gap:9px;font:600 14.5px var(--font);cursor:pointer;transition:background-color .15s}
+/* what is on a slide: what it is and when, on one line; the headline; a line under it; then its figures */
+.sh-kick{display:flex;flex-wrap:wrap;align-items:center;row-gap:4px;margin:0 0 clamp(10px,1.8vh,16px);font:600 13px/1.4 var(--sh-num);color:var(--sh-mute)}
+.sh-kick b{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 62%,#fff)}
+.sh-kick span::before{content:"";display:inline-block;width:4px;height:4px;margin:0 11px;border-radius:50%;background:currentColor;opacity:.55;vertical-align:middle}
+.sh-kick .tod{color:var(--sh-ink2)}
+.sh-kick .tod::before{width:7px;height:7px;margin:0 9px 0 11px;background:var(--tod);opacity:1;box-shadow:0 0 8px var(--tod)} /* the colour of that hour */
+.sh-h{margin:0;max-width:22ch;font:var(--sh-head-w) clamp(34px,min(5.4vw,9vh),72px)/1.04 var(--sh-head);letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.sh-sub{margin:clamp(8px,1.4vh,12px) 0 0;max-width:64ch;font:500 clamp(15px,1.5vw,18px)/1.45 var(--font);color:var(--sh-ink2)}
+.sh-sub.over{color:var(--sh-bad)}
+.sh-how{display:inline-flex;align-items:center;gap:9px;font-weight:600;color:color-mix(in srgb,var(--c) 70%,#fff)}
+.sh-how::before{width:19px;height:19px}
+.sh-note{margin:clamp(14px,2.4vh,22px) 0 0;max-width:64ch;font-size:clamp(14px,1.4vw,16.5px);line-height:1.6;color:var(--sh-ink2);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+/* figures side by side in one strip, split by thin lines, every one the same height */
+.sh-stats{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,auto);grid-template-rows:repeat(4,auto);max-width:100%;margin-top:clamp(18px,3.2vh,30px);border-radius:var(--sh-r-sm);background:rgba(10,12,18,.5);border:1px solid var(--sh-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
+.sh-stat{display:grid;grid-row:1 / -1;grid-template-rows:subgrid;align-content:start;min-width:0;padding:14px 22px 15px} /* each figure on the same line as the others, however its label wraps */
+.sh-stat + .sh-stat{box-shadow:inset 1px 0 0 var(--sh-line)}
+.sh-stat small{display:block;max-width:26ch;font:600 11px/1.3 var(--sh-num);letter-spacing:.1em;text-transform:uppercase;color:var(--sh-mute)}
+.sh-stat b{display:block;margin-top:7px;font:600 clamp(20px,min(2.2vw,4vh),28px)/1.1 var(--sh-num);font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.sh-stat > span:not(.sh-meter){display:block;margin-top:5px;font:500 12.5px/1.3 var(--sh-num);color:var(--sh-ink2);white-space:nowrap}
+.sh-stat.total b{color:var(--sh-acc)}
+.sh-stat.over b,.sh-stat.over > span:not(.sh-meter){color:var(--sh-bad)}
+.sh-stat.wait small{color:color-mix(in srgb,var(--c) 62%,#fff)}
+.sh-meter{display:block;height:4px;margin-top:9px;border-radius:2px;background:var(--sh-tile2);overflow:hidden}
+.sh-meter i{display:block;height:100%;border-radius:2px;background:var(--sh-acc);transform-origin:left;transform:scaleX(var(--w));animation:shGrow 1s cubic-bezier(.3,.7,.2,1) .55s both}
+@keyframes shGrow{from{transform:scaleX(0)}}
+.sh-stat.over .sh-meter i{background:var(--sh-bad)}
+.sh-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(20px,3.6vh,32px)}
+.sh-go{height:46px;padding:0 20px 0 16px;border-radius:var(--sh-pill);border:1px solid var(--sh-line);background:var(--sh-tile);color:var(--sh-ink);display:inline-flex;align-items:center;gap:9px;font:600 14.5px var(--font);cursor:pointer;transition:background-color .15s,transform .15s}
 .sh-go::before{width:18px;height:18px}
 .sh-go:hover{background:var(--sh-tile2)}
+.sh-go:active{transform:scale(.97)}
 .sh-go.lead{background:var(--sh-acc);border-color:transparent;color:var(--sh-acc-ink)}
 .sh-go.lead:hover{background:color-mix(in srgb,var(--sh-acc) 86%,#fff)}
-/* a leg: where it leaves and arrives, with the way drawn between them and the mode travelling along it */
-.sh-mode{display:inline-flex;align-items:center;gap:8px;height:30px;margin:0 0 14px;padding:0 13px 0 10px;border-radius:var(--sh-pill);background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);font:600 13.5px var(--font);color:#fff}
-.sh-mode::before{width:17px;height:17px}
-/* both times sit on one line with the way between them, whatever is written under each */
-.sh-trip{--sh-tsz:clamp(24px,min(3.4vw,6.5vh),46px);display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,1.7fr) minmax(0,1fr);align-items:start;gap:22px;max-width:1040px;margin-top:clamp(16px,3.4vh,30px)}
+/* a leg, like a ticket: where it leaves and arrives, each with its time, and the way drawn between them */
+.sh-trip{--sh-tsz:clamp(28px,min(3.6vw,6.4vh),48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,1.6fr) minmax(0,1fr);align-items:start;gap:28px;width:100%;max-width:1040px;margin-top:clamp(20px,3.6vh,34px)}
 .sh-end{min-width:0}
-.sh-end.to{text-align:right}
-.sh-end b{display:block;font:var(--sh-head-w) var(--sh-tsz)/1 var(--sh-big);color:#fff;white-space:nowrap}
-.sh-end span{display:block;margin-top:8px;font-size:clamp(13px,1.3vw,15px);font-weight:600;color:var(--sh-ink);overflow-wrap:anywhere}
-.sh-end small{display:block;margin-top:3px;font:500 12px var(--sh-num);color:var(--sh-mute)}
+.sh-end.to{text-align:right;animation:shArrive .6s ease calc(.35s + var(--sh-go,2s)) both}
+@keyframes shArrive{from{opacity:.4}}
+.sh-track.still + .sh-end.to{animation:none}
+.sh-end b{display:block;font:var(--sh-head-w) var(--sh-tsz)/1 var(--sh-big);font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.sh-end span{display:block;margin-top:10px;font:600 clamp(14px,1.35vw,17px)/1.3 var(--font);color:var(--sh-ink);overflow-wrap:anywhere}
+.sh-end small{display:block;margin-top:4px;font:500 12.5px var(--sh-num);color:var(--sh-mute)}
 .sh-end.notime span{margin-top:0;line-height:var(--sh-tsz)} /* no time known: the place's name sits on the line instead */
 .sh-track{position:relative;height:var(--sh-tsz)}
-.sh-rule{position:absolute;left:0;right:0;top:50%;height:var(--sh-lw);margin-top:calc(var(--sh-lw) / -2);border-radius:var(--sh-lw);background:var(--c);transform-origin:left;animation:shDraw calc(var(--sh-ms) * .45) cubic-bezier(.3,.6,.2,1) both}
-html[data-look="soft"] .sh-rule{box-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.sh-way{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 5px,transparent 5px 11px)}
+.sh-rule{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent);transform-origin:left;animation:shDraw var(--sh-go,2s) cubic-bezier(.45,0,.25,1) .35s both}
 @keyframes shDraw{from{transform:scaleX(0)}}
-.sh-pin{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-sizing:border-box;background:var(--sh-bg);border:2.5px solid #fff}
-.sh-pin.a{left:0}.sh-pin.b{left:100%}
-html[data-look="soft"] .sh-pin{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--c);border:3.5px solid var(--sh-bg)}
-.sh-took{position:absolute;left:50%;top:calc(50% + 24px);transform:translateX(-50%);font:600 13px var(--sh-num);color:var(--sh-ink2);white-space:nowrap}
-.sh-mover{position:absolute;top:50%;left:50%;z-index:1;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--c);color:#0b0e14;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 22%,transparent),0 8px 24px rgba(0,0,0,.45);animation:shMove calc(var(--sh-ms) * .9) cubic-bezier(.45,0,.3,1) both}
-.sh-mover.still{animation:none}
-.sh-mover::before{width:19px;height:19px}
-@keyframes shMove{from{left:0}to{left:100%}}
-/* the summary: time on the move against time waiting */
-.sh-split{display:flex;max-width:960px;height:12px;margin-top:clamp(14px,3vh,26px);border-radius:6px;overflow:hidden;background:var(--sh-tile2)}
-.sh-split i{display:block;height:100%;transform-origin:left;animation:shDraw 1.2s cubic-bezier(.3,.6,.2,1) .2s both}
+.sh-pin{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;box-sizing:border-box;background:var(--c);border:3.5px solid var(--sh-bg)}
+.sh-pin.a{left:0}
+.sh-pin.b{left:100%;animation:shLand .4s ease calc(.35s + var(--sh-go,2s)) both}
+@keyframes shLand{from{background:var(--sh-bg);border-color:rgba(255,255,255,.5)}}
+.sh-pin.b::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:shRing 1s ease-out calc(.35s + var(--sh-go,2s)) both}
+@keyframes shRing{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(3.2)}}
+.sh-took{position:absolute;left:50%;top:calc(50% + 30px);transform:translateX(-50%);font:600 13px var(--sh-num);color:var(--sh-ink2);white-space:nowrap}
+.sh-run{position:absolute;inset:0;pointer-events:none;animation:shRun var(--sh-go,2s) cubic-bezier(.45,0,.25,1) .35s both}
+@keyframes shRun{from{transform:translateX(-100%)}}
+.sh-mover{position:absolute;right:-21px;top:50%;z-index:1;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--c);color:#0b0e14;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 22%,transparent),0 8px 24px rgba(0,0,0,.45)}
+.sh-mover::before{width:20px;height:20px}
+.sh-track.still :is(.sh-run,.sh-rule,.sh-pin.b,.sh-pin.b::after){animation:none}
+.sh-track.still .sh-run{transform:translateX(-50%)} /* no times: it waits halfway */
+/* the summary: the time on the move and waiting beside what it costs, as a bill */
+.sh-sum{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:clamp(24px,4vw,56px);align-items:start;width:100%;max-width:1060px;margin-top:clamp(18px,3.2vh,30px)}
+.sh-sum .sh-stats{margin-top:0}
+.sh-tb{display:inline-flex;flex-direction:column;max-width:100%}
+.sh-split{display:flex;gap:3px;height:8px;margin-top:12px;border-radius:4px;overflow:hidden}
+.sh-split i{display:block;flex-basis:0;min-width:3px;height:100%;transform-origin:left;animation:shDraw 1.1s cubic-bezier(.3,.6,.2,1) .45s both}
 .sh-split .mv{background:var(--c)}
-.sh-split .wt{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 50%,transparent) 0 5px,color-mix(in srgb,var(--c) 22%,transparent) 5px 10px)}
-.sh-split-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font:500 13px var(--sh-num);color:var(--sh-ink2)}
-.sh-split-key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:3px;vertical-align:-1px;background:var(--c)}
-.sh-split-key .wt::before{background:color-mix(in srgb,var(--c) 45%,transparent)}
+.sh-split .wt{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 55%,transparent) 0 4px,color-mix(in srgb,var(--c) 22%,transparent) 4px 8px)}
+.sh-stat:is(.mv,.wt) small::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:2px;background:var(--c)}
+.sh-stat.wt small::before{background:color-mix(in srgb,var(--c) 45%,transparent)}
+.sh-note.remarks{margin-top:16px;-webkit-line-clamp:3}
+.sh-bill{list-style:none;margin:0;padding:4px 20px;border-radius:var(--sh-r-sm);background:rgba(10,12,18,.5);border:1px solid var(--sh-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sh-bill li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:9px 0;font:500 14.5px/1.35 var(--font);color:var(--sh-ink2);animation:shRise .6s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(.3s + var(--r,0) * .06s)}
+.sh-bill li + li{border-top:1px solid var(--sh-line)}
+.sh-bill li:nth-child(2){--r:1}.sh-bill li:nth-child(3){--r:2}.sh-bill li:nth-child(4){--r:3}.sh-bill li:nth-child(5){--r:4}.sh-bill li:nth-child(6){--r:5}.sh-bill li:nth-child(n+7){--r:6}
+.sh-bill span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-bill b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sh-bill .total{border-top-color:rgba(255,255,255,.3);font-weight:700;color:var(--sh-ink)}
+.sh-bill .total b{font-size:18px;color:var(--sh-acc)}
+
 
 /* the bottom: the route itself is the way through the show. Each stop and leg is a slide; the one shown is lit */
 .sh-dock{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:40px clamp(16px,4vw,44px) 20px;background:linear-gradient(transparent,rgba(0,0,0,.62) 55%);transition:opacity .4s ease}
@@ -2118,11 +2131,12 @@ html[data-look="soft"] .sh-pin{width:18px;height:18px;margin:-9px 0 0 -9px;backg
 .sh-card em{display:block;margin-top:4px;font:normal 500 12px var(--sh-num);color:var(--sh-ink2)}
 .sh-card:hover{border-color:color-mix(in srgb,var(--c) 65%,transparent);transform:translateY(-2px)}
 .sh-card[aria-current]{border-color:var(--sh-acc);box-shadow:0 0 0 1px var(--sh-acc)}
-/* a short window (a laptop, or a browser with its bars showing): tighter tiles, and the keys hint makes way */
-@media (max-height:680px){
-  .sh-hint{display:none}
-  .sh-route{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} /* the whole route is the rail along the bottom */
-  :is(.sh-fact,.sh-time){padding:10px 14px}
+/* a short window (a laptop, or a browser with its bars showing): tighter figures, shorter notes, no remarks */
+@media (max-height:700px){
+  .sh-note{-webkit-line-clamp:2}
+  .sh-note.remarks{display:none}
+  .sh-stat{padding:11px 18px 12px}
+  .sh-bill li{padding:6px 0}
   .sh-go{height:40px}
   .sh-dock{padding-top:32px;padding-bottom:14px}
 }
@@ -2131,13 +2145,25 @@ html[data-look="soft"] .sh-pin{width:18px;height:18px;margin:-9px 0 0 -9px;backg
   .sh-top{gap:8px;padding:10px 12px 28px}
   .sh-ctl{gap:6px}.sh-btn{height:38px;min-width:38px}
   .sh-body{padding:76px 20px 124px}
-  .sh-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sh-fact{min-width:0}
-  .sh-fact.wide{grid-column:1 / -1}
-  .sh-fact b{white-space:normal;overflow-wrap:anywhere}
-  .sh-time{min-width:0;flex:1 1 130px;padding:12px 14px}
+  .sh-h{font-size:clamp(28px,8.4vw,40px)}
+  .sh-kick span::before{margin:0 8px}
+  /* the figures two to a row, the last one across both when it is alone */
+  .sh-stats{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;width:100%}
+  .sh-stat{grid-row:span 4;padding:12px 14px}
+  .sh-tb{display:flex;width:100%}
+  .sh-stat + .sh-stat{box-shadow:none}
+  .sh-stat:nth-child(even){box-shadow:inset 1px 0 0 var(--sh-line)}
+  .sh-stat:nth-child(n+3){border-top:1px solid var(--sh-line)}
+  .sh-stat:last-child:nth-child(odd){grid-column:1 / -1}
+  /* three figures fit side by side */
+  .sh-stats:has(> .sh-stat:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sh-stats:has(> .sh-stat:nth-child(3):last-child) > .sh-stat{padding:12px}
+  .sh-stats:has(> .sh-stat:nth-child(3):last-child) > .sh-stat:nth-child(3){grid-column:auto;border-top:0;box-shadow:inset 1px 0 0 var(--sh-line)}
+  .sh-stat b{white-space:normal;overflow-wrap:anywhere}
   .sh-trip{--sh-tsz:26px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin-top:22px}
-  .sh-track{grid-column:1 / -1;grid-row:1;height:40px;margin:0 10px 30px}
+  .sh-track{grid-column:1 / -1;grid-row:1;height:44px;margin:0 12px 34px}
+  .sh-sum{grid-template-columns:minmax(0,1fr);gap:14px}
+  .sh-note.remarks{display:none} /* the plan's remarks are in its details */
   .sh-dock{padding:34px 12px 14px}
   .sh-r.cap{padding:0 6px}.sh-r.cap span{display:none}
   .sh-r.stop{flex-basis:18px}
@@ -2146,10 +2172,12 @@ html[data-look="soft"] .sh-pin{width:18px;height:18px;margin:-9px 0 0 -9px;backg
   .sh-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 12px 20px}
   .sh-card{min-height:112px}
 }
+/* less motion, asked for by the system or in Settings: every slide is simply there, in its final state (the line
+   that shows how long a playing slide has left still runs) */
 @media (prefers-reduced-motion:reduce){
-  .show,.sh-slide,.sh-slide.out,.sh-body > *,.sh-amb,.sh-mono,.sh-media img,.sh-rule,.sh-mover,.sh-split i,.sh-grid{animation:none !important}
-  .sh-here{transition:none}
+  .show,.show :not(.sh-timer),.show ::before,.show ::after{animation:none !important;transition:none !important}
 }
+body.still .show,body.still .show :not(.sh-timer),body.still .show ::before,body.still .show ::after{animation:none !important;transition:none !important}
 .pp-play{width:100%;height:auto;min-height:40px;margin:0 0 14px;padding:8px 14px;justify-content:center;gap:8px;font-size:14px;border-radius:10px}
 .pp-play::before{width:18px;height:18px}
 .pp-play small{font-weight:500;opacity:.8;font-size:12px}
@@ -2479,6 +2507,7 @@ html[data-look="soft"] .pp-play{height:46px;min-height:46px;border-radius:16px}
 .soft-steps .go:focus-visible .mchip{box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 60%,transparent)}
 .soft-steps .fare{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums} /* fares keep to one column, at the right */
 .soft-steps .go .pp-info{flex-basis:100%;margin-top:0;font-size:12.5px;color:var(--ink2)}
+.soft-steps .go .pp-name{flex-basis:100%;font-weight:600;font-size:13px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere} /* the flight, train or bus by its name */
 .soft-steps .day .dc{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:12px;background:var(--surface2);font-weight:700;font-size:12.5px}
 /* the other costs, the total and the budget */
 .pp-costs{margin-top:14px;font-variant-numeric:tabular-nums}
@@ -2767,7 +2796,10 @@ const MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oc
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const BUFS = [0, 15, 30, 60, 120, 180];
 const SORTS = ['made', 'cost', 'costDesc', 'start', 'end', 'dur'];
-const LEGF = { from: '', to: '', mode: 'flight', info: '', cost: '', dep: '', arr: '', buf: '' }; // and links, a list, only when it has some
+const LEGF = { from: '', to: '', mode: 'flight', name: '', info: '', cost: '', dep: '', arr: '', buf: '' }; // and links, a list, only when it has some
+const LEG_NAME_MAX = 60; // a leg's name or number: the flight, train, bus or boat it is
+// what a leg's name looks like, for each way to travel
+const LEG_NAME_EG = { flight: 'e.g. IndiGo 6E 2134', train: 'e.g. Shatabdi Express 12007', bus: 'e.g. KSRTC Airavat', cab: 'e.g. Uber, or a hired car', ferry: 'e.g. Stena Hollandica', other: 'e.g. Metro Line 1' };
 
 /* ---------- state ---------- */
 let S = null;                       // saved: nodes, legs, plans (of the trip that is open)
@@ -2934,6 +2966,8 @@ function planColor(p) { return p && Number.isInteger(p.cslot) && p.cslot >= 0 &&
 // Legs are coloured by how you travel; plans keep their own colour for tabs, badges and waits.
 function legColor(id) { const l = S.legs[id]; return (l && MODE[l.mode] ? MODE[l.mode] : MODE.other).color; }
 function legLabel(id) { const l = S.legs[id]; return `${nodeName(l.from)} → ${nodeName(l.to)}`; }
+// how a leg travels, with its name when it has one: "Train · Eurostar 9114"
+function legHow(l) { const m = MODE[l.mode] || MODE.other; return l.name ? `${m.label} · ${l.name}` : m.label; }
 function byDep(a, b) { return (T[a] && T[a].dep != null ? T[a].dep : Infinity) - (T[b] && T[b].dep != null ? T[b].dep : Infinity); }
 function legsFrom(id) { return Object.keys(S.legs).filter(l => S.legs[l].from === id).sort(byDep); }
 function legsTo(id) { return Object.keys(S.legs).filter(l => S.legs[l].to === id).sort(byDep); }
@@ -3225,6 +3259,7 @@ function normalize(d) {
       let v = l[f];
       if (f === 'cost' || f === 'buf') v = num(v) ?? '';
       else if (f === 'dep' || f === 'arr') v = toLocal(ts(v)); // in the form's own date format, so an opened leg shows its times
+      else if (f === 'name') v = String(v ?? '').trim().slice(0, LEG_NAME_MAX);
       else v = v == null ? LEGF[f] : String(v);
       o[f] = v;
     }
@@ -3837,7 +3872,7 @@ function statusAt(pi, t) {
     if (t >= c.dep && t < c.arr) {
       const m = MODE[l.mode] || MODE.other;
       if (c.buf && t >= c.arrSched) return { kind: 'buf', leg: id, text: `Buffer time, ${legLabel(id)}`, sub: `due ${shortDT(c.arrSched)}, latest ${shortDT(c.arr)}` };
-      return { kind: 'move', leg: id, text: `${m.tag}, ${legLabel(id)}`, sub: c.buf ? `arrives ${shortDT(c.arrSched)} (+${fmtDur(c.buf)} buffer)` : `arrives ${shortDT(c.arr)}` };
+      return { kind: 'move', leg: id, text: `${legHow(l)}, ${legLabel(id)}`, sub: c.buf ? `arrives ${shortDT(c.arrSched)} (+${fmtDur(c.buf)} buffer)` : `arrives ${shortDT(c.arr)}` };
     }
     if (!nx) return t >= c.arr ? { kind: 'done', text: `Arrived at ${nodeName(l.to)}`, sub: shortDT(c.arr) } : null;
     const nc = T[nx];
@@ -3878,7 +3913,7 @@ function renderMobileList() {
         h('span', { text: t.noArr ? '—' : hm(t.arrSched) })),
       h('div', { class: 'mbody' },
         h('div', { class: 'mroute', text: `${nodeName(l.from)} → ${nodeName(l.to)}` }),
-        h('div', { class: 'mmeta', text: [m.label, t.noDep || t.noArr ? null : fmtDur(t.arrSched - t.dep), t.buf ? `+${fmtDur(t.buf)} buffer` : null, UI.costs && l.cost !== '' ? money(l.cost) : null].filter(Boolean).join(' · ') + nextDay }),
+        h('div', { class: 'mmeta', text: [legHow(l), t.noDep || t.noArr ? null : fmtDur(t.arrSched - t.dep), t.buf ? `+${fmtDur(t.buf)} buffer` : null, UI.costs && l.cost !== '' ? money(l.cost) : null].filter(Boolean).join(' · ') + nextDay }),
         l.info ? h('div', { class: 'minfo', text: l.info }) : null,
         plans ? h('div', { class: 'minfo', text: `In: ${plans}` }) : null)));
   });
@@ -4489,10 +4524,10 @@ function jnPlans(x) {
   return ps.length ? h('span', { class: 'jn-plans', title: ps.length === 1 ? `In ${S.plans[ps[0]].name}` : `In ${ps.length} plans` }, ...ps.map(p => h('i', { style: `--c:${PLBY[p] ? PLBY[p].color : 'var(--s9)'}` }))) : null;
 }
 function jnRow(x, mark, sub, onGo) {
-  const lx = S.legs[x], m = MODE[lx.mode] || MODE.other;
+  const lx = S.legs[x];
   return h('button', { type: 'button', class: 'jn-go', style: `--c:${legColor(x)}`, 'data-nav': x, onclick: onGo,
     onmouseenter: () => { hoverLeg = x; applyHighlight(); }, onmouseleave: () => { hoverLeg = null; applyHighlight(); } },
-    mark, h('span', { class: 'jn-txt' }, h('b', null, legLabel(x), jnPlans(x)), h('small', { text: `${m.label} · ${sub}` })));
+    mark, h('span', { class: 'jn-txt' }, h('b', null, legLabel(x), jnPlans(x)), h('small', { text: `${legHow(lx)} · ${sub}` })));
 }
 // The ways on from a point, as a tree you can unfold branch by branch. `next` gives a leg's ways on,
 // `go` is called with the leg and the chain of legs that leads to it (the first item is the root).
@@ -4537,7 +4572,7 @@ function journeyCard(l) {
   card.append(prev);
   const m = MODE[l.mode] || MODE.other;
   card.append(h('div', { class: 'jn-cur', style: `--c:${legColor(id)}` }, h('span', { class: 'jn-here', 'aria-hidden': 'true' }),
-    h('span', { class: 'jn-txt' }, h('b', { text: legLabel(id) }), h('small', { text: `${m.label} · ${shortDT(t.dep)} → ${shortDT(t.arrSched)} · this leg` }))));
+    h('span', { class: 'jn-txt' }, h('b', { text: legLabel(id) }), h('small', { text: `${legHow(l)} · ${shortDT(t.dep)} → ${shortDT(t.arrSched)} · this leg` }))));
   const next = h('div', { class: 'jn-sect jn-next' }, h('p', { class: 'jn-lab', text: nx.length > 1 ? `Goes on · ${nx.length} ways` : nx.length ? 'Goes on' : `Ends here: no leg leaves ${nodeName(l.to)} after it` }));
   if (nx.length) next.append(branchTree(nx, t.arr, 0, id, nextLegs, (x, chain) => navTo(x, null, chain)));
   card.append(next);
@@ -4589,7 +4624,7 @@ function legTitle(id) {
   const l = S.legs[id], t = T[id], m = MODE[l.mode] || MODE.other;
   const when = `${t.noDep ? 'no leave time' : fmtDT(t.dep)} → ${t.noArr ? 'no arrive time' : fmtDT(t.arrSched)}${!t.noDep && !t.noArr ? ` (${fmtDur(t.arrSched - t.dep)})` : ''}`;
   const ps = LEGPLANS[id] || [];
-  const lines = [legLabel(id), `${m.tag} · ${when}${t.buf ? ` +${fmtDur(t.buf)}` : ''}`];
+  const lines = [legLabel(id), `${legHow(l)} · ${when}${t.buf ? ` +${fmtDur(t.buf)}` : ''}`];
   const meta = [l.cost !== '' ? `${money(l.cost)} per head` : null, ps.length === 1 ? `in ${S.plans[ps[0]].name}` : ps.length ? `in ${ps.length} plans` : null].filter(Boolean).join(' · ');
   if (meta) lines.push(meta);
   if (t.problems.length) lines.push('⚠ ' + t.problems[0].msg + (t.problems.length > 1 ? ` (+${t.problems.length - 1} more)` : ''));
@@ -4969,11 +5004,14 @@ function legFields(box, o, isDraft) {
   const sel_ = h('select', { 'data-f': 'mode' });
   MODES.forEach(([k, label]) => sel_.append(h('option', { value: k, text: label })));
   sel_.value = o.mode;
+  const nameIn = input(o, 'name', 'text', { placeholder: LEG_NAME_EG[o.mode] || LEG_NAME_EG.other, maxlength: String(LEG_NAME_MAX), autocomplete: 'off' });
+  sel_.addEventListener('change', () => { nameIn.placeholder = LEG_NAME_EG[sel_.value] || LEG_NAME_EG.other; }); // the example follows the way you travel
   const how = fgroup('Transport',
     h('div', { class: 'row2' },
       fld('How', sel_),
       fld(`Fare per head (${curSym()})`, input(o, 'cost', 'number', { min: '0', step: '1', inputmode: 'numeric', placeholder: 'e.g. 120', required: true }))),
-    fld('Details', input(o, 'info', 'text', { placeholder: 'Optional: airline, flight no., bus operator…', maxlength: '120' })));
+    fld('Name or number', nameIn, 'Optional: the flight, train, bus or boat'),
+    fld('Details', input(o, 'info', 'text', { placeholder: 'Optional: seat, terminal, booking ref…', maxlength: '120' })));
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Buffer' });
   BUFS.forEach(b => chips.append(h('button', {
     type: 'button', class: 'chip', 'data-b': String(b), 'aria-pressed': String((+o.buf || 0) === b),
@@ -5239,7 +5277,7 @@ function applyEdit(k, id, cand, changed) {
 }
 
 /* ---------- editing a saved place, leg or wait: nothing changes until you press Save ---------- */
-const EDIT_F = { node: ['name', 'note', 'links'], leg: ['from', 'to', 'mode', 'cost', 'info', 'dep', 'arr', 'buf', 'links'], wait: ['label'] };
+const EDIT_F = { node: ['name', 'note', 'links'], leg: ['from', 'to', 'mode', 'name', 'cost', 'info', 'dep', 'arr', 'buf', 'links'], wait: ['label'] };
 // a field's saved value as the form starts from it (links are a list of their own, never the saved one itself)
 function editVal(src, f) { return f === 'links' ? cleanLinks(src.links) : src[f] ?? ''; }
 function pickF(o, fs) { const r = {}; fs.forEach(f => { if (f in o) r[f] = o[f]; }); return r; }
@@ -5322,6 +5360,7 @@ function saveEdit() {
   Object.assign(edit.obj, pickF(formValues(), EDIT_F[k]));
   // text is kept without spaces at either end, the same as for new places and legs
   ['name', 'note', 'info'].forEach(f => { if (f in edit.obj) edit.obj[f] = String(edit.obj[f] ?? '').trim(); });
+  if (k === 'leg' && 'name' in edit.obj) edit.obj.name = edit.obj.name.slice(0, LEG_NAME_MAX);
   if (!linksOk()) return;
   if ('links' in edit.obj) edit.obj.links = finishLinks(edit.obj.links);
   const base = k === 'node' ? S.nodes[id] : S.legs[id]; if (!base) { edit = null; renderInspector(); return; }
@@ -5440,7 +5479,7 @@ function saveDraft() {
     if (d.obj.img) S.nodes[id].img = d.obj.img;
   } else {
     const o = d.obj;
-    id = addLeg({ from: o.from, to: o.to, mode: o.mode, info: String(o.info || '').trim(), cost: +o.cost, dep: o.dep, arr: o.arr, buf: o.buf === '' ? '' : +o.buf });
+    id = addLeg({ from: o.from, to: o.to, mode: o.mode, name: String(o.name || '').trim().slice(0, LEG_NAME_MAX), info: String(o.info || '').trim(), cost: +o.cost, dep: o.dep, arr: o.arr, buf: o.buf === '' ? '' : +o.buf });
     if (links.length) S.legs[id].links = links;
     setFare(id, +o.cost); // one fare per trip: other legs with the same places, transport and times share it
     if (d.plan && S.plans[d.plan]) S.plans[d.plan].pending = (S.plans[d.plan].pending || []).concat(id);
@@ -5500,7 +5539,8 @@ function legView(box, l) {
   box.append(journeyCard(l));
   const row = (k, v) => [h('dt', { text: k }), h('dd', { text: v })];
   box.append(h('dl', { class: 'ro-dl' },
-    ...row('How', m.label + (l.info ? ` · ${l.info}` : '')),
+    ...row('How', legHow(l)),
+    ...(l.info ? row('Details', l.info) : []),
     ...row('Leaves', t.dep != null ? `${fmtDT(t.dep)} from ${nodeName(l.from)}` : '—'),
     ...row('Arrives', t.arrSched != null ? `${fmtDT(t.arrSched)} at ${nodeName(l.to)}` : '—'),
     ...row('Travel time', t.timed ? fmtDur(t.arrSched - t.dep) : '—'),
@@ -5721,7 +5761,7 @@ function legRowCells(id) {
     h('td', { class: 'nowrap', text: t.noDep ? '—' : fmtDT(t.dep) }),
     h('td', { class: 'nowrap', text: t.noArr ? '—' : fmtDT(t.arrSched) + (t.buf ? ` (+${fmtDur(t.buf)})` : '') }),
     h('td', { text: legLabel(id) }),
-    h('td', { text: m.tag + (l.info ? ` · ${l.info}` : '') }),
+    h('td', { text: legHow(l) + (l.info ? ` · ${l.info}` : '') }),
   ];
 }
 function hoverRow(tr, id) {
@@ -5782,10 +5822,10 @@ function routeCard(ph) {
   if (!B.chosen.length) chain.append(h('div', { class: 'jn-cur' }, h('span', { class: 'jn-here', 'aria-hidden': 'true' }),
     h('span', { class: 'jn-txt' }, h('b', { text: nodeName(B.start) }), h('small', { text: opts.length ? 'Choose the leg you leave on' : 'No leg can start the plan here' }))));
   B.chosen.forEach((id, i) => {
-    const l = S.legs[id], t = T[id], m = MODE[l.mode] || MODE.other, wait = i > 0 && T[B.chosen[i - 1]].arr != null ? t.dep - T[B.chosen[i - 1]].arr : 0;
+    const l = S.legs[id], t = T[id], wait = i > 0 && T[B.chosen[i - 1]].arr != null ? t.dep - T[B.chosen[i - 1]].arr : 0;
     chain.append(h('div', { class: (i === B.chosen.length - 1 ? 'jn-cur' : 'jn-step'), style: `--c:${legColor(id)}` },
       h('span', { class: 'jn-n', text: String(i + 1) }),
-      h('span', { class: 'jn-txt' }, h('b', null, legLabel(id), jnPlans(id)), h('small', { text: `${m.label} · ${shortDT(t.dep)} → ${shortDT(t.arrSched)}${wait > MIN ? ` · after ${fmtDur(wait)}` : ''}` }))));
+      h('span', { class: 'jn-txt' }, h('b', null, legLabel(id), jnPlans(id)), h('small', { text: `${legHow(l)} · ${shortDT(t.dep)} → ${shortDT(t.arrSched)}${wait > MIN ? ` · after ${fmtDur(wait)}` : ''}` }))));
   });
   card.append(chain);
   if (ph === 'done') {
@@ -5812,11 +5852,11 @@ function costSection() {
         list.append(h('div', { class: 'bwait' }, wl, h('small', { text: `at ${nodeName(S.legs[id].from)} · ${fmtDur(d - a)}` })));
       }
     }
-    const l = S.legs[id], t = T[id], m = MODE[l.mode] || MODE.other;
+    const l = S.legs[id], t = T[id];
     const ov = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', class: 'ovin', 'data-fare': id, placeholder: curSym(), 'aria-label': `Fare of ${legLabel(id)}` });
     ov.value = B.fares && id in B.fares ? B.fares[id] : l.cost;
     const row = h('div', { class: 'bcost', style: `--c:${legColor(id)}` },
-      h('span', { class: 'bc-txt' }, h('b', { text: legLabel(id) }), h('small', { text: `${m.tag} · ${shortDT(t.dep)} → ${shortDT(t.arrSched)}` })), ov);
+      h('span', { class: 'bc-txt' }, h('b', { text: legLabel(id) }), h('small', { text: `${legHow(l)} · ${shortDT(t.dep)} → ${shortDT(t.arrSched)}` })), ov);
     hoverRow(row, id);
     list.append(row);
   });
@@ -6050,7 +6090,7 @@ function planText(p) {
   p.legs.forEach(id => {
     const l = S.legs[id], t = T[id], m = MODE[l.mode] || MODE.other, c = legCostIn(p.p, id), w = waitInfo(p.p, id);
     if (w && w.ms > MIN) out.push(`${w.label} at ${nodeName(w.node)}: ${fmtDur(w.ms)}`);
-    out.push(`${t.noDep ? '?' : fmtDT(t.dep)} → ${t.noArr ? '?' : fmtDT(t.arrSched)}${t.buf ? ` (+${fmtDur(t.buf)} buffer)` : ''}: ${legLabel(id)}, ${m.tag}${l.info ? ' (' + l.info + ')' : ''}${c === '' ? '' : ', ' + money(c)}`);
+    out.push(`${t.noDep ? '?' : fmtDT(t.dep)} → ${t.noArr ? '?' : fmtDT(t.arrSched)}${t.buf ? ` (+${fmtDur(t.buf)} buffer)` : ''}: ${legLabel(id)}, ${legHow(l)}${l.info ? ' (' + l.info + ')' : ''}${c === '' ? '' : ', ' + money(c)}`);
   });
   p.p.extras.forEach(x => out.push(`${x.label || 'Other cost'}: ${x.amount === '' ? '—' : money(x.amount)}`));
   out.push('', `Door to door: ${fmtDur(p.dur)}`);
@@ -6511,7 +6551,7 @@ function softItinerary(p, steps) {
     if (d0 && d0 !== day) { day = d0; ol.append(chip(t.dep, DOTS)); }
     const meta = [m.label, t.noDep || t.noArr ? null : fmtDur(t.arrSched - t.dep), t.buf ? `+${fmtDur(t.buf)} buffer` : null].filter(Boolean).join(' · ');
     ol.append(legKeys(h('li', { class: 'go', tabindex: '0', style: `--c:${c}`, title: 'Show this leg', onclick: () => select({ k: 'leg', id }) }, h('span'), h('span', { class: 'nd' }),
-      h('div', { class: 'tx' }, h('span', { class: 'mchip', 'data-ico': modeIco(l.mode) }, meta), h('span', { class: 'fare', text: l.cost === '' ? '—' : money(l.cost) }), l.info ? infoLine(l.info) : null)), id));
+      h('div', { class: 'tx' }, h('span', { class: 'mchip', 'data-ico': modeIco(l.mode) }, meta), h('span', { class: 'fare', text: l.cost === '' ? '—' : money(l.cost) }), l.name ? h('span', { class: 'pp-name', text: l.name }) : null, l.info ? infoLine(l.info) : null)), id));
     if (d1 && d1 !== day) { day = d1; ol.append(chip(t.arrSched, c, '6px')); }
     const w = nx && nx.wait;
     const sub = w ? h('small', null, h('em', { text: `${w.label} · ${fmtDur(w.ms)}` }), ` · leaves ${nx.d0 && nx.d0 !== day ? dayLbl(nx.t.dep) + ', ' : ''}${hmOr(nx.t.dep)}`)
@@ -8705,22 +8745,34 @@ function showTod(t) {
   return hr < 5 || hr >= 20 ? { label: 'Night', ico: 'moon', c: '#4656c8' } : hr < 8 ? { label: 'Early morning', ico: 'sun', c: '#e8835a' }
     : hr < 12 ? { label: 'Morning', ico: 'sun', c: '#4aa3d8' } : hr < 17 ? { label: 'Afternoon', ico: 'sun', c: '#3fb5a3' } : { label: 'Evening', ico: 'sun', c: '#d9634f' };
 }
-function showMeta(s, pi) {
-  if (s.t == null) return null;
-  const d = showDayNo(s.t, pi.start), all = showDayNo(pi.end, pi.start), td = showTod(s.t);
-  return h('div', { class: 'sh-meta' },
-    h('span', { class: 'sh-pill day', text: d == null ? dayLbl(s.t) : `Day ${d}${all > 1 ? ` of ${all}` : ''} · ${dayLbl(s.t)}` }),
-    td ? h('span', { class: 'sh-pill tod', 'data-ico': td.ico, text: td.label }) : null);
+// The one line over the headline: what the slide is, then its day and the part of the day
+function showKick(s, pi, what) {
+  const bits = [h('b', { text: what })];
+  if (s.t != null) {
+    const d = showDayNo(s.t, pi.start), all = showDayNo(pi.end, pi.start), td = showTod(s.t);
+    if (d != null && all > 1) bits.push(h('span', { text: `Day ${d} of ${all}` }));
+    bits.push(h('span', { text: dayLbl(s.t) }));
+    if (td) bits.push(h('span', { class: 'tod', text: td.label }));
+  }
+  return h('p', { class: 'sh-kick' }, ...bits);
 }
-function showFact(label, value, cls) { return value == null || value === '' ? null : h('div', { class: 'sh-fact' + (cls ? ' ' + cls : '') }, h('small', { text: label }), h('b', { text: value })); }
-// the budget, with how much of it the plan uses
-function showBudgetFact(cost) {
-  const b = +S.budget || 0; if (!b || cost == null || !isFinite(cost)) return null;
+// figures side by side in one strip, split by thin lines: a label, the figure, and a line under it if it needs one
+function showStat(label, value, o) {
+  if (value == null || value === '') return null;
+  o = o || {};
+  return h('div', { class: 'sh-stat' + (o.cls ? ' ' + o.cls : '') }, h('small', { text: label }), h('b', { text: value }),
+    o.sub ? h('span', { text: o.sub }) : null,
+    o.meter != null ? h('span', { class: 'sh-meter', 'aria-hidden': 'true' }, h('i', { style: `--w:${o.meter.toFixed(3)}` })) : null);
+}
+function showStats(...cells) { const c = cells.filter(Boolean); return c.length ? h('div', { class: 'sh-stats' }, ...c) : null; }
+// what one person pays, against the budget when there is one
+function showPerHead(cost) {
+  const b = +S.budget || 0;
+  if (!b || cost == null || !isFinite(cost)) return showStat('Per head', money(cost), { cls: 'total' });
   const over = cost > b;
-  return h('div', { class: 'sh-fact' + (over ? ' over' : '') }, h('small', { text: 'Budget' }), h('b', { text: over ? `${money(cost - b)} over` : `${money(b - cost)} under` }),
-    h('span', { class: 'sh-meter', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.min(100, Math.round(cost / b * 100))}%` })));
+  return showStat('Per head', money(cost), { cls: 'total' + (over ? ' over' : ''), sub: over ? `${money(cost - b)} over budget` : `${money(b - cost)} under budget`, meter: Math.min(1, cost / b) });
 }
-function showTime(label, value, sub, cls) { return h('div', { class: 'sh-time' + (cls ? ' ' + cls : '') }, h('small', { text: label }), h('b', { text: value }), sub ? h('span', { text: sub }) : null); }
+function showNote(text, cls) { const t = String(text || '').trim(); return t ? h('p', { class: 'sh-note' + (cls ? ' ' + cls : ''), text: t, title: t }) : null; }
 function showSegTitle(s) { return s.k === 'start' ? 'The plan' : s.k === 'end' ? 'Summary' : s.k === 'leg' ? legLabel(s.id) : nodeName(s.node); }
 // the button a click puts the focus back on the show from, so Space keeps playing and pausing
 function showGoBtn(ico, label, run, cls) {
@@ -8734,79 +8786,98 @@ function showMedia(src, alt, mono) {
   fr.src = bk.src = src;
   return box;
 }
+const SHOW_BILL = [5, 3]; // the extra costs listed one by one on the summary (in a small window, fewer); any more are added up in one line
+// Every slide is laid out the same way: one line saying what it is and when, the headline, then its figures.
 function showSlide(s, pi) {
   const sl = h('div', { class: 'sh-slide sh-k-' + s.k }), body = h('div', { class: 'sh-body' }), td = showTod(s.t);
   if (td) sl.style.setProperty('--tod', td.c);
   let img = null, alt = '', mono = null;
+  const first = S.legs[pi.legs[0]].from, last = S.legs[pi.legs[pi.legs.length - 1]].to, nl = pi.legs.length;
   if (s.k === 'start') {
     const withImg = pi.nodes.find(id => S.nodes[id] && S.nodes[id].img); img = withImg ? S.nodes[withImg].img : null;
-    putIn(body, showMeta(s, pi),
-      h('p', { class: 'sh-eye', text: S.picked === pi.id ? '★ Your chosen plan' : 'Plan' }),
+    const ends = first === last ? `From ${nodeName(first)} and back` : `${nodeName(first)} to ${nodeName(last)}`;
+    putIn(body,
+      showKick(s, pi, S.picked === pi.id ? '★ Your chosen plan' : 'Plan'),
       h('h2', { class: 'sh-h', text: pi.name }),
-      h('p', { class: 'sh-route', text: pi.route }),
-      h('div', { class: 'sh-facts' },
-        showFact('When', pi.start == null ? null : `${fmtDT(pi.start)} → ${pi.end != null && dayLbl(pi.end) === dayLbl(pi.start) ? hm(pi.end) : fmtDT(pi.end)}`, 'wide'),
-        showFact('Door to door', pi.dur ? fmtDur(pi.dur) : null),
-        showFact('Stops', `${pi.nodes.length} places · ${pi.legs.length} leg${pi.legs.length > 1 ? 's' : ''}`),
-        showFact('Per head', money(pi.cost), 'total'),
-        showBudgetFact(pi.cost)),
+      h('p', { class: 'sh-sub', text: `${ends} · ${nl} leg${nl > 1 ? 's' : ''}${nl > 1 ? ` · ${nl - 1} stop${nl > 2 ? 's' : ''} on the way` : ''}` }),
+      showStats(
+        pi.start == null ? null : showStat('Leaves', hm(pi.start), { sub: dayLbl(pi.start) }),
+        pi.end == null ? null : showStat('Arrives', hm(pi.end), { sub: dayLbl(pi.end) }),
+        showStat('Door to door', pi.dur ? fmtDur(pi.dur) : null),
+        showPerHead(pi.cost)),
       h('div', { class: 'sh-acts' },
         showGoBtn('play', 'Play the trip', () => { if (!SHOW) return; SHOW.playing = true; showStep(1); }, 'lead'),
-        showGoBtn('next', 'Step through', () => showStep(1))),
-      h('p', { class: 'sh-hint', text: TOUCH ? 'Swipe for the next slide, or tap a stop on the route below' : 'Press → for the next slide, Space to play, G to see every slide' }));
+        showGoBtn('next', 'Step through', () => showStep(1))));
   } else if (s.k === 'place') {
     const n = S.nodes[s.node], name = nodeName(s.node); img = n && n.img; alt = name;
     mono = h('div', { class: 'sh-mono', 'aria-hidden': 'true', text: Array.from(name.trim())[0] || '' });
-    const mid = pi.legs.length - 1; // the stops between where it starts and where it ends
-    const times = [
-      s.arrive != null ? showTime('Arrive', hm(s.arrive)) : null,
-      s.leave != null ? showTime('Leave', hm(s.leave), s.arrive != null && dayLbl(s.arrive) !== dayLbl(s.leave) ? dayLbl(s.leave) : null) : null,
-      s.wait && s.wait.ms != null && s.wait.ms > MIN ? showTime(s.wait.label, fmtDur(s.wait.ms), null, 'wait') : null].filter(Boolean);
-    putIn(body, showMeta(s, pi),
-      h('p', { class: 'sh-eye', text: s.stop === 0 ? 'Start' : s.last ? 'Destination' : mid > 1 ? `Stop ${s.stop} of ${mid}` : 'Stop' }),
+    const mid = nl - 1; // the stops between where it starts and where it ends
+    const w = s.wait && s.wait.ms != null && s.wait.ms > MIN ? s.wait : null;
+    putIn(body,
+      showKick(s, pi, s.stop === 0 ? 'Start' : s.last ? 'Destination' : mid > 1 ? `Stop ${s.stop} of ${mid}` : 'Stop'),
       h('h2', { class: 'sh-h', text: name }),
-      times.length ? h('div', { class: 'sh-times' }, ...times) : null,
-      n && n.note.trim() ? h('p', { class: 'sh-note', text: n.note.trim() }) : null);
+      showStats(
+        s.arrive != null ? showStat('Arrive', hm(s.arrive)) : null,
+        s.leave != null ? showStat('Leave', hm(s.leave), { sub: s.arrive != null && dayLbl(s.arrive) !== dayLbl(s.leave) ? dayLbl(s.leave) : null }) : null,
+        w ? showStat(w.label, fmtDur(w.ms), { cls: 'wait' }) : null),
+      showNote(n && n.note));
   } else if (s.k === 'leg') {
     const l = S.legs[s.id], t = T[s.id], m = MODE[l.mode] || MODE.other, c = legCostIn(pi.p, s.id), ico = SHOW_ICO[l.mode] || 'leg';
     const dep = t.noDep ? null : t.dep, arr = t.noArr ? null : t.arrSched, took = dep != null && arr != null && arr > dep ? arr - dep : null;
     sl.style.setProperty('--c', m.color);
+    // each end: its time, the place, and its day when that is not the slide's own
     const end = (cls, time, node) => h('div', { class: 'sh-end ' + cls + (time == null ? ' notime' : '') },
       time != null ? h('b', { text: hm(time) }) : null,
       h('span', { text: nodeName(node) }),
       time != null && s.t != null && dayLbl(time) !== dayLbl(s.t) ? h('small', { text: dayLbl(time) }) : null);
-    const track = h('div', { class: 'sh-track', 'aria-hidden': 'true' }, h('span', { class: 'sh-rule' }),
+    // the way between them, dotted; it fills in behind the mode as it travels, and the far end lights up when it gets there
+    const track = h('div', { class: 'sh-track' + (took ? '' : ' still'), 'aria-hidden': 'true' },
+      h('span', { class: 'sh-way' }), h('span', { class: 'sh-rule' }),
       h('span', { class: 'sh-pin a' }), h('span', { class: 'sh-pin b' }),
       took ? h('span', { class: 'sh-took', text: fmtDur(took) }) : null,
-      h('span', { class: 'sh-mover' + (took ? '' : ' still'), 'data-ico': ico }));
-    const facts = [t.buf ? showFact('Buffer', `+${fmtDur(t.buf)}`) : null, showFact('Fare', c === '' || c == null ? null : money(c))].filter(Boolean);
-    putIn(body, showMeta(s, pi),
-      h('p', { class: 'sh-eye', text: `Leg ${s.n} of ${pi.legs.length}` }),
-      h('div', { class: 'sh-mode', 'data-ico': ico, text: m.label }),
-      h('h2', { class: 'sh-h', text: legLabel(s.id) }),
+      h('span', { class: 'sh-run' }, h('span', { class: 'sh-mover', 'data-ico': ico })));
+    putIn(body,
+      showKick(s, pi, `Leg ${s.n} of ${nl}`),
+      h('h2', { class: 'sh-h', text: l.name || m.label }),
+      l.name ? h('p', { class: 'sh-sub sh-how', 'data-ico': ico, text: m.label }) : null,
       h('div', { class: 'sh-trip' }, end('from', dep, l.from), track, end('to', arr, l.to)),
-      facts.length ? h('div', { class: 'sh-facts' }, ...facts) : null,
-      l.info ? h('p', { class: 'sh-note', text: l.info }) : null);
+      showStats(
+        showStat('Fare', c === '' || c == null ? null : money(c)),
+        t.buf ? showStat('Buffer', `+${fmtDur(t.buf)}`, { sub: t.arr != null ? `latest ${hm(t.arr)}` : null }) : null),
+      showNote(l.info));
   } else {
-    const p = pi.p, end = S.nodes[S.legs[pi.legs[pi.legs.length - 1]].to]; img = end && end.img;
-    const mv = pi.move || 0, wt = pi.wait || 0, all = mv + wt;
-    putIn(body, showMeta(s, pi),
-      h('p', { class: 'sh-eye', text: 'Summary' }),
-      h('h2', { class: 'sh-h', text: pi.name }),
-      h('p', { class: 'sh-route', text: pi.route }),
-      all > 0 ? h('div', { class: 'sh-split', 'aria-hidden': 'true' }, h('i', { class: 'mv', style: `width:${(mv / all * 100).toFixed(2)}%` }), h('i', { class: 'wt', style: `width:${(wt / all * 100).toFixed(2)}%` })) : null,
-      all > 0 ? h('div', { class: 'sh-split-key' }, h('span', { class: 'mv', text: `On the move · ${fmtDur(mv)}` }), h('span', { class: 'wt', text: `Waiting · ${fmtDur(wt)}` })) : null,
-      h('div', { class: 'sh-facts' },
-        showFact('Door to door', pi.dur ? fmtDur(pi.dur) : null),
-        showFact('Fares', money(pi.legCost)),
-        ...p.extras.map(x => showFact(String(x.label || '').trim() || 'Other cost', x.amount === '' || x.amount == null ? '—' : money(x.amount))),
-        showFact('Per head', money(pi.cost), 'total'),
-        showBudgetFact(pi.cost)),
-      String(p.remarks || '').trim() ? h('p', { class: 'sh-note', text: String(p.remarks).trim() }) : null,
+    const p = pi.p, endN = S.nodes[last]; img = endN && endN.img;
+    const mv = pi.move || 0, wt = pi.wait || 0, all = mv + wt, b = +S.budget || 0, over = b > 0 && pi.cost > b;
+    // what it costs, as a bill: the fares, each extra cost, and what one person pays in all
+    const row = (label, amount, cls) => h('li', { class: cls || null }, h('span', { text: label }), h('b', { text: amount }));
+    const cap = SHOW_BILL[innerWidth <= 700 || innerHeight <= 700 ? 1 : 0];
+    const xs = p.extras, shown = xs.length > cap + 1 ? xs.slice(0, cap) : xs, rest = xs.slice(shown.length);
+    const restSum = rest.reduce((a, x) => a + (+x.amount || 0), 0);
+    const bill = h('ul', { class: 'sh-bill' },
+      row('Fares', money(pi.legCost)),
+      ...shown.map(x => row(String(x.label || '').trim() || 'Other cost', x.amount === '' || x.amount == null ? '—' : money(x.amount))),
+      rest.length ? row(`${rest.length} more costs`, money(restSum)) : null,
+      row('Per head', money(pi.cost), 'total'));
+    putIn(body,
+      showKick(s, pi, 'Summary'),
+      h('h2', { class: 'sh-h', text: `${money(pi.cost)} per head` }),
+      b > 0 ? h('p', { class: 'sh-sub' + (over ? ' over' : ''), text: over ? `${money(pi.cost - b)} over your ${money(b)} budget` : `${money(b - pi.cost)} under your ${money(b)} budget` }) : null,
+      h('div', { class: 'sh-sum' },
+        h('div', { class: 'sh-sum-time' },
+          h('div', { class: 'sh-tb' }, // the bar is as wide as the figures over it
+            showStats(
+              showStat('Door to door', pi.dur ? fmtDur(pi.dur) : null),
+              all > 0 ? showStat('On the move', fmtDur(mv), { cls: 'mv' }) : null,
+              all > 0 ? showStat('Waiting', fmtDur(wt), { cls: 'wt' }) : null),
+            all > 0 ? h('div', { class: 'sh-split', 'aria-hidden': 'true' }, h('i', { class: 'mv', style: `flex-grow:${mv}` }), h('i', { class: 'wt', style: `flex-grow:${wt}` })) : null),
+          showNote(p.remarks, 'remarks')),
+        bill),
       h('div', { class: 'sh-acts' },
         showGoBtn('play', 'Play again', () => showPlay(true), 'lead'),
         showGoBtn('close', 'Close', closeShow)));
   }
+  // each part of the slide comes in a beat after the one before it
+  [...body.children].forEach((k, i) => k.style.setProperty('--i', i));
   sl.append(h('div', { class: 'sh-amb' })); // under the picture, so a picture that fails leaves the light
   if (img) sl.append(showMedia(img, alt, mono)); else if (mono) sl.append(mono);
   sl.append(h('div', { class: 'sh-shade' }), body);
@@ -8875,9 +8946,11 @@ function showGo(i) {
   const was = stage.querySelector('.sh-slide'), focusIn = !!was && was.contains(document.activeElement);
   if (was) {
     was.classList.add('out'); was.classList.toggle('back', back); was.inert = true; was.setAttribute('aria-hidden', 'true');
-    setTimeout(() => was.remove(), 650); // by time, not by the animation's end: with reduced motion there is none
+    setTimeout(() => was.remove(), 600); // by time, not by the animation's end: with reduced motion there is none
   }
   const sl = showSlide(s.slides[to], s.pi); if (back) sl.classList.add('back');
+  // a leg travels in about half the slide's time while the show plays, so it arrives with time to read it; stepping, a little quicker
+  sl.style.setProperty('--sh-go', Math.round(s.playing ? Math.max(1800, Math.min(4200, showMs() * .5)) : 2000) + 'ms');
   stage.insertBefore(sl, stage.querySelector('.sh-nav'));
   if (focusIn) s.box.focus({ preventScroll: true });
   s.box.querySelector('.sh-count').textContent = `${to + 1} of ${s.slides.length}`;
@@ -8899,7 +8972,7 @@ function showHere() {
   if (tag.hidden) return;
   if (sd.k === 'leg') {
     const t = T[sd.id], took = !t.noDep && !t.noArr && t.arrSched > t.dep ? t.arrSched - t.dep : null;
-    tag.textContent = (MODE[S.legs[sd.id].mode] || MODE.other).label + (took ? ` · ${fmtDur(took)}` : '');
+    tag.textContent = legHow(S.legs[sd.id]) + (took ? ` · ${fmtDur(took)}` : '');
   } else tag.textContent = nodeName(sd.node);
   const rw = rail.clientWidth, w = tag.offsetWidth, x = b.offsetLeft + b.offsetWidth / 2;
   tag.style.left = Math.round(Math.max(w / 2, Math.min(rw - w / 2, x))) + 'px';
@@ -8949,7 +9022,7 @@ function showSpeedSync() {
 function showCard(sd, pi) {
   if (sd.k === 'start') { const w = pi.nodes.find(id => S.nodes[id] && S.nodes[id].img); return { eye: 'Plan', title: pi.name, when: sd.t != null ? fmtDT(sd.t) : null, c: pi.color, img: w ? S.nodes[w].img : null }; }
   if (sd.k === 'end') return { eye: 'Summary', title: `${money(pi.cost)} per head`, when: pi.dur ? `${fmtDur(pi.dur)} door to door` : null, c: pi.color };
-  if (sd.k === 'leg') { const m = MODE[S.legs[sd.id].mode] || MODE.other; return { eye: `Leg ${sd.n} · ${m.label}`, title: legLabel(sd.id), when: sd.t != null ? fmtDT(sd.t) : null, c: m.color }; }
+  if (sd.k === 'leg') { const l = S.legs[sd.id], m = MODE[l.mode] || MODE.other; return { eye: `Leg ${sd.n} · ${m.label}`, title: legLabel(sd.id), when: [l.name, sd.t != null ? fmtDT(sd.t) : null].filter(Boolean).join(' · ') || null, c: m.color }; }
   const n = S.nodes[sd.node];
   return { eye: sd.stop === 0 ? 'Start' : sd.last ? 'Destination' : `Stop ${sd.stop}`, title: nodeName(sd.node), when: sd.t != null ? fmtDT(sd.t) : null, c: pi.color, img: n && n.img };
 }
