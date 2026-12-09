@@ -32,6 +32,14 @@ Browser storage is limited to a few megabytes. Place pictures are shrunk before 
 
 A picture added from a link is copied into your plans when the site allows it. Otherwise it is shown straight from the link, which needs the internet each time.
 
+## For AI agents
+
+[TRIP_JSON.md](TRIP_JSON.md) is a self-contained guide that teaches any AI to write a trip as JSON. To use it:
+
+1. Give the AI that file and describe your trip.
+2. Save its reply as a `.json` file named after the trip.
+3. Load the file with **Import** in Settings. The file's name becomes the trip's name.
+
 ## Use it
 
 - **Online:** https://chowdri7.github.io/wander_map/
