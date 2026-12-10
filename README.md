@@ -10,8 +10,8 @@ It is a single HTML file with no build step, no server and no dependencies. Open
 
 - **Places** are where you go or pass through: home, a station, an airport, a city. Each place is one row on the timeline, and every leg in or out of it meets there.
 - **Legs** join two places. Each leg has how you travel (flight, train, bus, cab / van, ferry, other), when it leaves and arrives, an optional buffer for delays, and a fare. When you add a leg, you pick its ends from your places or create a new place.
-- **Plans** are made in the plan maker. You name the plan, pick the start place and one of its departures, then the end place and one of its arrivals. Every leg that fits between them is listed, and wherever the routes split you choose which way. Nothing is chosen for you.
-- **Costs**: each leg has one fare, shared by every plan that uses it. Legs with the same two places, transport and times are treated as the same trip and always share a fare. Each plan can add its own other costs, such as a hotel or food.
+- **Plans** are made in the plan maker. You click the leg you leave on in the timeline, then wherever the routes split you choose the way on, until you get there. Nothing is chosen for you. Then you name the plan and save it.
+- **Costs**: each leg has one fare, shared by every plan that uses it. A second leg between the same two places at the same times is marked as a duplicate, so each journey has one fare. Each plan can add its own other costs, such as a hotel or food.
 
 ## Features
 
@@ -22,7 +22,10 @@ It is a single HTML file with no build step, no server and no dependencies. Open
 - Costs on the timeline, off by default, with a button to switch them on.
 - Currency picker, starting in Indian rupees (₹).
 - Light and dark mode, a hideable edit panel and a slide-up plans drawer.
-- Undo, plus Export and Import as a JSON file.
+- Several trips, each with its own legs, plans, budget and currency, sharing your saved places.
+- A slide show for each plan, full screen, stop by stop.
+- On phones, each plan's itinerary and slide show.
+- Undo, keyboard shortcuts, a guided tour with a sample trip, plus Export and Import as a JSON file.
 
 ## Your data
 
@@ -32,13 +35,13 @@ Browser storage is limited to a few megabytes. Place pictures are shrunk before 
 
 A picture added from a link is copied into your plans when the site allows it. Otherwise it is shown straight from the link, which needs the internet each time.
 
-## For AI agents
+## Have an AI write your trip
 
 [TRIP_JSON.md](TRIP_JSON.md) is a self-contained guide that teaches any AI to write a trip as JSON. To use it:
 
 1. Give the AI that file and describe your trip.
 2. Save its reply as a `.json` file named after the trip.
-3. Load the file with **Import** in Settings. The file's name becomes the trip's name.
+3. Load the file with **Import**: in Settings on a computer, or the Import button on a phone. The file's name becomes the trip's name.
 
 ## Use it
 

@@ -2803,7 +2803,7 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 const MIN = 60e3, H = 3600e3;
 const STORE = 'wander-map.v1', OLD_STORE = 'route-branch-planner.v1'; // older copies saved under the old name
 const LIBKEY = 'wander-map.v2';   // the library: every trip, and your saved places
-const MODES = [
+const MODES = [ // TRIP_JSON.md lists these; keep it in step
   ['flight', 'Flight', 'var(--s1)'],
   ['train', 'Train', 'var(--s7)'],
   ['bus', 'Bus', 'var(--s2)'],
@@ -2827,7 +2827,7 @@ const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 const BUFS = [0, 15, 30, 60, 120, 180];
 const SORTS = ['made', 'cost', 'costDesc', 'start', 'end', 'dur'];
 const LEGF = { from: '', to: '', mode: 'flight', name: '', info: '', cost: '', dep: '', arr: '', buf: '' }; // and links, a list, only when it has some
-const LEG_NAME_MAX = 60; // a leg's name or number: the flight, train, bus or boat it is
+const LEG_NAME_MAX = 60; // a leg's name or number: the flight, train, bus or boat it is (TRIP_JSON.md gives this limit)
 // what a leg's name looks like, for each way to travel
 const LEG_NAME_EG = { flight: 'e.g. IndiGo 6E 2134', train: 'e.g. Shatabdi Express 12007', bus: 'e.g. KSRTC Airavat', cab: 'e.g. Uber, or a hired car', ferry: 'e.g. Stena Hollandica', other: 'e.g. Metro Line 1' };
 
@@ -2993,6 +2993,7 @@ function fmtDur(ms) {
   const s = d ? `${d}d${hr ? ' ' + hr + 'h' : ''}` : hr ? `${hr}h${mm ? ' ' + mm + 'm' : ''}` : `${mm}m`;
   return (neg ? '−' : '') + s;
 }
+// TRIP_JSON.md lists these; keep it in step.
 const CURRENCIES = ['INR', 'USD', 'EUR', 'GBP', 'JPY', 'CNY', 'AUD', 'CAD', 'CHF', 'SGD', 'AED', 'HKD', 'NZD', 'SEK', 'NOK', 'DKK', 'ZAR', 'BRL', 'MXN', 'KRW', 'THB', 'MYR', 'IDR', 'PHP', 'SAR', 'TRY', 'PLN'];
 const DEFAULT_CURRENCY = 'INR';
 const moneyFmt = {};
@@ -3064,6 +3065,7 @@ function waitInfo(p, legId) {
 // Nothing incomplete is ever saved. New places and legs stay drafts until they are complete,
 // changes to saved ones apply only while the item stays complete, and a plan saves only when whole.
 // Each problem names its field (f), says what is wrong (msg) and what is still needed (need).
+// TRIP_JSON.md: trip files follow these rules too; keep it in step.
 function placeProblems(n, exceptId) {
   const name = String((n && n.name) || '').trim();
   if (!name) return [{ f: 'name', msg: 'Give the place a name.', need: 'a name' }];
@@ -3074,6 +3076,7 @@ function placeProblems(n, exceptId) {
   return sv ? [{ f: 'name', msg: `A saved place is already called “${savedName(sv)}”.`, need: 'a name no other place has', saved: sv }] : [];
 }
 // self: when saving, the leg's own id (null for a new one), so the same journey can never be saved twice
+// TRIP_JSON.md: trip files follow these rules too; keep it in step.
 function legProblems(l, self) {
   const out = [], d = ts(l.dep), a = ts(l.arr);
   if (!l.from || !S.nodes[l.from]) out.push({ f: 'from', msg: 'Choose where it leaves from.', need: 'where it leaves from' });
@@ -3094,6 +3097,7 @@ function legProblems(l, self) {
   return out;
 }
 // An extra cost needs both a name and an amount. A row with neither is simply left out.
+// TRIP_JSON.md: trip files follow these rules too; keep it in step.
 function extraProblem(x) {
   const named = !!String(x.label || '').trim(), priced = x.amount !== '' && x.amount != null;
   if (!named && !priced) return null;
@@ -3105,6 +3109,7 @@ function extraProblem(x) {
 function canEdit() { return !viewOnly && !UI.view; }
 // Links kept with a place or a leg for your own records (a booking, a ticket, a map), each with a name.
 // They are never in the itinerary or in Copy as text.
+// TRIP_JSON.md: trip files follow these rules too; keep it in step.
 function cleanLinks(list, one) {
   const src = Array.isArray(list) ? list : typeof one === 'string' && one.trim() ? [{ url: one }] : [];
   return src.filter(x => x && typeof x === 'object')
@@ -3302,6 +3307,7 @@ function safeIds(d) {
 // A time as a trip file writes it: the day and the time on one clock, with no time zone or offset (see TRIP_JSON.md)
 const LOCAL_DT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?$/;
 // cuts: when given, counts the texts that were too long and were cut to fit
+// TRIP_JSON.md: a field kept here is a field a trip file can hold; keep it in step.
 function normalize(d, cuts) {
   if (!d || typeof d !== 'object') return null;
   if (Array.isArray(d.roots)) return migrateTree(d);
@@ -3450,6 +3456,7 @@ function loadSaved() {
 }
 /* ---------- trips: each has its own legs, plans, budget and currency, and the saved places it uses ---------- */
 function tripId() { let id; do { id = 't' + Math.random().toString(36).slice(2, 9); } while (LIB && LIB.trips[id]); return id; }
+// TRIP_JSON.md: trip files follow these rules too; keep it in step.
 function cleanPlace(id, n) {
   const o = { id, name: String(n.name ?? '').slice(0, 80), note: String(n.note ?? '') }; // a name as long as the form allows
   const ls = cleanLinks(n.links, n.link); if (ls.length) o.links = ls;
@@ -3887,7 +3894,7 @@ function redo() {
 
 /* ---------- example ---------- */
 /* ---------- compute ---------- */
-const LEG_MAX = 31 * 24 * H, FAR = 366 * 24 * H; // the longest a leg may take; how far from the rest of the trip a leg may be
+const LEG_MAX = 31 * 24 * H, FAR = 366 * 24 * H; // the longest a leg may take; how far from the rest of the trip a leg may be (both in TRIP_JSON.md)
 let CENTS = false;
 // how far a cost is over the budget, to the cent (0 is right on it, below 0 is under it)
 function budgetDiff(cost, budget) { return Math.round((cost - budget) * 100) / 100; }
@@ -3949,6 +3956,7 @@ function compute() {
   if (renaming && !S.plans[renaming.id]) renaming = null;
   if (B) checkBuilder();
 }
+// TRIP_JSON.md: trip files follow these rules too; keep it in step.
 function planInfo(p) {
   const legs = p.legs.filter(id => S.legs[id]);
   const missing = p.legs.length - legs.length, issues = [];
@@ -8542,7 +8550,7 @@ function bind() {
     const fail = () => { const b = back; back = null; if (b) { try { b(true); } catch (e2) { /* as far as it goes */ } } toast('That file is not a planner export'); };
     try {
       const raw = JSON.parse(await file.text()), lib = readLib(raw);
-      // a file from a newer planner, in a format this one cannot read
+      // a file from a newer planner, in a format this one cannot read (TRIP_JSON.md's "format": 1)
       if (raw && typeof raw === 'object' && 'format' in raw && raw.format !== 1) { toast('That file is in a newer format than this planner reads'); return; }
       // what is here now, for Undo
       const begin = () => {
@@ -8577,7 +8585,7 @@ function bind() {
       const d = normalize(raw, cuts); if (!d) throw new Error('bad');
       back = begin(); const undo = back;
       {
-        // its places: one with the name of a place you saved is that place; the others join your saved places,
+        // its places: one with the name of a place you saved is that place (TRIP_JSON.md says so); the others join your saved places,
         // with fresh ids so they never clash with places you already have
         const byName = {}, map = {}, own = d.nodes, add = {};
         for (const gid in LIB.places) { const k = normName(LIB.places[gid].name); if (k) byName[k] = gid; }
@@ -8593,7 +8601,7 @@ function bind() {
         for (const pid in d.plans) { d.plans[pid].start = re(d.plans[pid].start); d.plans[pid].end = re(d.plans[pid].end); }
         d.nodes = {}; delete d.dropped;
         Object.assign(LIB.places, add);
-        // the trip is named after the file, up to 60 characters as every trip name is, with room for a number after it
+        // the trip is named after the file, up to 60 characters as every trip name is, with room for a number after it (TRIP_JSON.md says so)
         let name = file.name.replace(/\.json$/i, '').replace(/[-_]+/g, ' ').trim().slice(0, 60).trim(); if (!name || /^wander map/i.test(name)) name = 'Imported trip';
         let nm = name, k = 2; while (tripNameError(nm)) { const n = ` ${k++}`; nm = name.slice(0, 60 - n.length).trim() + n; }
         const id = tripId(); LIB.trips[id] = { id, name: nm, data: d }; LIB.tripOrder.push(id);
