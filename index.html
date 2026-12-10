@@ -763,6 +763,8 @@ table.plans tbody tr.focus{background:var(--surface2);box-shadow:inset 2px 0 0 v
 .scrubtip .st-plan{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .scrubtip .st-text{color:var(--ink);font-weight:600}
 .scrubtip .st-sub{color:var(--ink2)}
+.scrubtip .st-item{margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.scrubtip .st-warn{color:var(--warn-ink);font-weight:600}
 /* the plan name is its own rename control */
 .name-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 6px;margin:-2px -6px;border-radius:6px;font:inherit;color:inherit;cursor:text;text-align:left;max-width:100%}
 .name-btn:hover{background:var(--surface2)}
@@ -2840,6 +2842,7 @@ let draft = null;                   // a new place or leg being filled in: not s
 let TOUR = null;                    // the guided tour: your plans set aside while a sample trip is shown
 let edit = null;                    // the form of the saved place, leg or wait being edited: applied only on Save
 let focusPlan = null, hoverPlan = null, hoverLeg = null, scrubT = null, pinned = false;
+let hoverTarget = null, tipItem = null, tipsQuiet = false; // what the pointer is on in the timeline, what the hover card says about it, its tooltips held back
 let geo = null, gScrub = null, focusNext = null, pendingSnap = null;
 let B = null;                       // the plan being made (not saved until "Save plan")
 let scrubY = null;                  // pointer height in the timeline, for the hover card
@@ -4782,20 +4785,43 @@ function legTitle(id) {
 function renderNow() {
   const box = $('#now');
   box.replaceChildren();
+  renderTip(); // also when there is nothing to show, so the card goes
   if (!S.order.length) return;
   if (!geo || !geo.time) { box.append(h('p', { class: 'hint', text: 'Add times to your legs to use the timeline.' })); return; }
   if (!PL.some(p => p.legs.length)) { box.append(h('p', { class: 'hint', text: 'Save a plan, then move the pointer across the timeline to see where each plan is at that moment.' })); return; }
-  if (scrubT == null) { renderTip(); box.append(h('p', { class: 'hint', text: arranging ? 'Arrange is on: drag places and legs to move them, from a place’s line to another place to add a leg, or across empty space to select several. Esc to stop.' : TOUCH ? 'Tap the timeline to see where every saved plan is at that moment. Tap again to release.' : 'Move the pointer across the timeline to see where every saved plan is at that moment. Click to pin it.' })); return; }
+  if (scrubT == null) { box.append(h('p', { class: 'hint', text: arranging ? 'Arrange is on: drag places and legs to move them, from a place’s line to another place to add a leg, or across empty space to select several. Esc to stop.' : TOUCH ? 'Tap the timeline to see where every saved plan is at that moment. Tap again to release.' : 'Move the pointer across the timeline to see where every saved plan is at that moment. Click to pin it.' })); return; }
   box.append(h('p', { class: 'hint' }, h('strong', { text: fmtDT(scrubT), style: 'color:var(--ink)' }),
     pinned ? (TOUCH ? '  ·  pinned here, tap the timeline to release' : '  ·  pinned here, click the timeline to release') : '  ·  click to pin this moment'));
-  renderTip();
 }
-// The card beside the pointer: where every plan is at the moment under the line. It floats over
-// the timeline (it never changes the layout) and always stays inside the visible area.
+// While the hover card is up, the browser would open a timeline tooltip beside the pointer, on top of
+// the card. So the tooltips are held back, each one's text kept on what it named, and the card says
+// what the pointer is on instead. They come back when the card goes.
+function quietTitle(t) {
+  const p = t.parentNode; if (!p || !p.dataset) return;
+  p.dataset.hover = t.textContent;
+  if (!p.hasAttribute('aria-label')) { p.setAttribute('aria-label', t.textContent); p.dataset.hoverAria = ''; }
+  t.remove();
+}
+function quietTips(on) {
+  const svg = $('#graph'); if (!svg || on === tipsQuiet) return;
+  tipsQuiet = on;
+  if (on) { svg.querySelectorAll('title').forEach(quietTitle); return; }
+  svg.querySelectorAll('[data-hover]').forEach(p => {
+    const t = el('title', null); t.textContent = p.dataset.hover; p.prepend(t);
+    if (p.dataset.hoverAria != null) { p.removeAttribute('aria-label'); delete p.dataset.hoverAria; }
+    delete p.dataset.hover;
+  });
+}
+// the timeline item under the pointer that has something to say
+function hoverItem(t) { return t && t.isConnected && t.closest ? t.closest('#graph [data-hover]') : null; }
+// The card beside the pointer: what the pointer is on, and where every plan is at the moment under
+// the line. It floats over the timeline (it never changes the layout) and always stays inside the visible area.
 function renderTip() {
   const tip = $('#scrubTip'); if (!tip) return;
   const plans = viewOnly || scrubT == null || !geo || !geo.time ? [] : (viewPlan && PLBY[viewPlan] ? [PLBY[viewPlan]] : PL).filter(p => p.legs.length);
-  if (!plans.length) { tip.hidden = true; return; }
+  if (!plans.length) { tip.hidden = true; tipItem = null; quietTips(false); return; }
+  quietTips(true);
+  const it = tipItem = hoverItem(hoverTarget);
   // plans doing the same thing at this moment share one line, so many plans make a short card
   const groups = [];
   for (const pi of plans) {
@@ -4805,7 +4831,8 @@ function renderTip() {
     g.plans.push(pi);
   }
   const MAXG = 5, shown = groups.slice(0, MAXG);
-  tip.replaceChildren(...[h('div', { class: 'st-head' }, h('b', { text: fmtDT(scrubT) }), pinned ? h('span', { class: 'st-pin', text: 'Pinned' }) : null),
+  tip.replaceChildren(...[it ? h('div', { class: 'st-item' }, ...it.dataset.hover.split('\n').map((s, i) => h('div', { class: !i ? 'st-text' : s.startsWith('⚠') ? 'st-warn' : 'st-sub', text: s }))) : null,
+    h('div', { class: 'st-head' }, h('b', { text: fmtDT(scrubT) }), pinned ? h('span', { class: 'st-pin', text: 'Pinned' }) : null),
     ...shown.map(g => {
       const n = g.plans.length, who = n === 1 ? g.plans[0].name : n <= 3 ? listJoin(g.plans.map(x => x.name)) : `${n} plans`;
       const dots = n === 1 ? h('span', { class: 'key-dot', style: `--c:${g.plans[0].color}` })
@@ -7944,11 +7971,13 @@ function bind() {
       }
       return;
     }
+    if (e.pointerType !== 'touch') hoverTarget = e.target;
+    if (pinned && hoverItem(hoverTarget) !== tipItem) renderTip(); // a pinned card stays, and still says what the pointer is on
     if (!geo || !geo.time || pinned || e.pointerType === 'touch') return;
     const t = tAt(e), y0 = scrubY;
     trackY(e);
     if (t !== scrubT) { scrubT = t; drawScrub(); renderNow(); }
-    else if (Math.abs((y0 || 0) - scrubY) > 2) renderTip();
+    else if (Math.abs((y0 || 0) - scrubY) > 2 || hoverItem(hoverTarget) !== tipItem) renderTip();
   });
   // while arranging: Shift (or Ctrl, ⌘) and a click adds to the selection or takes out of it; a drag on a leg
   // moves it, on a place's line draws a new leg, and on empty space draws a box that selects the legs in it
@@ -8082,7 +8111,20 @@ function bind() {
   card.addEventListener('gesturechange', e => { e.preventDefault(); if (geo && geo.time && !viewOnly) queueZoom(e.scale / gScale, e.clientX); gScale = e.scale; });
   card.addEventListener('pointermove', e => { overGraph = true; graphPX = e.clientX; }, { passive: true });
   card.addEventListener('pointerleave', () => { overGraph = false; });
-  svg.addEventListener('pointerleave', () => { if (pinned || scrubT == null) return; scrubT = null; drawScrub(); renderNow(); });
+  svg.addEventListener('pointerleave', () => {
+    hoverTarget = null;
+    if (pinned) { if (tipItem) renderTip(); return; }
+    if (scrubT == null) return; scrubT = null; drawScrub(); renderNow();
+  });
+  // timeline tooltips drawn while the hover card is up are held back as they come
+  new MutationObserver(ms => {
+    if (!tipsQuiet) return;
+    for (const m of ms) m.addedNodes.forEach(n => {
+      if (!svg.contains(n)) return; // gone already, or moved on to the time header, which keeps its own
+      if (n.nodeName === 'title') quietTitle(n);
+      else if (n.querySelectorAll) n.querySelectorAll('title').forEach(quietTitle);
+    });
+  }).observe(svg, { subtree: true, childList: true });
   $('#graphScroll').addEventListener('scroll', () => { placePin(); if (scrubT != null) renderTip(); }, { passive: true });
   const pinSvg = $('#pinSvg');
   const onPlace = id => { if (viewOnly) return; if (B) guidePlace(id); else select({ k: 'node', id }); };
@@ -8687,7 +8729,7 @@ function shortcutGroups() {
       [[['?']], 'Shortcuts', 'Opens this list.'],
     ]],
     ['On the timeline', [
-      [['Move the pointer'], 'Moment card', 'Shows where every plan is at that moment.'],
+      [['Move the pointer'], 'Moment card', 'Shows where every plan is at that moment, and what the pointer is on.'],
       [['Click'], 'Pin the card', 'It stays while you look around. Click again to let it go.'],
       [[[m, 'wheel']], 'Zoom', 'Or pinch on a touchpad. Only the timeline zooms, never the page.'],
       [[['+'], ['−']], 'Zoom in or out', 'While the pointer is over the timeline.'],
