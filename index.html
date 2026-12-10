@@ -2654,7 +2654,7 @@ table.plans tbody tr:focus-visible{outline:2px solid var(--accent);outline-offse
             <ol class="gsteps">
               <li><b>Add your places</b><span>Home, the airport, a station, the city you are going to. Each place becomes one row.</span></li>
               <li><b>Join them with legs</b><span>For each way to get between two places: how you travel, when it leaves and arrives, and the fare.</span></li>
-              <li><b>Make a plan</b><span>Name it, click the leg you leave on, then choose the way on wherever the routes split until you get there. Make as many plans as you like and compare them.</span></li>
+              <li><b>Make a plan</b><span>Click the leg you leave on, then choose the way on wherever the routes split until you get there, and name it. Make as many plans as you like and compare them.</span></li>
             </ol>
             <div class="guide-go"><button class="btn primary" type="button" id="emptyAdd" data-ico="place">Add your first place</button><button class="btn" type="button" id="emptyTour" data-ico="compass">Take the tour</button></div>
             <p class="guide-view">Nothing to view yet. Choose <b>Edit</b> at the top to add your places.</p>
@@ -2811,7 +2811,7 @@ const MODES = [
   ['ferry', 'Ferry', 'var(--s5)'],
   ['other', 'Other', 'var(--s9)'],
 ];
-const MODE = Object.fromEntries(MODES.map(([k, label, color]) => [k, { label, color, tag: label }]));
+const MODE = Object.assign(Object.create(null), Object.fromEntries(MODES.map(([k, label, color]) => [k, { label, color, tag: label }]))); // nothing inherited, so a mode written as "constructor" is no way to travel
 // The look's type, and the sizes the timeline draws with. The timeline measures its labels in that type to keep them
 // apart, so these stacks are the same as the CSS's --font and --serif (headings).
 const LOOK = { font: '"Ubuntu Sans","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
@@ -7144,7 +7144,6 @@ function syncToolbar() {
 }
 function refreshRest() { renderPlans(); renderNow(); syncToolbar(); $('#planCount').textContent = PL.length ? String(PL.length) : ''; save(); }
 function renderAll() { compute(); joinPending(); renderViewTabs(); renderPlanBar(); renderGraph(); renderInspector(); renderBuilder(); refreshRest(); }
-function refreshAfterEdit() { compute(); joinPending(); renderViewTabs(); renderPlanBar(); renderGraph(); renderPlans(); renderNow(); updateLive(); syncToolbar(); save(); }
 
 let toastTimer = null;
 let joinNote = null; // what joinPending just did to a plan, still to be said
@@ -8826,7 +8825,7 @@ const TOUR_STEPS = [
   { target: () => $('#createGroup'), title: 'Add, and make plans', body: 'Choose New, beside the trip’s name at the top, to add a place, a leg or a plan. For a plan, click the leg you leave on, then take the way on at each place until you get there.' },
   { target: () => $('#modeSeg'), title: 'Edit, or just view', body: 'Switch to View to look at everything without changing anything.' },
   { target: () => $('#keysBtn'), title: 'Shortcuts', body: 'The keyboard icon (or the ? key) lists every keyboard and mouse shortcut, with what each one does.' },
-  { target: () => $('#settingsBtn'), title: 'Settings', body: 'The look and theme, your currency and budget, and Export and Import to keep a copy or move your plans to another device.' },
+  { target: () => $('#settingsBtn'), title: 'Settings', body: 'The theme, your currency and budget, and Export and Import to keep a copy or move your plans to another device.' },
   { title: 'You’re ready', body: 'Try the sample for yourself, or go back to your own plans. You can take it again any time from Settings.', last: true },
 ];
 function sampleTrip() {
